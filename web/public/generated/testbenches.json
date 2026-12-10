@@ -1,0 +1,1965 @@
+[
+  {
+    "id": "tb_abs_reqhold",
+    "path": "graduation_project/sim/tb_abs_reqhold.sv",
+    "dut": [
+      "absmax_quant"
+    ],
+    "checks": [
+      {
+        "line": 8,
+        "text": "//  期望（修复后）：+ACK_LAT=2 也能收满 elem_count/8 拍，done 置位 → PASS"
+      },
+      {
+        "line": 15,
+        "text": "//    vsim -c work_reqhold.tb_abs_reqhold -do \"run -all; quit -f\" +ACK_LAT=0   # 必须 PASS"
+      },
+      {
+        "line": 16,
+        "text": "//    vsim -c work_reqhold.tb_abs_reqhold -do \"run -all; quit -f\" +ACK_LAT=2   # 修复后必须 PASS"
+      },
+      {
+        "line": 174,
+        "text": "$display(\"[tb] RESULT = PASS\");"
+      },
+      {
+        "line": 176,
+        "text": "$display(\"[tb] RESULT = FAIL  (done=%0d rd_cnt=%0d/%0d got=%0d want=%0d)\","
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n//  tb_abs_reqhold —— 定向复现「读请求电平被 rd_valid 提前撤销」导致的永久死锁\n//\n//  DUT: absmax_quant\n//  假 mux（mock）故意在\"上一笔还在回数据\"时延迟受理下一笔（+ACK_LAT 拍），\n//  以模拟真机 mux 忙（rd_st=R_AR 等桥 ack / ifq_cnt>=4）的窗口。\n//\n//  期望（修复后）：+ACK_LAT=2 也能收满 elem_count/8 拍，done 置位 → PASS\n//  修复前：第 2 笔请求的电平在\"发出后的第一拍就被 rd_valid 清掉\"，\n//          mux 永远看不到该请求 ⇒ rq_out 卡 1、rd_cnt 少 32 拍、done 永不置位。\n//\n//  用法：\n//    vlog -sv -work work_reqhold +incdir+rtl/rtl rtl/rtl/absmax_quant.sv \\\n//         rtl/rtl/quant_core.sv rtl/tb/tb_abs_reqhold.sv\n//    vsim -c work_reqhold.tb_abs_reqhold -do \"run -all; quit -f\" +ACK_LAT=0   # 必须 PASS\n//    vsim -c work_reqhold.tb_abs_reqhold -do \"run -all; quit -f\" +ACK_LAT=2   # 修复后必须 PASS"
+  },
+  {
+    "id": "tb_arith_core",
+    "path": "graduation_project/sim/tb_arith_core.sv",
+    "dut": [
+      "q12_weight",
+      "quant_core"
+    ],
+    "checks": [
+      {
+        "line": 21,
+        "text": "integer nw, nq, ns, fails;"
+      },
+      {
+        "line": 79,
+        "text": "nw = 0; nq = 0; ns = 0; fails = 0;"
+      },
+      {
+        "line": 83,
+        "text": "fd = $fopen(\"rtl/tb/vectors/weight.hex\", \"r\");"
+      },
+      {
+        "line": 92,
+        "text": "fails = fails + 1;"
+      },
+      {
+        "line": 93,
+        "text": "if (fails <= 10)"
+      },
+      {
+        "line": 94,
+        "text": "$display(\"W-FAIL dt=%0d exp=0x%04x got=0x%04x\", dt_in, u_exp, {1'b0, w_got});"
+      },
+      {
+        "line": 101,
+        "text": "fd = $fopen(\"rtl/tb/vectors/quant.hex\", \"r\");"
+      },
+      {
+        "line": 110,
+        "text": "fails = fails + 1;"
+      },
+      {
+        "line": 111,
+        "text": "if (fails <= 10)"
+      },
+      {
+        "line": 112,
+        "text": "$display(\"Q-FAIL v=0x%08x m=%0d legacy=%0d exp=%0d got=%0d\","
+      },
+      {
+        "line": 120,
+        "text": "fd = $fopen(\"rtl/tb/vectors/sat.hex\", \"r\");"
+      },
+      {
+        "line": 125,
+        "text": "fails = fails + 1;"
+      },
+      {
+        "line": 126,
+        "text": "if (fails <= 10)"
+      },
+      {
+        "line": 127,
+        "text": "$display(\"S-FAIL a=0x%08x b=0x%08x exp=0x%08x/%0d got=0x%08x/%0d\","
+      },
+      {
+        "line": 138,
+        "text": "$display(\"fails  : %0d\", fails);"
+      },
+      {
+        "line": 139,
+        "text": "if (fails == 0) $display(\"ARITH_CORE_ALL_PASS\");"
+      },
+      {
+        "line": 140,
+        "text": "else            $display(\"ARITH_CORE_FAIL\");"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_arith_core —— 算术核心测试台（iverilog 可运行）\n//\n//   比对对象（期望值来自 Python 参考模型 model/preprocess_ref.py）：\n//     1) q12_weight（use_exact=1 精确路径）  ← vectors/weight.hex : dt u_q12\n//     2) quant_core（tie_even 与 legacy）    ← vectors/quant.hex  : v m legacy q\n//     3) sat_add32（int32 饱和加法）         ← vectors/sat.hex    : a b sum sat\n//\n//   运行（在 fpga_preprocess_ip/ 目录）：\n//     iverilog -g2012 -I rtl/rtl -o build/tb_arith.vvp rtl/rtl/q12_weight.sv \\\n//              rtl/rtl/quant_core.sv rtl/tb/tb_arith_core.sv\n//     vvp build/tb_arith.vvp\n// ============================================================================\n`timescale 1ns/1ps\n`include \"efhi_preprocess_defs.svh\"\n"
+  },
+  {
+    "id": "tb_axi_slv_selfcheck",
+    "path": "graduation_project/sim/tb_axi_slv_selfcheck.sv",
+    "dut": [],
+    "checks": [
+      {
+        "line": 6,
+        "text": "//  输出：[st] Tn <名称> PASS/FAIL，末尾 [st] SUMMARY pass=N fail=M"
+      },
+      {
+        "line": 67,
+        "text": "int pass = 0, fail = 0;"
+      },
+      {
+        "line": 69,
+        "text": "if (ok) begin pass++; $display(\"[st] %-40s PASS\", name); end"
+      },
+      {
+        "line": 70,
+        "text": "else    begin fail++; $display(\"[st] %-40s FAIL\", name); end"
+      },
+      {
+        "line": 182,
+        "text": "$display(\"[st] SUMMARY pass=%0d fail=%0d\", pass, fail);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n//  tb_axi_slv_selfcheck —— axi_slv_ram 的独立自测（不接 DUT）\n//\n//  目的：把从机模型的每个特性单独验一遍，不掺和主 TB/被验设计。\n//  运行：vsim -c -do run_slv.do work.tb_axi_slv_selfcheck\n//  输出：[st] Tn <名称> PASS/FAIL，末尾 [st] SUMMARY pass=N fail=M\n//\n//  用例：T1 复位语义 / T2 ready 独立于 valid / T3 单拍写 /\n//        T4 多拍写(8 beat) / T9 窄传输(4B, lane≠0) / T8 读回校验\n// ============================================================================\n`timescale 1ns / 1ps\n\nmodule tb_axi_slv_selfcheck;\n\n  logic clk   = 1'b0;\n  logic rst_n = 1'b0;"
+  },
+  {
+    "id": "tb_board_mig",
+    "path": "graduation_project/sim/tb_board_mig.sv",
+    "dut": [],
+    "checks": [],
+    "runners": [
+      "graduation_project/scripts/gen_mig_example.tcl"
+    ],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n//  tb_board_mig.sv —— 板级架构仿真（与 efhi_axu15eg_top.v 一致的连接）\n//\n//  与上一版 TB 的关键区别：\n//    ★ native UI 不再是 \"悬空\" —— 它接的是**官方 ddr4_0 MIG 网表**\n//      （fpga/.../srcs/sources_1/ip/ddr4_0/ddr4_0_sim_netlist.v, 11.3MB）\n//      这正是 efhi_axu15eg_top.v 里 u_mig 的真实模型。\n//\n//  连接关系（逐条对应 efhi_axu15eg_top.v）：\n//      clk_200m ──────────────► u_mig.c0_sys_clk_i\n//      u_mig.c0_init_calib_complete ──► dut.ddr_ready\n//      u_mig.c0_ddr4_ui_clk ──────────► dut.clk_ui\n//      dut.app_*  ↔  u_mig.c0_ddr4_app_*        （native UI 全连通）\n//      dut.m_axi / m_axi_ev / m_axi_aps ──► 官方 SmartConnect 网表 ──►\n//                                           官方 axi_bram_ctrl（代替 PS HP0）\n//      AXI-Lite ← TB 主机（代替 PS 的 M_AXI_HPM0_FPD）"
+  },
+  {
+    "id": "tb_board_mig_full",
+    "path": "graduation_project/sim/tb_board_mig_full.sv",
+    "dut": [],
+    "checks": [],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n//  tb_board_mig.sv —— 板级架构仿真（与 efhi_axu15eg_top.v 一致的连接）\n//\n//  与上一版 TB 的关键区别：\n//    ★ native UI 不再是 \"悬空\" —— 它接的是**官方 ddr4_0 MIG 网表**\n//      （fpga/.../srcs/sources_1/ip/ddr4_0/ddr4_0_sim_netlist.v, 11.3MB）\n//      这正是 efhi_axu15eg_top.v 里 u_mig 的真实模型。\n//\n//  连接关系（逐条对应 efhi_axu15eg_top.v）：\n//      clk_200m ──────────────► u_mig.c0_sys_clk_i\n//      u_mig.c0_init_calib_complete ──► dut.ddr_ready\n//      u_mig.c0_ddr4_ui_clk ──────────► dut.clk_ui\n//      dut.app_*  ↔  u_mig.c0_ddr4_app_*        （native UI 全连通）\n//      dut.m_axi / m_axi_ev / m_axi_aps ──► 官方 SmartConnect 网表 ──►\n//                                           官方 axi_bram_ctrl（代替 PS HP0）\n//      AXI-Lite ← TB 主机（代替 PS 的 M_AXI_HPM0_FPD）"
+  },
+  {
+    "id": "tb_board_pl",
+    "path": "graduation_project/sim/tb_board_pl.sv",
+    "dut": [],
+    "checks": [],
+    "runners": [
+      "graduation_project/scripts/run_xsim_board_smc.tcl"
+    ],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n//  tb_board_pl.sv —— 板级 PL 架构仿真（官方 IP 模型，非自制行为模型）\n//\n//  为什么是\"板级\"：\n//    * DUT 例化的是 efhi_preprocess_ip_wrap —— 这正是 system.bd 里\n//      system_efhi_0_0 的源文件，端口与板上完全一致。\n//    * 三路主口（M_AXI / M_AXI_EV / M_AXI_APS）接到\n//      system_axi_smc_data_0_sim_netlist.v（Vivado 生成的官方网表，\n//      含 sarn/sawn/s00sic 等全部内部仲裁器）——不是手写 MUX。\n//    * HP0 从机用官方 axi_bram_ctrl（VHDL 行为模型），代替 PS 的\n//      S_AXI_HP0_FPD。\n//    * native UI（app_*）按**板上现状**处理：system.bd 里根本没有 MIG\n//      例化，app_rdy/app_wdf_rdy/app_rd_data_valid 在顶层无人驱动，\n//      综合后被拉成常量 0。本 TB 显式给 0，等价于板上的真实情况。\n//\n//  PS 侧为什么用 TB 直驱寄存器："
+  },
+  {
+    "id": "tb_board_pl_xsim",
+    "path": "graduation_project/sim/tb_board_pl_xsim.sv",
+    "dut": [],
+    "checks": [
+      {
+        "line": 28,
+        "text": "//    PASS1  MIG init_calib_complete 拉高"
+      },
+      {
+        "line": 29,
+        "text": "//    PASS2  AXI4-Lite VIP 写 CTRL(0x008) / 读 STATUS(0x038) 成功（RESP=OKAY）"
+      },
+      {
+        "line": 30,
+        "text": "//    PASS3  写 START 后 tstate 离开 T_CLEAR(6)"
+      },
+      {
+        "line": 429,
+        "text": "//    simulate.log 恒为 0B ⇒ 事后无法复盘。这里 TB 自己 $fopen 一份，"
+      },
+      {
+        "line": 449,
+        "text": "//   ⇒ voxel_q12 MISMATCH 463029 B（4.82%），而 event_int8/ldr_u8 全 PASS。"
+      },
+      {
+        "line": 464,
+        "text": "//   全部 `got=xx` ⇒ MISMATCH 1846741/9600000，是 TB 读法的锅，不是 DUT 写错。"
+      },
+      {
+        "line": 480,
+        "text": "fd_g = $fopen(path, \"rb\");"
+      },
+      {
+        "line": 501,
+        "text": "task automatic compare_golden(input string path, input [63:0] base,"
+      },
+      {
+        "line": 504,
+        "text": "fd_g = $fopen(path, \"rb\");"
+      },
+      {
+        "line": 529,
+        "text": "$display(\"[cmp] %-12s byte-exact PASS (%0d B)\", tag, n);"
+      },
+      {
+        "line": 531,
+        "text": "$display(\"[cmp] %-12s MISMATCH %0d / %0d bytes\", tag, mism, n);"
+      },
+      {
+        "line": 560,
+        "text": "//   tb_efhi_preprocess 用理想 ui_slv_ddr（写即可见）能跑出 PASS=3 +"
+      },
+      {
+        "line": 650,
+        "text": "$display(\"[ps] WREG 0x%03h <= 0x%08h  RESP=%0d  <-- FAIL\", a, d, m_bresp);"
+      },
+      {
+        "line": 706,
+        "text": "integer    ti, pass_cnt;"
+      },
+      {
+        "line": 712,
+        "text": "pass_cnt    = 0;"
+      },
+      {
+        "line": 716,
+        "text": "fd_log = $fopen(log_path, \"w\");"
+      },
+      {
+        "line": 746,
+        "text": "// ---- PASS1: 等 MIG 校准 ----"
+      },
+      {
+        "line": 750,
+        "text": "$display(\"[soc] PASS1: init_calib_complete=1 @ %0t ns\", $time);"
+      },
+      {
+        "line": 751,
+        "text": "pass_cnt = pass_cnt + 1;"
+      },
+      {
+        "line": 755,
+        "text": "$display(\"[soc] FAIL: MIG 500us 未校准\");"
+      },
+      {
+        "line": 756,
+        "text": "$display(\"TEST_FAIL (MIG calib timeout)\");"
+      },
+      {
+        "line": 764,
+        "text": "// ---- PASS2: AXI-Lite 前门读写 ----"
+      },
+      {
+        "line": 768,
+        "text": "$display(\"[soc] PASS2: AXI-Lite 通路打通, STATUS=0x%08h\", st);"
+      },
+      {
+        "line": 769,
+        "text": "pass_cnt = pass_cnt + 1;"
+      },
+      {
+        "line": 800,
+        "text": "$display(\"[soc] RESULT: FAIL —— 事件文件为空或路径错误：%s\", golden_dir);"
+      },
+      {
+        "line": 801,
+        "text": "$display(\"TEST_FAIL (no events)\");"
+      },
+      {
+        "line": 865,
+        "text": "// ---- PASS3: 使能 IP 内清零 → START ----"
+      },
+      {
+        "line": 897,
+        "text": "//   ⇒ golden 全 MISMATCH（曾误判成\"事件读只发 1 个 AR\"的 IP bug）。"
+      },
+      {
+        "line": 937,
+        "text": "//   ① \"离开 T_CLEAR\" ⇒ 44us 就 break ⇒ ACCEPTED=40、golden 全 MISMATCH"
+      },
+      {
+        "line": 938,
+        "text": "//   ② \"!BUSY(bit0)\" ⇒ T_EVT 期间 BUSY 不是恒 1 ⇒ 6ms 就误判完成、PASS3 打 6 次"
+      },
+      {
+        "line": 942,
+        "text": "//     （实测 PASS3 刷了 4611 次、$finish 从未执行）。"
+      },
+      {
+        "line": 948,
+        "text": "pass_cnt = pass_cnt + 1;"
+      },
+      {
+        "line": 949,
+        "text": "$display(\"[soc] PASS3: IP 完成（tstate=%0d STATUS=0x%08h）@ poll %0d（%0d us）\","
+      },
+      {
+        "line": 973,
+        "text": "compare_golden({golden_dir, \"/event_int8_hwc.bin\"},"
+      },
+      {
+        "line": 976,
+        "text": "compare_golden($sformatf(\"%s/ldr_golden_%s.bin\", golden_dir, ldr_frame),"
+      },
+      {
+        "line": 988,
+        "text": "compare_golden({golden_dir, \"/voxel_q12_hwc.bin\"},"
+      },
+      {
+        "line": 1020,
+        "text": "$display(\"[soc] RESULT: FAIL —— scratch 泄漏到 AXI 主口（SCRATCH_NATIVE 应为 1）\");"
+      },
+      {
+        "line": 1021,
+        "text": "$display(\"TEST_FAIL (scratch leaked to AXI)\");"
+      },
+      {
+        "line": 1023,
+        "text": "$display(\"[soc] RESULT: PASS —— T_CLEAR 已进入并离开，event_out/ldr_out 逐字节一致 (mism=%0d)\","
+      },
+      {
+        "line": 1025,
+        "text": "$display(\"TEST_PASS\");"
+      },
+      {
+        "line": 1027,
+        "text": "$display(\"[soc] RESULT: FAIL —— 进了 T_CLEAR(6) 但没离开（stuck）\");"
+      },
+      {
+        "line": 1028,
+        "text": "$display(\"TEST_FAIL (T_CLEAR stuck)\");"
+      },
+      {
+        "line": 1030,
+        "text": "$display(\"[soc] RESULT: FAIL —— 从未进入 T_CLEAR(6)（clear_en 未生效）\");"
+      },
+      {
+        "line": 1031,
+        "text": "$display(\"TEST_FAIL (T_CLEAR never entered)\");"
+      },
+      {
+        "line": 1033,
+        "text": "$display(\"[soc] RESULT: FAIL —— 输出与 golden 不一致（mism=%0d 字节）\", g_mism);"
+      },
+      {
+        "line": 1034,
+        "text": "$display(\"TEST_FAIL (golden mismatch)\");"
+      },
+      {
+        "line": 1047,
+        "text": "$display(\"TEST_FAIL (watchdog)\");"
+      },
+      {
+        "line": 1095,
+        "text": "// ★ proto_err_cnt 只告警、不 FAIL（限 8 次）"
+      },
+      {
+        "line": 1102,
+        "text": "//   ⇒ 这条告警不代表 DUT 错，不能用来 FAIL。"
+      }
+    ],
+    "runners": [
+      "graduation_project/scripts/run_xsim_board_smc.tcl"
+    ],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n//  tb_board_pl_xsim.sv —— 板级仿真：**不使用 PS VIP**\n//\n//  用户要求的架构替换：\n//    原：PS VIP 的 M_AXI_HPM0_FPD  → axi_smc_ctrl → efhi.S_AXI   (写寄存器)\n//        PS VIP 的 S_AXI_HP0_FPD   → 官方 PS DDR 模型            (数据口)\n//\n//    现：axi_vip_axil_mst (官方 AXI4-Lite MASTER VIP) → efhi.S_AXI\n//        axi_bram_ctrl      (官方 AXI4 slave memory)  ← SmartConnect M00_AXI\n//\n//  完整拓扑：\n//\n//    axi_vip_axil_mst (官方 AXI4-Lite MASTER, 12b/32b)\n//         │ m_axi_* (AXI4-Lite)\n//         ▼\n//    efhi_preprocess_ip_wrap           ← DUT（就是 BD 里的 system_efhi_0_0）"
+  },
+  {
+    "id": "tb_board_pl_xsim_smc",
+    "path": "graduation_project/sim/tb_board_pl_xsim_smc.sv",
+    "dut": [],
+    "checks": [
+      {
+        "line": 28,
+        "text": "//    PASS1  MIG init_calib_complete 拉高"
+      },
+      {
+        "line": 29,
+        "text": "//    PASS2  AXI4-Lite VIP 写 CTRL(0x008) / 读 STATUS(0x038) 成功（RESP=OKAY）"
+      },
+      {
+        "line": 30,
+        "text": "//    PASS3  写 START 后 tstate 离开 T_CLEAR(6)"
+      },
+      {
+        "line": 435,
+        "text": "//    simulate.log 恒为 0B ⇒ 事后无法复盘。这里 TB 自己 $fopen 一份，"
+      },
+      {
+        "line": 455,
+        "text": "//   ⇒ voxel_q12 MISMATCH 463029 B（4.82%），而 event_int8/ldr_u8 全 PASS。"
+      },
+      {
+        "line": 470,
+        "text": "//   全部 `got=xx` ⇒ MISMATCH 1846741/9600000，是 TB 读法的锅，不是 DUT 写错。"
+      },
+      {
+        "line": 486,
+        "text": "fd_g = $fopen(path, \"rb\");"
+      },
+      {
+        "line": 507,
+        "text": "task automatic compare_golden(input string path, input [63:0] base,"
+      },
+      {
+        "line": 510,
+        "text": "fd_g = $fopen(path, \"rb\");"
+      },
+      {
+        "line": 535,
+        "text": "$display(\"[cmp] %-12s byte-exact PASS (%0d B)\", tag, n);"
+      },
+      {
+        "line": 537,
+        "text": "$display(\"[cmp] %-12s MISMATCH %0d / %0d bytes\", tag, mism, n);"
+      },
+      {
+        "line": 566,
+        "text": "//   tb_efhi_preprocess 用理想 ui_slv_ddr（写即可见）能跑出 PASS=3 +"
+      },
+      {
+        "line": 656,
+        "text": "$display(\"[ps] WREG 0x%03h <= 0x%08h  RESP=%0d  <-- FAIL\", a, d, m_bresp);"
+      },
+      {
+        "line": 712,
+        "text": "integer    ti, pass_cnt;"
+      },
+      {
+        "line": 718,
+        "text": "pass_cnt    = 0;"
+      },
+      {
+        "line": 722,
+        "text": "fd_log = $fopen(log_path, \"w\");"
+      },
+      {
+        "line": 752,
+        "text": "// ---- PASS1: 等 MIG 校准 ----"
+      },
+      {
+        "line": 756,
+        "text": "$display(\"[soc] PASS1: init_calib_complete=1 @ %0t ns\", $time);"
+      },
+      {
+        "line": 757,
+        "text": "pass_cnt = pass_cnt + 1;"
+      },
+      {
+        "line": 761,
+        "text": "$display(\"[soc] FAIL: MIG 500us 未校准\");"
+      },
+      {
+        "line": 762,
+        "text": "$display(\"TEST_FAIL (MIG calib timeout)\");"
+      },
+      {
+        "line": 770,
+        "text": "// ---- PASS2: AXI-Lite 前门读写 ----"
+      },
+      {
+        "line": 774,
+        "text": "$display(\"[soc] PASS2: AXI-Lite 通路打通, STATUS=0x%08h\", st);"
+      },
+      {
+        "line": 775,
+        "text": "pass_cnt = pass_cnt + 1;"
+      },
+      {
+        "line": 802,
+        "text": "$display(\"[soc] RESULT: FAIL —— 事件文件为空或路径错误：%s\", golden_dir);"
+      },
+      {
+        "line": 803,
+        "text": "$display(\"TEST_FAIL (no events)\");"
+      },
+      {
+        "line": 867,
+        "text": "// ---- PASS3: 使能 IP 内清零 → START ----"
+      },
+      {
+        "line": 899,
+        "text": "//   ⇒ golden 全 MISMATCH（曾误判成\"事件读只发 1 个 AR\"的 IP bug）。"
+      },
+      {
+        "line": 939,
+        "text": "//   ① \"离开 T_CLEAR\" ⇒ 44us 就 break ⇒ ACCEPTED=40、golden 全 MISMATCH"
+      },
+      {
+        "line": 940,
+        "text": "//   ② \"!BUSY(bit0)\" ⇒ T_EVT 期间 BUSY 不是恒 1 ⇒ 6ms 就误判完成、PASS3 打 6 次"
+      },
+      {
+        "line": 944,
+        "text": "//     （实测 PASS3 刷了 4611 次、$finish 从未执行）。"
+      },
+      {
+        "line": 950,
+        "text": "pass_cnt = pass_cnt + 1;"
+      },
+      {
+        "line": 951,
+        "text": "$display(\"[soc] PASS3: IP 完成（tstate=%0d STATUS=0x%08h）@ poll %0d（%0d us）\","
+      },
+      {
+        "line": 975,
+        "text": "compare_golden({golden_dir, \"/event_int8_hwc.bin\"},"
+      },
+      {
+        "line": 978,
+        "text": "compare_golden($sformatf(\"%s/ldr_golden_%s.bin\", golden_dir, ldr_frame),"
+      },
+      {
+        "line": 990,
+        "text": "compare_golden({golden_dir, \"/voxel_q12_hwc.bin\"},"
+      },
+      {
+        "line": 1022,
+        "text": "$display(\"[soc] RESULT: FAIL —— scratch 泄漏到 AXI 主口（SCRATCH_NATIVE 应为 1）\");"
+      },
+      {
+        "line": 1023,
+        "text": "$display(\"TEST_FAIL (scratch leaked to AXI)\");"
+      },
+      {
+        "line": 1025,
+        "text": "$display(\"[soc] RESULT: PASS —— T_CLEAR 已进入并离开，event_out/ldr_out 逐字节一致 (mism=%0d)\","
+      },
+      {
+        "line": 1027,
+        "text": "$display(\"TEST_PASS\");"
+      },
+      {
+        "line": 1029,
+        "text": "$display(\"[soc] RESULT: FAIL —— 进了 T_CLEAR(6) 但没离开（stuck）\");"
+      },
+      {
+        "line": 1030,
+        "text": "$display(\"TEST_FAIL (T_CLEAR stuck)\");"
+      },
+      {
+        "line": 1032,
+        "text": "$display(\"[soc] RESULT: FAIL —— 从未进入 T_CLEAR(6)（clear_en 未生效）\");"
+      },
+      {
+        "line": 1033,
+        "text": "$display(\"TEST_FAIL (T_CLEAR never entered)\");"
+      },
+      {
+        "line": 1035,
+        "text": "$display(\"[soc] RESULT: FAIL —— 输出与 golden 不一致（mism=%0d 字节）\", g_mism);"
+      },
+      {
+        "line": 1036,
+        "text": "$display(\"TEST_FAIL (golden mismatch)\");"
+      },
+      {
+        "line": 1049,
+        "text": "$display(\"TEST_FAIL (watchdog)\");"
+      },
+      {
+        "line": 1097,
+        "text": "// ★ proto_err_cnt 只告警、不 FAIL（限 8 次）"
+      },
+      {
+        "line": 1104,
+        "text": "//   ⇒ 这条告警不代表 DUT 错，不能用来 FAIL。"
+      }
+    ],
+    "runners": [
+      "graduation_project/scripts/run_xsim_board_smc.tcl"
+    ],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n//  tb_board_pl_xsim.sv —— 板级仿真：**不使用 PS VIP**\n//\n//  用户要求的架构替换：\n//    原：PS VIP 的 M_AXI_HPM0_FPD  → axi_smc_ctrl → efhi.S_AXI   (写寄存器)\n//        PS VIP 的 S_AXI_HP0_FPD   → 官方 PS DDR 模型            (数据口)\n//\n//    现：axi_vip_axil_mst (官方 AXI4-Lite MASTER VIP) → efhi.S_AXI\n//        axi_bram_ctrl      (官方 AXI4 slave memory)  ← SmartConnect M00_AXI\n//\n//  完整拓扑：\n//\n//    axi_vip_axil_mst (官方 AXI4-Lite MASTER, 12b/32b)\n//         │ m_axi_* (AXI4-Lite)\n//         ▼\n//    efhi_preprocess_ip_wrap           ← DUT（就是 BD 里的 system_efhi_0_0）"
+  },
+  {
+    "id": "tb_dm_cmd",
+    "path": "graduation_project/sim/tb_dm_cmd.sv",
+    "dut": [],
+    "checks": [
+      {
+        "line": 138,
+        "text": "int pass_n = 0, fail_n = 0;"
+      },
+      {
+        "line": 141,
+        "text": "pass_n = pass_n + 1;"
+      },
+      {
+        "line": 142,
+        "text": "$display(\"  [PASS] %-30s %s\", name, detail);"
+      },
+      {
+        "line": 144,
+        "text": "fail_n = fail_n + 1;"
+      },
+      {
+        "line": 145,
+        "text": "$display(\"  [FAIL] %-30s %s\", name, detail);"
+      },
+      {
+        "line": 252,
+        "text": "$display(\" tb_dm_cmd SUMMARY pass=%0d fail=%0d\", pass_n, fail_n);"
+      },
+      {
+        "line": 253,
+        "text": "if (fail_n == 0) $display(\" DM_CMD_LAYOUT_OK\");"
+      },
+      {
+        "line": 254,
+        "text": "else             $display(\" DM_CMD_LAYOUT_MISMATCH <= 位域猜错，必须修正\");"
+      },
+      {
+        "line": 256,
+        "text": "if (fail_n != 0) $fatal(1, \"命令字位域校验失败\");"
+      },
+      {
+        "line": 263,
+        "text": "$fatal(1, \"超时\");"
+      }
+    ],
+    "runners": [
+      "graduation_project/scripts/dm_cmd_probe.tcl"
+    ],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// =============================================================================\n// tb_dm_cmd.sv —— ★实证校验 AXI DataMover 72 bit 命令字的位域★\n//\n// 为什么必须实测：命令字写错不会报错，只会**静默传错字节数**\n//   （BTT 位置错 ⇒ 长度错；SADDR 错 ⇒ 读错地址）。文档与记忆都不可靠。\n//\n// 做法：例化真实的 dm256（官方 axi_datamover v5.1 行为模型，未加密）\n//       → 发命令 → 观察它发出的 AXI AR 与 m_axis 流 → 与期望比对\n//\n// 判据：T1 SADDR 位域 / T2 BTT 位域+beat 数 / T3 BTT 高位被忽略\n//       T4 burst 上限 64 拍 / T5 EOF 位域 / T6 TAG 不影响行为\n// =============================================================================\n`timescale 1ns/1ps\n\nmodule tb_dm_cmd;\n"
+  },
+  {
+    "id": "tb_dm_model",
+    "path": "graduation_project/sim/tb_dm_model.sv",
+    "dut": [
+      "axi_datamover_model"
+    ],
+    "checks": [
+      {
+        "line": 93,
+        "text": "int pass_n = 0, fail_n = 0;"
+      },
+      {
+        "line": 95,
+        "text": "if (c) begin pass_n++; $display(\"  [PASS] %-28s %s\", nm, d); end"
+      },
+      {
+        "line": 96,
+        "text": "else   begin fail_n++; $display(\"  [FAIL] %-28s %s\", nm, d); end"
+      },
+      {
+        "line": 164,
+        "text": "$display(\" tb_dm_model SUMMARY pass=%0d fail=%0d\", pass_n, fail_n);"
+      },
+      {
+        "line": 165,
+        "text": "if (fail_n == 0) $display(\" DM_MODEL_OK\");"
+      },
+      {
+        "line": 166,
+        "text": "else             $display(\" DM_MODEL_FAIL\");"
+      },
+      {
+        "line": 168,
+        "text": "if (fail_n != 0) $fatal(1, \"模型自检失败\");"
+      },
+      {
+        "line": 172,
+        "text": "initial begin #2_000_000; $display(\"[tb_dm_model] TIMEOUT\"); $fatal(1, \"超时\"); end"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// =============================================================================\n// tb_dm_model.sv —— axi_datamover_model 自检\n//\n// 判据：\n//   M1  单 burst：btt=160（5 拍）→ 出 5 拍，数据 = 地址>>5（递增），第 5 拍 tlast=1\n//   M2  跨 burst：btt=4096（128 拍 = 2×64）→ 出 128 拍，ARLEN 依次 63、63\n//   M3  BTT 非 32 倍数：btt=100（3.125 拍 → 4 拍），最后一拍 tkeep 只标记 4 字节\n//   M4  EOF=0 时 tlast 不置\n//   M5  ARSIZE=5 / ARBURST=01\n// =============================================================================\n`timescale 1ns/1ps\n\nmodule tb_dm_model;\n\n  logic clk = 1'b0, rstn = 1'b0;\n  always #5 clk = ~clk;"
+  },
+  {
+    "id": "tb_efhi_axiram",
+    "path": "graduation_project/sim/tb_efhi_axiram.sv",
+    "dut": [
+      "efhi_preprocess_top"
+    ],
+    "checks": [
+      {
+        "line": 264,
+        "text": "task automatic compare_file(input string path, input [63:0] addr,"
+      },
+      {
+        "line": 269,
+        "text": "fd = $fopen(path, \"rb\");"
+      },
+      {
+        "line": 298,
+        "text": "$display(\"[cmp] %-12s byte-exact PASS (%0d B)\", tag, nread);"
+      },
+      {
+        "line": 300,
+        "text": "$display(\"[cmp] %-12s MISMATCH %0d / %0d bytes\", tag, mism, nread);"
+      },
+      {
+        "line": 327,
+        "text": "fd = $fopen({golden_dir, \"/events_event2d.bin\"}, \"rb\");"
+      },
+      {
+        "line": 347,
+        "text": "fd = $fopen($sformatf(\"%s/aps_frame_%s.bin\", golden_dir, ldr_frame), \"rb\");"
+      },
+      {
+        "line": 400,
+        "text": "$display(\"[tb] ERROR: ABI mismatch: %h\", rd);"
+      },
+      {
+        "line": 479,
+        "text": "compare_file({golden_dir, \"/voxel_q12_hwc.bin\"}, SCRATCH_B_BASE, 9_600_000, \"voxel_q12_B\");"
+      },
+      {
+        "line": 497,
+        "text": "compare_file({golden_dir, \"/voxel_q12_hwc.bin\"},  SCRATCH_A_BASE, 9_600_000, \"voxel_q12\");"
+      },
+      {
+        "line": 498,
+        "text": "compare_file({golden_dir, \"/event_int8_hwc.bin\"}, EVENT_OUT_BASE, 2_400_000, \"event_int8\");"
+      },
+      {
+        "line": 500,
+        "text": "compare_file($sformatf(\"%s/ldr_golden_%s.bin\", golden_dir, ldr_frame), LDR_OUT_BASE, 1_440_000, \"ldr_u8\");"
+      },
+      {
+        "line": 506,
+        "text": "if (g_mism == 0) $display(\"==> E2E COMPARE: PASS @%0t\", $time);"
+      },
+      {
+        "line": 507,
+        "text": "else             $display(\"==> E2E COMPARE: FAIL (%0d bytes differ) @%0t\", g_mism, $time);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_efhi_preprocess —— 端到端仿真：AXI4 从设备 DDR 模型 + golden 逐字节比对\n//\n//   流程：\n//     1) events_event2d.bin -> DDR 模型（EVT_BASE）\n//     2) 扫描记录求 t0 = min(t)（与 gen_golden.py 的 t0 口径一致）\n//     3) AXI4-Lite 配置寄存器（窗口 / EVT_ADDR / REC_COUNT / 地址 / NUM_ENGINES）\n//     4) START（含 IRQ_EN）-> 等待完成中断（或超时）\n//     5) 读状态 + 分层比对：\n//          event_int8_hwc.bin  vs  mem[EVENT_OUT_BASE]   （最终输出）\n//          voxel_q12_hwc.bin   vs  mem[SCRATCH_A_BASE]   （中间级 Q12 体素）\n//\n//   运行：+GOLDEN_DIR=<dir> +MAX_CYCLES=<n>\n//     iverilog -g2012 -I rtl/rtl -o build/tb_e2e.vvp rtl/rtl/*.sv rtl/tb/tb_efhi_preprocess.sv\n//     vvp build/tb_e2e.vvp +GOLDEN_DIR=out_golden_small\n// ============================================================================"
+  },
+  {
+    "id": "tb_efhi_preprocess",
+    "path": "graduation_project/sim/tb_efhi_preprocess.sv",
+    "dut": [
+      "efhi_preprocess_top"
+    ],
+    "checks": [
+      {
+        "line": 494,
+        "text": "// ⇒ 比对全绿也是假的（§139/§140 就是这么被坑的）。直接 fail-fast。"
+      },
+      {
+        "line": 496,
+        "text": "$fatal(1, \"[TB] 必须带 +define+NATIVE_SIM：本工程只有 AXI+UI 一条通路，全链路 AXI 已废弃\");"
+      },
+      {
+        "line": 700,
+        "text": "$display(\"[dm] DATA MISMATCH beat#%0d ar=%h rd=%h got=%h exp=%h\","
+      },
+      {
+        "line": 871,
+        "text": "//   之前 voxel 一直从 TB 的 mem[] 读，native 下那里根本没有 SC 累加结果 ⇒ 必然 FAIL。"
+      },
+      {
+        "line": 884,
+        "text": "task automatic compare_file(input string path, input [63:0] addr,"
+      },
+      {
+        "line": 892,
+        "text": "fd = $fopen(path, \"rb\");"
+      },
+      {
+        "line": 921,
+        "text": "$display(\"[cmp] %-12s byte-exact PASS (%0d B)\", tag, nread);"
+      },
+      {
+        "line": 923,
+        "text": "$display(\"[cmp] %-12s MISMATCH %0d / %0d bytes\", tag, mism, nread);"
+      },
+      {
+        "line": 1304,
+        "text": "fd = $fopen({golden_dir, \"/events_event2d.bin\"}, \"rb\");"
+      },
+      {
+        "line": 1324,
+        "text": "fd = $fopen($sformatf(\"%s/aps_frame_%s.bin\", golden_dir, ldr_frame), \"rb\");"
+      },
+      {
+        "line": 1346,
+        "text": "fd = $fopen($sformatf(\"%s/%s_voxel_int32_hwc.bin\", real_quant, ldr_frame), \"rb\");"
+      },
+      {
+        "line": 1455,
+        "text": "$display(\"[tb] ERROR: ABI mismatch: %h\", rd);"
+      },
+      {
+        "line": 1498,
+        "text": "$display(\"[tb] DRAIN check PASS (outstanding/engines/pending all zeroed before datapath reset)\");"
+      },
+      {
+        "line": 1565,
+        "text": "//   历史：曾写成 (irq && tstate==T_DONE)，导致 AXI base 从 PASS 退化为 timeout 而未被发现。"
+      },
+      {
+        "line": 1576,
+        "text": "//   ⇒ win0_voxel 报 MISMATCH 3795058（39.5%），方向为\"金标 0、实际有值\"= 写还在补。"
+      },
+      {
+        "line": 1577,
+        "text": "//   证据（§105.2 已记录）：同一块 A 面在窗1 结束后比对 → byte-exact PASS"
+      },
+      {
+        "line": 1588,
+        "text": "// ★★§139【根因】`compare_file` 的读源靠 tag 前缀判断："
+      },
+      {
+        "line": 1592,
+        "text": "//   ⇒ win0_voxel 一直报 MISMATCH 3795058（固定值，因 mem[] 内容确定）"
+      },
+      {
+        "line": 1593,
+        "text": "//   而 \"voxel_q12\" 前缀匹配 ⇒ 读 u_mig_model（正确）⇒ PASS"
+      },
+      {
+        "line": 1594,
+        "text": "//   ⇒ 三者\"矛盾\"（win0_voxel FAIL / voxel_q12 PASS / PINGPONG OK）全部由此解释。"
+      },
+      {
+        "line": 1597,
+        "text": "compare_file({golden_dir, \"/voxel_q12_hwc.bin\"},  SCRATCH_A_BASE, 9_600_000, \"win0_voxel\", 1'b1);"
+      },
+      {
+        "line": 1598,
+        "text": "compare_file({golden_dir, \"/event_int8_hwc.bin\"}, EVENT_OUT_BASE, 2_400_000, \"win0_event\");"
+      },
+      {
+        "line": 1599,
+        "text": "compare_file($sformatf(\"%s/ldr_golden_%s.bin\", golden_dir, ldr_frame), LDR_OUT_BASE, 1_440_000, \"win0_ldr\");"
+      },
+      {
+        "line": 1814,
+        "text": "compare_file({golden_dir, \"/voxel_q12_hwc.bin\"}, SCRATCH_A_BASE, 9_600_000, \"voxel_q12_pre\");"
+      },
+      {
+        "line": 1831,
+        "text": "compare_file({golden_dir, \"/voxel_q12_hwc.bin\"}, SCRATCH_B_BASE, 9_600_000, \"voxel_q12_B\");"
+      },
+      {
+        "line": 1930,
+        "text": "compare_file($sformatf(\"%s/%s_event_i8_hwc.bin\", real_quant, ldr_frame),"
+      },
+      {
+        "line": 1939,
+        "text": "compare_file({golden_dir, \"/voxel_q12_hwc.bin\"},  SCRATCH_A_BASE, 9_600_000, \"voxel_q12\");"
+      },
+      {
+        "line": 1940,
+        "text": "compare_file({golden_dir, \"/event_int8_hwc.bin\"}, EVENT_OUT_BASE, 2_400_000, \"event_int8\");"
+      },
+      {
+        "line": 1942,
+        "text": "compare_file($sformatf(\"%s/ldr_golden_%s.bin\", golden_dir, ldr_frame), LDR_OUT_BASE, 1_440_000, \"ldr_u8\");"
+      },
+      {
+        "line": 1949,
+        "text": "if (g_mism == 0) $display(\"==> E2E COMPARE: PASS @%0t\", $time);"
+      },
+      {
+        "line": 1950,
+        "text": "else             $display(\"==> E2E COMPARE: FAIL (%0d bytes differ) @%0t\", g_mism, $time);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_efhi_preprocess —— 端到端仿真：AXI4 从设备 DDR 模型 + golden 逐字节比对\n//\n//   流程：\n//     1) events_event2d.bin -> DDR 模型（EVT_BASE）\n//     2) 扫描记录求 t0 = min(t)（与 gen_golden.py 的 t0 口径一致）\n//     3) AXI4-Lite 配置寄存器（窗口 / EVT_ADDR / REC_COUNT / 地址 / NUM_ENGINES）\n//     4) START（含 IRQ_EN）-> 等待完成中断（或超时）\n//     5) 读状态 + 分层比对：\n//          event_int8_hwc.bin  vs  mem[EVENT_OUT_BASE]   （最终输出）\n//          voxel_q12_hwc.bin   vs  mem[SCRATCH_A_BASE]   （中间级 Q12 体素）\n//\n//   运行：+GOLDEN_DIR=<dir> +MAX_CYCLES=<n>\n//     iverilog -g2012 -I rtl/rtl -o build/tb_e2e.vvp rtl/rtl/*.sv rtl/tb/tb_efhi_preprocess.sv\n//     vvp build/tb_e2e.vvp +GOLDEN_DIR=out_golden_small\n// ============================================================================"
+  },
+  {
+    "id": "tb_efhi_vip",
+    "path": "graduation_project/sim/tb_efhi_vip.sv",
+    "dut": [
+      "efhi_preprocess_top"
+    ],
+    "checks": [
+      {
+        "line": 21,
+        "text": "// PASS_THROUGH 模式对应 axi_vip_slv_passthrough_t + start_monitor()。"
+      },
+      {
+        "line": 40,
+        "text": "//   new 出 passthrough agent 并 start_monitor()。"
+      },
+      {
+        "line": 41,
+        "text": "axi_vip_slv_passthrough_t pt_agent;"
+      },
+      {
+        "line": 44,
+        "text": "pt_agent = new(\"passthrough vip agent\", u_axi_vip.inst.IF);"
+      },
+      {
+        "line": 45,
+        "text": "pt_agent.set_agent_tag(\"Passthrough VIP\");"
+      },
+      {
+        "line": 48,
+        "text": "$display(\"[tb] VIP passthrough agent created & monitor started @%0t\", $time);"
+      },
+      {
+        "line": 52,
+        "text": "pt_tr = new(\"passthrough monitor transaction\");"
+      },
+      {
+        "line": 371,
+        "text": "task automatic compare_file(input string path, input [63:0] addr,"
+      },
+      {
+        "line": 376,
+        "text": "fd = $fopen(path, \"rb\");"
+      },
+      {
+        "line": 405,
+        "text": "$display(\"[cmp] %-12s byte-exact PASS (%0d B)\", tag, nread);"
+      },
+      {
+        "line": 407,
+        "text": "$display(\"[cmp] %-12s MISMATCH %0d / %0d bytes\", tag, mism, nread);"
+      },
+      {
+        "line": 434,
+        "text": "fd = $fopen({golden_dir, \"/events_event2d.bin\"}, \"rb\");"
+      },
+      {
+        "line": 454,
+        "text": "fd = $fopen($sformatf(\"%s/aps_frame_%s.bin\", golden_dir, ldr_frame), \"rb\");"
+      },
+      {
+        "line": 507,
+        "text": "$display(\"[tb] ERROR: ABI mismatch: %h\", rd);"
+      },
+      {
+        "line": 582,
+        "text": "compare_file({golden_dir, \"/voxel_q12_hwc.bin\"}, SCRATCH_B_BASE, 9_600_000, \"voxel_q12_B\");"
+      },
+      {
+        "line": 600,
+        "text": "compare_file({golden_dir, \"/voxel_q12_hwc.bin\"},  SCRATCH_A_BASE, 9_600_000, \"voxel_q12\");"
+      },
+      {
+        "line": 601,
+        "text": "compare_file({golden_dir, \"/event_int8_hwc.bin\"}, EVENT_OUT_BASE, 2_400_000, \"event_int8\");"
+      },
+      {
+        "line": 603,
+        "text": "compare_file($sformatf(\"%s/ldr_golden_%s.bin\", golden_dir, ldr_frame), LDR_OUT_BASE, 1_440_000, \"ldr_u8\");"
+      },
+      {
+        "line": 609,
+        "text": "if (g_mism == 0) $display(\"==> E2E COMPARE: PASS @%0t\", $time);"
+      },
+      {
+        "line": 610,
+        "text": "else             $display(\"==> E2E COMPARE: FAIL (%0d bytes differ) @%0t\", g_mism, $time);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_efhi_preprocess —— 端到端仿真：AXI4 从设备 DDR 模型 + golden 逐字节比对\n//\n//   流程：\n//     1) events_event2d.bin -> DDR 模型（EVT_BASE）\n//     2) 扫描记录求 t0 = min(t)（与 gen_golden.py 的 t0 口径一致）\n//     3) AXI4-Lite 配置寄存器（窗口 / EVT_ADDR / REC_COUNT / 地址 / NUM_ENGINES）\n//     4) START（含 IRQ_EN）-> 等待完成中断（或超时）\n//     5) 读状态 + 分层比对：\n//          event_int8_hwc.bin  vs  mem[EVENT_OUT_BASE]   （最终输出）\n//          voxel_q12_hwc.bin   vs  mem[SCRATCH_A_BASE]   （中间级 Q12 体素）\n//\n//   运行：+GOLDEN_DIR=<dir> +MAX_CYCLES=<n>\n//     iverilog -g2012 -I rtl/rtl -o build/tb_e2e.vvp rtl/rtl/*.sv rtl/tb/tb_efhi_preprocess.sv\n//     vvp build/tb_e2e.vvp +GOLDEN_DIR=out_golden_small\n// ============================================================================"
+  },
+  {
+    "id": "tb_efhi_vipslv",
+    "path": "graduation_project/sim/tb_efhi_vipslv.sv",
+    "dut": [
+      "efhi_preprocess_top"
+    ],
+    "checks": [
+      {
+        "line": 4,
+        "text": "//   拓扑（官方推荐形态，无 passthrough）："
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_efhi_vipslv —— xsim 主线：DUT + Xilinx SLAVE VIP（带 memory model）协议验证\n//\n//   拓扑（官方推荐形态，无 passthrough）：\n//       DUT.M_AXI  ──►  axi_vip_mem（INTERFACE_MODE=SLAVE, mem_model）\n//                        · start_slave() 自动产生 slave 时序（回 B / 回 R 数据）\n//                        · 内置协议检查器（axi_vip_axi4pc）\n//\n//   定位：**只做协议验证**（不做 golden 逐字节比对 —— 那由 tb_efhi_preprocess 在\n//         xsim/ModelSim 上完成）。因此内存内容全 0 即可，无需 backdoor 预填。\n//\n//   判据：DUT 跑完一窗（done irq）+ VIP 日志无 AXI4_* 协议错误\n// ============================================================================\n`timescale 1ns/1ps\n`include \"efhi_preprocess_defs.svh\"\nimport axi_vip_pkg::*;"
+  },
+  {
+    "id": "tb_evt_seek",
+    "path": "graduation_project/sim/tb_evt_seek.sv",
+    "dut": [
+      "evt_reader"
+    ],
+    "checks": [
+      {
+        "line": 223,
+        "text": "if (errors == 0) $display(\"=== tb_evt_seek PASS（5/5）===\");"
+      },
+      {
+        "line": 224,
+        "text": "else             $display(\"=== tb_evt_seek FAIL（%0d 项 ✗）===\", errors);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_evt_seek —— evt_reader 的「窗定位（seek）」单元测试台（TDD）\n//\n//  背景（v2 接口口径 ✓）：\n//    PS 给的 EVT_ADDR = **全帧（67 ms）事件基址**，REC_COUNT = **全帧记录条数**（≈650k）\n//    ⇒ 窗题：IP 必须自己在有序流里**定位** [t_end−T, t_end) 的起点，\n//       只读窗内那段（≈97k 条），否则会读完整帧（650k 条）⇒ 超预算 2× ✗\n//\n//  本测试台断言（三条）：\n//    ① 功能：accepted == 参考模型（窗内且 ROI 内）× · 首个/末个被接受记录的 ts 精确\n//    ② 性能：整窗读到的 **beat 数 ≤ 80**（seek：~10 探测 + 50 顺流 + 2 余量）\n//             —— 未实现 seek 时会读全帧 502 beat ⇒ 失败 ✓（RED）\n//    ③ 自检：bus_ovf == 0 ✓ · order_err == 0 ✓\n//\n//  数据：1000 条有序记录 ts(i) = 1000 + 10i（跨度 10 ms ✓，与真实数据同序 ✓）\n//        窗 = [19000, 20000) ⇒ i ∈ [900, 999] ⇒ 期望 accepted = 100 ✓"
+  },
+  {
+    "id": "tb_ldr_resize",
+    "path": "graduation_project/sim/tb_ldr_resize.sv",
+    "dut": [
+      "ldr_path"
+    ],
+    "checks": [
+      {
+        "line": 128,
+        "text": "int pass_b, fail_b;"
+      },
+      {
+        "line": 144,
+        "text": "pass_b = 0; fail_b = 0;"
+      },
+      {
+        "line": 150,
+        "text": "if (g == e) pass_b++;"
+      },
+      {
+        "line": 152,
+        "text": "if (fail_b < 4) $display(\"[tb] [%0d] r=%0d c=%0d ch=%0d exp=%02h got=%02h\", tag, r, c, ch, e, g);"
+      },
+      {
+        "line": 153,
+        "text": "fail_b++;"
+      },
+      {
+        "line": 157,
+        "text": "(fail_b == 0) ? $sformatf(\"byte-exact PASS (%0d B) OK\", pass_b)"
+      },
+      {
+        "line": 158,
+        "text": ": $sformatf(\"MISMATCH %0d / %0d BAD\", fail_b, pass_b + fail_b));"
+      },
+      {
+        "line": 191,
+        "text": "fd = $fopen(\"../msim/sim4k/aps_rows_0000.bin\", \"rb\");"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_ldr_resize —— ldr_path 单元测试（最简读/写桩，无 DDR 模型；秒级迭代）\n//\n//   用例集（每个用例可独立设几何 ✓）：\n//     1/2  小几何 1:1（含 BGR↔RGB）—— 1:1 回归护栏 ✓\n//     3/4  小几何 resize3x3（含 BGR↔RGB）—— 面积平均 ✓\n//     5    **真实 4K 几何 resize3x3**（stride = 3840*3 = 11520；roi_x0 = 240）\n//          ⇒ 覆盖：真实 4K 行宽、ROI 列偏移 9*240 = 2160、3 行连续读 1080 拍、\n//                  2-beat 窗口在 ~1080 拍处的索引边界 ✓✓\n//     6    真实 4K 几何 1:1（720P 口径的整行读，stride 11520）✓\n//\n//   运行：vsim -c -do tb_ldr_resize.do\n// ============================================================================\n`timescale 1ns/1ps\n\nmodule tb_ldr_resize;"
+  },
+  {
+    "id": "tb_mig_official",
+    "path": "graduation_project/sim/tb_mig_official.sv",
+    "dut": [
+      "mig_ui_master"
+    ],
+    "checks": [
+      {
+        "line": 235,
+        "text": "$display(\"[off] FAIL(rx timeout): rx=%0d / tx=%0d  已等 2e6 ui_clk\", rx_beats, tx_beats);"
+      },
+      {
+        "line": 240,
+        "text": "$fatal(1);"
+      },
+      {
+        "line": 252,
+        "text": "$display(\"[off] PASS\");"
+      },
+      {
+        "line": 254,
+        "text": "$display(\"[off] FAIL\");"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// =============================================================================\n//  tb_mig_official.sv —— 用**官方 MIG 仿真网表**（ddr4_0_sim_netlist.v）测 mig_ui_master\n//\n//  与 tb_mig_ui_min 的区别（这是关键）：\n//    tb_mig_ui_min 用手写的简化 PL DDR 模型（app_rdy / app_rd_data_end 都是我猜的）\n//    本 TB 用 Xilinx 官方 ddr4_v2_2_17 的行为网表，包含：\n//      · 真实的 app_rdy 时序（命令 FIFO 深度、bank 冲突、tRRD/tFAW 等）\n//      · 真实的 app_rd_data_end（BL8 末拍）\n//      · 真实的读延迟（DDR4 校准后的 tRCD/tCL + UI 流水）\n//      · 真实的 init_calib_complete 校准流程\n//\n//  这正是\"真板挂了、简化模型不挂\"时该做的对照实验。\n//\n//  编译（msim/xsim_off/ 下）：\n//    xvlog -sv ../..../rtl/rtl/mig_ui_master.sv ../..../rtl/tb/tb_mig_official.sv\n//    xvlog ../../fpga/vivado_proj_t22/efhi_axu15eg.srcs/sources_1/ip/ddr4_0/ddr4_0_sim_netlist.v"
+  },
+  {
+    "id": "tb_mig_ui_min",
+    "path": "graduation_project/sim/tb_mig_ui_min.sv",
+    "dut": [
+      "mig_ui_master"
+    ],
+    "checks": [
+      {
+        "line": 64,
+        "text": "//   RDY=0 恒取（前面已验证 PASS）；RDY=1 50% 占空；RDY=2 长阻塞（每 200 拍停 150 拍）"
+      },
+      {
+        "line": 231,
+        "text": "$display(\"[min] FAIL(ack): 第 %0d 笔 200000 拍没等到 rd_ack\", r);"
+      },
+      {
+        "line": 234,
+        "text": "$fatal(1);"
+      },
+      {
+        "line": 251,
+        "text": "$display(\"[min] FAIL(rx): 500000 拍内只收到 %0d / %0d 拍\", rx_beats, tx_beats);"
+      },
+      {
+        "line": 257,
+        "text": "$fatal(1);"
+      },
+      {
+        "line": 268,
+        "text": "$display(\"[min] PASS\");"
+      },
+      {
+        "line": 270,
+        "text": "$display(\"[min] FAIL\");"
+      },
+      {
+        "line": 271,
+        "text": "$fatal(1);"
+      },
+      {
+        "line": 279,
+        "text": "$fatal(1);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// =============================================================================\n//  tb_mig_ui_min.sv —— mig_ui_master 最小化隔离 TB（xsim）\n//\n//  目的：复现真板上 T_SCANQUANT 死锁（STATUS=0x3 恒定，BUSY 不落）。\n//\n//  主 TB 的 ui_slv_ddr 把 app_rdy 限成\"只允许 1 笔读在飞\"：\n//        assign app_rdy = (!ui_rst && !rbusy && ...) && bp_a;\n//  ⇒ mig_ui_master 的\"多笔在飞\"从未被真正激活。本 TB 用 +MULTI_RD 切换两套模型：\n//      MULTI_RD=0  单笔（等价主 TB 现状）\n//      MULTI_RD=1  多笔（与真 MIG 一致：命令队列 RDQ_D，队列未满 app_rdy=1，\n//                  数据严格 in-order 返回，读数据无 ready 反压）\n//\n//  判据：全部请求在超时内完成，接收拍数 == 发送拍数，DUT 无残留。\n//\n//  运行（msim/ 下）：\n//    xvlog -sv ../rtl/rtl/mig_ui_master.sv ../rtl/tb/tb_mig_ui_min.sv"
+  },
+  {
+    "id": "tb_mig_ui_selfcheck",
+    "path": "graduation_project/sim/tb_mig_ui_selfcheck.sv",
+    "dut": [
+      "axi4_to_mig_ui"
+    ],
+    "checks": [
+      {
+        "line": 83,
+        "text": "int pass = 0, fail = 0;"
+      },
+      {
+        "line": 85,
+        "text": "if (ok) begin pass++; $display(\"[sc] PASS %s\", msg); end"
+      },
+      {
+        "line": 86,
+        "text": "else begin fail++; $display(\"[sc] FAIL %s\", msg); end"
+      },
+      {
+        "line": 140,
+        "text": "if (bad <= 3) $display(\"[sc]   beat%0d @%h mismatch\", got, a + longint'(got*AB));"
+      },
+      {
+        "line": 180,
+        "text": "$display(\"[sc] SUMMARY pass=%0d fail=%0d\", pass, fail);"
+      },
+      {
+        "line": 181,
+        "text": "if (fail == 0) $display(\"[sc] ALL PASS\");"
+      },
+      {
+        "line": 187,
+        "text": "$display(\"[sc] TIMEOUT pass=%0d fail=%0d\", pass, fail);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_mig_ui_selfcheck —— axi4_to_mig_ui 桥 + ui_slv_ddr 的隔离自检\n//\n//   覆盖本工程实际用到的 AXI 形态：\n//     T1  32 B 单拍写 -> 32 B 单拍读（行内偏移，验证 mask 写与行内取数）\n//     T2  4 KB 写（128 拍，清零形态）-> 4 KB 读\n//     T3  8 拍读且**跨 512 B 行**（行内偏移 12 拍起）\n//     T4  32 B 写在行首/行尾边界\n//   判据：读回数据与\"按地址计算的期望值\"逐字节一致；UI 模型自身 MODEL OK。\n// ============================================================================\n`timescale 1ns/1ps\n\nmodule tb_mig_ui_selfcheck;\n\n  localparam int AXI_DW = 256;\n  localparam int AB     = AXI_DW/8;        // 32"
+  },
+  {
+    "id": "tb_mux_multi_otstd",
+    "path": "graduation_project/sim/tb_mux_multi_otstd.sv",
+    "dut": [
+      "axi_master_mux_multi"
+    ],
+    "checks": [
+      {
+        "line": 40,
+        "text": "int pass = 0, fail = 0;"
+      },
+      {
+        "line": 42,
+        "text": "if (ok) begin pass++; $display(\"[ot] PASS %s\", msg); end"
+      },
+      {
+        "line": 43,
+        "text": "else    begin fail++; $display(\"[ot] FAIL %s\", msg); end"
+      },
+      {
+        "line": 356,
+        "text": "$display(\"[ot] SUMMARY pass=%0d fail=%0d  ifq_peak=%0d tmo=%0d ar=%0d(SC=%0d other=%0d dup=%0d) r=%0d rX=%0d\","
+      },
+      {
+        "line": 357,
+        "text": "pass, fail, ifq_peak, dut.ifq_tmo_cnt, ar_n, ar_sc, ar_other, ar_dup, r_n, r_x_cnt);"
+      },
+      {
+        "line": 362,
+        "text": "if (fail == 0) $display(\"[ot] ALL PASS\");"
+      },
+      {
+        "line": 368,
+        "text": "$display(\"[ot] TIMEOUT pass=%0d fail=%0d ev_beats=%0d ifq_peak=%0d\", pass, fail, ev_beats, ifq_peak);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_mux_multi_otstd —— axi_master_mux_multi 的「读方向多笔在飞」隔离自测\n//\n//  为什么需要这个 TB（不变式 #18：验证基础设施必须能覆盖被测特性）：\n//    主回归从机模型 `axi_slv_ram` 的 `s_arready` 原实现要求 `arq_cnt==0 && !r_active`\n//    ⇒ **只接 1 笔在飞读**。于是\"DUT 是否真能多笔在飞\"从来没被验证过：\n//    DUT 一旦放开，第二笔 AR 必须等前一笔读完（实测 ~1000 拍/beat），滞留的 IFQ 条目\n//    还会触发超时强出队 ⇒ 孤儿数据 ⇒ 事件流错乱。\n//    本 TB 用 `+DDR_R_PIPE`（AR 队列按深度接受多笔，数据仍按序返回）来真正压这个特性。\n//\n//  判据（全部必须同时满足）：\n//    T1 单纯事件读 256 拍：数据逐字节正确、ev_rd_last 只落在最后一拍、无 IFQ 超时\n//    T2 事件读 512 拍 ∥ 8 笔 SC 读改写：\n//       · **ifq_cnt 峰值 ≥ 2**（证明真多笔在飞，不是串行）\n//       · SC 读回值正确、写回值落盘正确（含 hi 字 +4 地址）\n//       · ifq_tmo_cnt == 0（无条目滞留被强出队）"
+  },
+  {
+    "id": "tb_mux_selfcheck",
+    "path": "graduation_project/sim/tb_mux_selfcheck.sv",
+    "dut": [
+      "axi_master_mux_multi"
+    ],
+    "checks": [
+      {
+        "line": 313,
+        "text": "int unsigned pass = 0, fail = 0;"
+      },
+      {
+        "line": 315,
+        "text": "if (c) begin pass++; $display(\"[mx] %-46s PASS\", nm); end"
+      },
+      {
+        "line": 316,
+        "text": "else   begin fail++; $display(\"[mx] %-46s FAIL\", nm); end"
+      },
+      {
+        "line": 623,
+        "text": "$display(\"[mx] SUMMARY pass=%0d fail=%0d\", pass, fail);"
+      },
+      {
+        "line": 629,
+        "text": "$display(\"[mx] TIMEOUT (20 ms)  pass=%0d fail=%0d  gnt=%0d done=%0d err=%0d\","
+      },
+      {
+        "line": 630,
+        "text": "pass, fail, gnt_n, done_n, axi_err_code);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n//  axi_master_mux_multi 独立自测（不接 DUT，秒级）\n//  覆盖历史上出过问题的形态：\n//    T1 EV 单拍读                 T2 SCAN 32 拍读（恰好跨 4KB 边界）\n//    T3 APS 120 拍读（LDR 行读）   T4 SC 单 beat RMW\n//    T5 SC 2-beat 合并（lo/hi）    T6 OUT 连续写 64 笔（B 延迟 1）\n//    T7 OUT 连续写 32 笔（B 延迟 32，压 out_owner/wr_fifo）\n//    T8 合并压测（随机撤 wready/arready 下的 T2+T6）\n//  判据：\n//    · axi_err_code 始终为 0（含 \"b_hs && wr_empty\" 孤儿 B）\n//    · out_wr_gnt 次数 == out_wr_done 次数 == 写入笔数\n//    · 读回数据逐拍与存储器一致（按 AXI 字节通道重建）\n// ============================================================================\n`timescale 1ns/1ps\n\n// ★2026-10-28 改名：tb_axi_mux_selfcheck → tb_mux_selfcheck"
+  },
+  {
+    "id": "tb_mux_ui_clear",
+    "path": "graduation_project/sim/tb_mux_ui_clear.sv",
+    "dut": [
+      "axi_master_mux_multi",
+      "mig_ui_master"
+    ],
+    "checks": [
+      {
+        "line": 118,
+        "text": "int pass = 0, fail = 0;"
+      },
+      {
+        "line": 120,
+        "text": "if (ok) begin pass++; $display(\"[uc] PASS %s\", m); end"
+      },
+      {
+        "line": 121,
+        "text": "else    begin fail++; $display(\"[uc] FAIL %s\", m); end"
+      },
+      {
+        "line": 177,
+        "text": "$display(\"[uc] SUMMARY pass=%0d fail=%0d\", pass, fail);"
+      },
+      {
+        "line": 178,
+        "text": "if (fail == 0) $display(\"[uc] ALL PASS\");"
+      },
+      {
+        "line": 184,
+        "text": "$display(\"[uc] TIMEOUT pass=%0d fail=%0d  (ui_st=%0d wr_req=%b ack=%b valid=%b rdy=%b cmt=%b)\","
+      },
+      {
+        "line": 185,
+        "text": "pass, fail, dut.ui_st, ui_wr_req, ui_wr_ack, ui_wr_valid, ui_wr_ready, ui_wr_commit);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_mux_ui_clear —— WP5 第 A 步隔离验证：CLEAR 经 **MIG local bus** 写入 PL DDR\n//\n//   组成：axi_master_mux_multi(USE_NATIVE_PL=1) → mig_ui_master → ui_slv_ddr\n//   用例：先把模型存储填 0xFF，再发一笔 4KB 清零（out_wr_zero=1, beats=128），\n//        等 out_wr_done，然后检查 [base, base+4KB) 全 0，且 4KB 之后仍为 0xFF（无越界写）。\n//   判据：CLR-DATA 全零 + CLR-GUARD 未被改 + 模型 MODEL OK\n// ============================================================================\n`timescale 1ns/1ps\n\nmodule tb_mux_ui_clear;\n  localparam int DATA_W = 256;\n  localparam int AB     = DATA_W/8;      // 32 B\n  localparam int NBEAT  = 128;           // 4 KB\n  localparam longint unsigned BASE = 64'h0;\n"
+  },
+  {
+    "id": "tb_mux_ui_sc",
+    "path": "graduation_project/sim/tb_mux_ui_sc.sv",
+    "dut": [
+      "axi_master_mux_multi",
+      "ui_async_bridge"
+    ],
+    "checks": [
+      {
+        "line": 140,
+        "text": "int pass = 0, fail = 0;"
+      },
+      {
+        "line": 142,
+        "text": "if (ok) begin pass++; $display(\"[us] PASS %s\", m); end"
+      },
+      {
+        "line": 143,
+        "text": "else    begin fail++; $display(\"[us] FAIL %s\", m); end"
+      },
+      {
+        "line": 199,
+        "text": "$display(\"[us] SUMMARY pass=%0d fail=%0d\", pass, fail);"
+      },
+      {
+        "line": 200,
+        "text": "if (fail == 0) $display(\"[us] ALL PASS\");"
+      },
+      {
+        "line": 206,
+        "text": "$display(\"[us] TIMEOUT pass=%0d fail=%0d (ui_st=%0d sc_done=%b)\", pass, fail, dut.ui_st, sc_done);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_mux_ui_sc —— WP5 第 A 步（SC 写回）隔离验证\n//   读：走 AXI（本 TB 内建极简 AXI 从机，返回固定 rdata）\n//   写：走 **MIG local bus**（mig_ui_master → ui_slv_ddr）\n//   判据：目标 4 字节被写成指定值；相邻字节保持 0xFF（按 lane 的 strb 正确）；sc_done 有 tag\n// ============================================================================\n`timescale 1ns/1ps\n\nmodule tb_mux_ui_sc;\n  localparam int DATA_W = 256;\n  localparam int AB     = DATA_W/8;\n  localparam longint unsigned ADDR = 64'h0000_0064;   // lane = addr[4:2] = 1\n  localparam logic [31:0] WD_LO = 32'hDEAD_BEEF;\n\n  logic clk = 1'b0, reset_n = 1'b0;\n  always #5 clk = ~clk;"
+  },
+  {
+    "id": "tb_scratch_channel",
+    "path": "graduation_project/sim/tb_scratch_channel.sv",
+    "dut": [
+      "scratch_channel",
+      "ui_async_bridge"
+    ],
+    "checks": [
+      {
+        "line": 93,
+        "text": "int pass = 0, fail = 0;"
+      },
+      {
+        "line": 129,
+        "text": "pass++; $display(\"[sc] T1 CLEAR   PASS (0..127 全零, 128 保持 FF)\");"
+      },
+      {
+        "line": 131,
+        "text": "fail++; $display(\"[sc] T1 CLEAR   FAIL w0=%h w127=%h w128=%h\","
+      },
+      {
+        "line": 134,
+        "text": "if (beats_issued == NBEATS) begin pass++; $display(\"[sc] T2 配平     PASS issued=%0d\", beats_issued); end"
+      },
+      {
+        "line": 135,
+        "text": "else begin fail++; $display(\"[sc] T2 配平     FAIL issued=%0d expect=%0d\", beats_issued, NBEATS); end"
+      },
+      {
+        "line": 141,
+        "text": "pass++; $display(\"[sc] T3 SCAN    PASS beats=%0d last@%0d\", rd_beats_seen, rd_last_at);"
+      },
+      {
+        "line": 143,
+        "text": "fail++; $display(\"[sc] T3 SCAN    FAIL beats=%0d last@%0d expect=%0d\", rd_beats_seen, rd_last_at, NBEATS);"
+      },
+      {
+        "line": 149,
+        "text": "$display(\"[sc] SUMMARY pass=%0d fail=%0d %s\", pass, fail, (fail == 0) ? \"ALL PASS\" : \"FAILED\");"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_scratch_channel —— 独立 scratch 通道隔离 TB\n//\n//   判据：\n//     T1 CLEAR：预填 FF，清 128 拍(4 KB)，0..127 全零、128..143 保持 FF、done 一次\n//     T2 SCAN ：把同样 128 拍读回，数据全零且 rd_last 恰好在第 128 拍\n//     T3 配平 ：beats_issued == cmd_beats（两种原语各一次）\n//\n//   环境：channel(100 MHz) → ui_async_bridge → ui_slv_ddr(300 MHz)\n//        （与 tb_mux_ui_sc 同款拓扑，桥已单独验过 2/2）\n// ============================================================================\n`timescale 1ns/1ps\n\nmodule tb_scratch_channel;\n\n  logic clk = 1'b0;"
+  },
+  {
+    "id": "tb_scratch_clear",
+    "path": "graduation_project/sim/tb_scratch_clear.sv",
+    "dut": [
+      "axi_master_mux_multi",
+      "scratch_clear"
+    ],
+    "checks": [
+      {
+        "line": 29,
+        "text": "int pass = 0, fail = 0;"
+      },
+      {
+        "line": 31,
+        "text": "if (cond) begin pass = pass + 1; $display(\"[clr] PASS: %s\", msg); end"
+      },
+      {
+        "line": 32,
+        "text": "else      begin fail = fail + 1; $display(\"[clr] FAIL: %s\", msg); end"
+      },
+      {
+        "line": 276,
+        "text": "$display(\"[clr] SUMMARY pass=%0d fail=%0d (aw=%0d wbeats=%0d b=%0d)\", pass, fail, aw_snap, w_snap, b_snap);"
+      },
+      {
+        "line": 277,
+        "text": "if (fail == 0) $display(\"[clr] ALL PASS\");"
+      },
+      {
+        "line": 278,
+        "text": "else           $display(\"[clr] HAS FAILURE\");"
+      },
+      {
+        "line": 284,
+        "text": "$display(\"[clr] TIMEOUT pass=%0d fail=%0d\", pass, fail);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_scratch_clear —— scratch 清零引擎的**最小规模隔离 TB**（WP1）\n//\n//   覆盖：清零引擎 + 主口 OUT 写通道（多拍 burst / 全零模式）的组合\n//   判据：\n//     · 目标区间全部字节为 0，**区间外字节保持原值**（验证不越界写）\n//     · beats_issued == len/32（配平自证）\n//     · done 脉冲出现、busy 正确拉低\n//     · AXI 合规：burst 不跨 4 KB、W 拍数 == AWLEN+1、末拍 WLAST、每笔一个 B、\n//       无孤儿 B、字节通道映射符合 AXI4 A3.4.1、数据恒 0\n//\n//   编译（工作目录 msim/）：\n//     vlog -sv -work work +incdir+../rtl/rtl ../rtl/rtl/*.sv ../rtl/tb/tb_scratch_clear.sv\n//     vsim -c -do tb_scratch_clear.do\n// ============================================================================\n`timescale 1ns/1ps"
+  },
+  {
+    "id": "tb_smc_3si",
+    "path": "graduation_project/sim/tb_smc_3si.sv",
+    "dut": [],
+    "checks": [
+      {
+        "line": 277,
+        "text": "$display(\"[smc] PASS -- all 3 ports completed via axi_bram_ctrl\");"
+      },
+      {
+        "line": 279,
+        "text": "$display(\"[smc] FAIL -- stuck (S00=%0d S01=%0d S02=%0d / need %0d)\", d0, d1, d2, NREQ);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n//  tb_smc_3si.sv —— 板级架构仿真（官方从机版）\n//    3 路主口 -> 真实 system_axi_smc_data_0 网表 -> **官方 axi_bram_ctrl**\n//\n//  为什么用 axi_bram_ctrl：\n//    手写从机模型容易被怀疑\"是模型 bug 而不是 SmartConnect 问题\"。\n//    官方 IP 行为经过验证，能把两者彻底分开。\n//  BRAM 读数据接常量 0（只验证事务完成，不验数据）。\n// ============================================================================\n`timescale 1ns/1ps\nmodule tb_smc_3si;\n  // NREQ 由 +NREQ=<n> 指定（一次编译可跑多组，二分定位）\n  int NREQ = 4;\n  initial void'($value$plusargs(\"NREQ=%d\", NREQ));\n\n  logic clk = 0, reset_n = 0;"
+  },
+  {
+    "id": "tb_ui_bridge",
+    "path": "graduation_project/sim/tb_ui_bridge.sv",
+    "dut": [
+      "ui_async_bridge"
+    ],
+    "checks": [
+      {
+        "line": 67,
+        "text": "int pass = 0, fail = 0;"
+      },
+      {
+        "line": 97,
+        "text": "if (bad <= 4) $display(\"[br] MISMATCH beat%0d @%0h got=%h exp=%h\", i, a+i*B, rd_data, exp);"
+      },
+      {
+        "line": 118,
+        "text": "if (bad == 0) begin pass++; $display(\"[br] T1 整拍写读 逐字节一致 (%0d 拍)\", NW); end"
+      },
+      {
+        "line": 119,
+        "text": "else          begin fail++; $display(\"[br] T1 失败 %0d 字节\", bad); end"
+      },
+      {
+        "line": 141,
+        "text": "if (bad == 0) begin pass++; $display(\"[br] T2 部分掩码写 字节保持正确\"); end"
+      },
+      {
+        "line": 142,
+        "text": "else          begin fail++; $display(\"[br] T2 失败 %0d 拍\", bad); end"
+      },
+      {
+        "line": 144,
+        "text": "$display(\"[br] SUMMARY pass=%0d fail=%0d | 模型: cmd_wr=%0d wdf_end=%0d cmd_rd=%0d rd_beat=%0d err_pair=%0d\","
+      },
+      {
+        "line": 145,
+        "text": "pass, fail, u_mem.n_cmd_wr, u_mem.n_wdf_end, u_mem.n_cmd_rd, u_mem.n_rd_beat, u_mem.err_pair);"
+      },
+      {
+        "line": 153,
+        "text": "$display(\"[br] SUMMARY pass=%0d fail=%0d (TIMEOUT)\", pass, fail);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_ui_bridge —— ui_async_bridge（100 MHz ↔ 300 MHz native UI 异步桥）隔离验证\n//\n//   判据：写完 32 拍(1 KB)后逐拍读回逐字节一致；部分掩码写只改被选字节；\n//         命令配平（写命令数 == 数据拍数/8；读命令数 == 读事务数）。\n//   plusargs：+CAL=64   +RLAT=10   （模型校准与读延迟，按 clk_ui 计）\n// ============================================================================\n`timescale 1ns/1ps\n\nmodule tb_ui_bridge;\n\n  localparam int DW     = 256;          // 32 B 拍 = 1 个 UI 字（板卡真实配置）\n  localparam int B      = DW/8;\n  localparam int NW     = 32;           // 拍数\n  localparam int MEM_KB = 1024;\n"
+  },
+  {
+    "id": "tb_ui_conc",
+    "path": "graduation_project/sim/tb_ui_conc.sv",
+    "dut": [
+      "absmax_quant",
+      "axi_master_mux_multi",
+      "ui_async_bridge"
+    ],
+    "checks": [
+      {
+        "line": 452,
+        "text": "$display(\"[ui] TEST_PASS\");"
+      },
+      {
+        "line": 454,
+        "text": "$display(\"[ui] TEST_FAIL: ?? %0d ??SEEN > ???\", seen_beats - p_beats);"
+      },
+      {
+        "line": 456,
+        "text": "$display(\"[ui] TEST_FAIL: 桥/主控少送（ASKED 足、SEEN 缺 %0d 拍）\", p_beats - seen_beats);"
+      },
+      {
+        "line": 458,
+        "text": "$display(\"[ui] TEST_FAIL: 引擎少问（ASKED 只有 %0d）\", asked_beats);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n//  tb_ui_path.sv —— UI 读通路专项 TB（§170 定位「少收 32 拍」）\n//\n//  链路（与 efhi_preprocess_top 内一致）：\n//    absmax_quant ──scan_rd_*──► axi_master_mux_multi(USE_NATIVE_PL=1, u_mux_ui)\n//                                     │ ui_rd_*\n//                                     ▼\n//                              ui_async_bridge（100 MHz ↔ ui_clk 异步 FIFO）\n//                                     │ app_*\n//                                     ▼\n//                              mig_ui_master ──app_*──► ddr4_0（官方 MIG IP）\n//\n//  压力（plusarg）：+BEATS=300000  +STALL=0(反压%)  +GAP=0(周期性空洞)  +SEED=\n//  判据：ASKED=Σ(rd_beats+1) 与 SEEN=收到拍数 是否都等于 BEATS\n//        ASKED==BEATS 而 SEEN 少 ⇒ 桥/主控少送；ASKED 就少 ⇒ 引擎少问\n//"
+  },
+  {
+    "id": "tb_ui_master_selfcheck",
+    "path": "graduation_project/sim/tb_ui_master_selfcheck.sv",
+    "dut": [
+      "mig_ui_master"
+    ],
+    "checks": [
+      {
+        "line": 76,
+        "text": "int pass = 0, fail = 0;"
+      },
+      {
+        "line": 78,
+        "text": "if (ok) begin pass++; $display(\"[um] PASS %s\", m); end"
+      },
+      {
+        "line": 79,
+        "text": "else    begin fail++; $display(\"[um] FAIL %s\", m); end"
+      },
+      {
+        "line": 217,
+        "text": "$display(\"[um] SUMMARY pass=%0d fail=%0d\", pass, fail);"
+      },
+      {
+        "line": 218,
+        "text": "if (fail == 0) $display(\"[um] ALL PASS\");"
+      },
+      {
+        "line": 224,
+        "text": "$display(\"[um] TIMEOUT pass=%0d fail=%0d\", pass, fail);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_ui_master_selfcheck —— mig_ui_master + ui_slv_ddr 隔离自检\n//   T1 32B 单拍写/读（行内偏移）   T2 4KB(128 拍) 写/读\n//   T3 8 拍读跨 512B 行            T4 部分 strb（掩码写）\n//   判据：读回与\"按地址算的期望字节\"逐字节一致\n// ============================================================================\n`timescale 1ns/1ps\n\nmodule tb_ui_master_selfcheck;\n  localparam int BEAT_B = 32;\n\n  logic clk = 1'b0, reset_n = 1'b0;\n  always #5 clk = ~clk;\n\n  // 引擎前端\n  logic        rd_req = 1'b0, rd_ack, rd_valid, rd_last, rd_ready = 1'b0;"
+  },
+  {
+    "id": "tb_ui_master_stress",
+    "path": "graduation_project/sim/tb_ui_master_stress.sv",
+    "dut": [
+      "mig_ui_master"
+    ],
+    "checks": [
+      {
+        "line": 19,
+        "text": "//   判据：所有读回字节与 shadow 一致 + 无看门狗触发 ⇒ [us2] ALL PASS"
+      },
+      {
+        "line": 96,
+        "text": "int pass = 0, fail = 0;"
+      },
+      {
+        "line": 98,
+        "text": "if (ok) begin pass++; $display(\"[us2] PASS %s\", m); end"
+      },
+      {
+        "line": 99,
+        "text": "else    begin fail++; $display(\"[us2] FAIL %s\", m); end"
+      },
+      {
+        "line": 220,
+        "text": "$display(\"[us2]   MISMATCH @%0d byte%0d got=%02h exp=%02h\", aa, b,"
+      },
+      {
+        "line": 242,
+        "text": "//   会产生大量假 MISMATCH（这是压力测试第一轮暴露的 TB 侧问题，不是 RTL 缺陷）。"
+      },
+      {
+        "line": 286,
+        "text": "$display(\"[us2] SUMMARY pass=%0d fail=%0d\", pass, fail);"
+      },
+      {
+        "line": 287,
+        "text": "if (fail == 0) $display(\"[us2] ALL PASS\"); else $display(\"[us2] FAIL\");"
+      },
+      {
+        "line": 325,
+        "text": "$display(\"[us2] SUMMARY pass=%0d fail=%0d (TIMEOUT)\", pass, fail);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_ui_master_stress —— mig_ui_master 的压力测试\n//\n//   与 selfcheck 的区别（这是\"压力\"而非\"功能点\"）：\n//     · 随机地址（32B 对齐）/ 随机拍数（1~16）/ 随机字节使能（含全 0、半掩、随机）\n//     · 模型侧 **随机反压**（+UI_BP=<pct>，pct% 概率拉低 app_rdy 与 app_wdf_rdy）\n//     · 先用 shadow 存储器做参考模型，写完再读回**逐字节**比对\n//     · 统计吞吐（每拍周期数）与最长停顿，作为性能基线\n//\n//   plusargs：\n//     +OPS=<n>        随机操作数（默认 40）\n//     +SEED=<n>       随机种子（默认 1）\n//     +UI_BP=<pct>    反压概率（默认 30）\n//     +UI_R_LAT=<n>   读延迟（默认 20）\n//     +UI_R_GAP=<n>   读拍间空拍（默认 0）\n//     +UI_CALIB=<n>   校准拍数（默认 32）"
+  },
+  {
+    "id": "tb_ui_mig_official",
+    "path": "graduation_project/sim/tb_ui_mig_official.sv",
+    "dut": [
+      "mig_ui_master"
+    ],
+    "checks": [
+      {
+        "line": 106,
+        "text": "//    BYPASS_CAL = \"TRUE\" 跳过校准；CAL_* 也能设 \"SKIP\"。"
+      },
+      {
+        "line": 124,
+        "text": "// ★BYPASS_CAL=\"TRUE\" 会让控制器**不完成初始化**：命令/数据都能收发（posted 写\"成功\"），"
+      },
+      {
+        "line": 126,
+        "text": "// defparam u_mig.inst.u_ddr4_mem_intfc.BYPASS_CAL = \"TRUE\";"
+      },
+      {
+        "line": 129,
+        "text": "//   只跳校准序列（BYPASS_CAL）已足够快，各阶段校准保持生成默认值。"
+      },
+      {
+        "line": 240,
+        "text": "int pass = 0, fail = 0;"
+      },
+      {
+        "line": 242,
+        "text": "if (ok) begin pass++; $display(\"[uo] PASS %s\", m); end"
+      },
+      {
+        "line": 243,
+        "text": "else    begin fail++; $display(\"[uo] FAIL %s\", m); end"
+      },
+      {
+        "line": 419,
+        "text": "$display(\"[uo] SUMMARY pass=%0d fail=%0d\", pass, fail);"
+      },
+      {
+        "line": 420,
+        "text": "if (fail == 0) $display(\"[uo] ALL PASS\"); else $display(\"[uo] FAIL\");"
+      }
+    ],
+    "runners": [
+      "graduation_project/scripts/run_ui_mig_sim.tcl"
+    ],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_ui_mig_official —— 用**官方 MIG(native UI) + 官方 DDR4 颗粒模型**验证\n//                      我们的 UI 解耦模块 mig_ui_master\n//\n//   链路：tb → mig_ui_master（我们的引擎，32B 拍接口）\n//              → ddr4_mig_ui（Vivado 生成的 native UI MIG）\n//              → ddr4_model（官方颗粒模型，接 c0_ddr4_* 物理口）\n//\n//   用例（最小集）：\n//     T1 写 512B（16 拍，一条 BL8）后读回，逐 32B 拍比对\n//     T2 写 4KB（128 拍，8 条 BL8，跨多行）后读回，逐拍比对\n//     T3 掩码写：只写某拍的低 16B，验证相邻字节未被改\n//\n//   运行：vivado -mode batch -source fpga/run_ui_mig_sim.tcl\n//         （XSim 自带 unisims/secureip，MIG PHY 需要的原语无需额外编库）\n//"
+  },
+  {
+    "id": "tb_ui_path",
+    "path": "graduation_project/sim/tb_ui_path.sv",
+    "dut": [
+      "absmax_quant",
+      "axi_master_mux_multi",
+      "ui_async_bridge"
+    ],
+    "checks": [
+      {
+        "line": 301,
+        "text": "$display(\"[ui] TEST_PASS\");"
+      },
+      {
+        "line": 303,
+        "text": "$display(\"[ui] TEST_FAIL: ?? %0d ??SEEN > ???\", seen_beats - p_beats);"
+      },
+      {
+        "line": 305,
+        "text": "$display(\"[ui] TEST_FAIL: 桥/主控少送（ASKED 足、SEEN 缺 %0d 拍）\", p_beats - seen_beats);"
+      },
+      {
+        "line": 307,
+        "text": "$display(\"[ui] TEST_FAIL: 引擎少问（ASKED 只有 %0d）\", asked_beats);"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n//  tb_ui_path.sv —— UI 读通路专项 TB（§170 定位「少收 32 拍」）\n//\n//  链路（与 efhi_preprocess_top 内一致）：\n//    absmax_quant ──scan_rd_*──► axi_master_mux_multi(USE_NATIVE_PL=1, u_mux_ui)\n//                                     │ ui_rd_*\n//                                     ▼\n//                              ui_async_bridge（100 MHz ↔ ui_clk 异步 FIFO）\n//                                     │ app_*\n//                                     ▼\n//                              mig_ui_master ──app_*──► ddr4_0（官方 MIG IP）\n//\n//  压力（plusarg）：+BEATS=300000  +STALL=0(反压%)  +GAP=0(周期性空洞)  +SEED=\n//  判据：ASKED=Σ(rd_beats+1) 与 SEEN=收到拍数 是否都等于 BEATS\n//        ASKED==BEATS 而 SEEN 少 ⇒ 桥/主控少送；ASKED 就少 ⇒ 引擎少问\n//"
+  },
+  {
+    "id": "tb_vip_mem_probe",
+    "path": "graduation_project/sim/tb_vip_mem_probe.sv",
+    "dut": [],
+    "checks": [
+      {
+        "line": 208,
+        "text": "$display(\"[probe] RESULT: PASS —— mem_model backdoor 预填有效\");"
+      },
+      {
+        "line": 209,
+        "text": "$display(\"PROBE_PASS\");"
+      },
+      {
+        "line": 215,
+        "text": "$display(\"[probe] RESULT: FAIL —— 读通路不通\");"
+      },
+      {
+        "line": 216,
+        "text": "$display(\"PROBE_FAIL\");"
+      }
+    ],
+    "runners": [],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n// tb_vip_mem_probe —— 验证 axi_vip_mem 的 mem_model 能否预填数据\n//\n//   目的（§163）：\n//     板级 TB 一直无法给 PS DDR 预置事件数据（PS VIP 的 backdoor 与 AXI 前台\n//     不共享，实测 ddrc 的 6 个读端口全部悬空 z/x）。\n//     改用 Xilinx AXI VIP 的 SLAVE + memory model 替代 HP slave：\n//\n//       IP.m_axi_ev  ──►  axi_vip_mem（SLAVE, 256b/64b, 内置 mem_model）\n//                         · start_slave() 自动产生 R 数据\n//                         · mem_model 可通过 backdoor 预填\n//\n//   本 TB 只做一件事：往 mem_model 写一个已知值，然后发起一次 AXI 读，\n//   看返回的数据是不是那个值。如果能，就说明这条路可行，可以集成到\n//   tb_xsim_board.sv 里（用 force 接管 IP 的 m_axi_ev 端口，不改 BD）。\n//"
+  },
+  {
+    "id": "tb_xsim_board",
+    "path": "graduation_project/sim/tb_xsim_board.sv",
+    "dut": [],
+    "checks": [
+      {
+        "line": 18,
+        "text": "//    PASS1: MIG init_calib_complete 拉高（BFM）"
+      },
+      {
+        "line": 19,
+        "text": "//    PASS2: 通过 PS 前门读到 efhi 的 STATUS(0x038) 且 RESP=OKAY"
+      },
+      {
+        "line": 20,
+        "text": "//    PASS3: 写 CTRL.START 后 tstate 离开 T_CLEAR(6)"
+      },
+      {
+        "line": 45,
+        "text": "//  ★★§162：pre_load_mem_from_file 内部是 $readmemh，只能读**十六进制文本**。"
+      },
+      {
+        "line": 134,
+        "text": "$display(\"[ps] WREG 0x%08h <= 0x%08h  RESP=%0d  <-- FAIL\", addr, val, resp);"
+      },
+      {
+        "line": 610,
+        "text": "//      $readmemh(file_name, ddr_mem0, addr[27:0], addr[27:0]+(no_of_bytes-1));"
+      },
+      {
+        "line": 611,
+        "text": "//    $readmemh 只认**十六进制文本**（每行一个 hex 字），喂 .bin 会静默失败，"
+      },
+      {
+        "line": 636,
+        "text": "fd = $fopen(fname, \"rb\");"
+      },
+      {
+        "line": 673,
+        "text": "fd = $fopen(fname, \"w\");"
+      },
+      {
+        "line": 717,
+        "text": "$display(\"[PROBE] FAIL: MIG calib timeout\");"
+      },
+      {
+        "line": 860,
+        "text": "//   ⇒ 实测报 \"Master Address(0xa038) is out of range 'read_data' call failed\""
+      },
+      {
+        "line": 870,
+        "text": "reg [127:0] inject_first;                // 注入的首 16 B（PASS4 基准）"
+      },
+      {
+        "line": 871,
+        "text": "reg [127:0] first_beat;                  // 前台读回的首 16 B（PASS4 实测）"
+      },
+      {
+        "line": 906,
+        "text": "// ★PASS4 基准：锁存首个 beat（与注入的首 16 B 直接比对）"
+      },
+      {
+        "line": 933,
+        "text": "integer    pass_cnt;"
+      },
+      {
+        "line": 945,
+        "text": "//        ⇒ 前门 rreg32 永久挂死（PASS2 从不出现）。"
+      },
+      {
+        "line": 1091,
+        "text": "$display(\"[xsim] FORCE pl_clk_t[0] <- TB 100MHz (bypass psu_init)\");"
+      },
+      {
+        "line": 1095,
+        "text": "pass_cnt   = 0;"
+      },
+      {
+        "line": 1154,
+        "text": "$display(\"[xsim] PASS1: init_calib_complete=1 @ %0t ns (ui_edges=%0d)\", $time, ui_edges);"
+      },
+      {
+        "line": 1155,
+        "text": "pass_cnt = pass_cnt + 1;"
+      },
+      {
+        "line": 1159,
+        "text": "$display(\"[xsim] FAIL: MIG init_calib_complete 500us 未拉高 (ui_edges=%0d)\", ui_edges);"
+      },
+      {
+        "line": 1160,
+        "text": "$display(\"TEST_FAIL (MIG calib timeout)\");"
+      },
+      {
+        "line": 1177,
+        "text": "//  让 SV 自动定宽（多出的位补 0），$fopen 只认低字节流。"
+      },
+      {
+        "line": 1186,
+        "text": "//        $readmemh(file_name, ddr_mem0, addr[27:0], addr[27:0]+(no_of_bytes-1));"
+      },
+      {
+        "line": 1187,
+        "text": "//      **$readmemh 只能读十六进制文本**，喂二进制 .bin 会解析失败，"
+      },
+      {
+        "line": 1199,
+        "text": "//    $readmemh 静默打不开文件，内存保持 X）。改成 cwd 下的短名 ev.hex / ap.hex"
+      },
+      {
+        "line": 1202,
+        "text": "//    所以 $readmemh 的每行必须是**一个 32 位字（8 个 hex 字符）**。"
+      },
+      {
+        "line": 1261,
+        "text": "//  ---- 注入自证（PASS4 的依据）----"
+      },
+      {
+        "line": 1298,
+        "text": "$display(\"[xsim] PASS2: 前门读 ID=0x%08h (\\\"EFH1\\\")（AXI-Lite 通路打通）\", st);"
+      },
+      {
+        "line": 1299,
+        "text": "pass_cnt = pass_cnt + 1;"
+      },
+      {
+        "line": 1301,
+        "text": "$display(\"[xsim] FAIL: 前门读 ID 期望 0x45464831，实得 0x%08h\", st);"
+      },
+      {
+        "line": 1330,
+        "text": "//     数据正确性由 tb_board_pl_xsim（A 档，5 帧逐字节 PASS，31 秒/帧）负责。"
+      },
+      {
+        "line": 1408,
+        "text": "//    而轮询只是看进度，没必要走总线。AXI 通路已由 PASS2(ID) 验证。"
+      },
+      {
+        "line": 1603,
+        "text": "$display(\"[xsim] PASS3: tstate 离开 T_CLEAR(6) -> %0d @ poll %0d\", tstate_now, i);"
+      },
+      {
+        "line": 1604,
+        "text": "pass_cnt = pass_cnt + 1;"
+      },
+      {
+        "line": 1632,
+        "text": "//    **完全不检查事件通路**，属假绿（历史上一直 PASS，但事件可能一条都没进来）。"
+      },
+      {
+        "line": 1633,
+        "text": "//    现在把「事件必须有接受」列入 PASS 条件，并打印完整统计便于定位。"
+      },
+      {
+        "line": 1676,
+        "text": "$display(\"[xsim] RESULT: 仍停在 T_CLEAR(6)，pass=%0d\", pass_cnt);"
+      },
+      {
+        "line": 1677,
+        "text": "$display(\"TEST_FAIL (T_CLEAR stuck)\");"
+      },
+      {
+        "line": 1681,
+        "text": "$display(\"TEST_FAIL (events not accepted)\");"
+      },
+      {
+        "line": 1683,
+        "text": "$display(\"[xsim] RESULT: T_CLEAR 通过 + 事件已接受，共 %0d 项 PASS\", pass_cnt);"
+      },
+      {
+        "line": 1684,
+        "text": "$display(\"TEST_PASS\");"
+      },
+      {
+        "line": 1688,
+        "text": "// ★★§168：数据级判据汇总（PASS1..PASS6）"
+      },
+      {
+        "line": 1690,
+        "text": "$display(\"[xsim]   PASS1 MIG 校准          : %s\", \"OK\");"
+      },
+      {
+        "line": 1691,
+        "text": "$display(\"[xsim]   PASS2 AXI-Lite 通路     : %s\", \"见上方 PASS2\");"
+      },
+      {
+        "line": 1692,
+        "text": "$display(\"[xsim]   PASS3 离开 T_CLEAR      : %s\", tclear_left ? \"OK\" : \"FAIL\");"
+      },
+      {
+        "line": 1693,
+        "text": "$display(\"[xsim]   PASS4 注入自证          : %s (inject=0x%032h first_beat=0x%032h)\","
+      },
+      {
+        "line": 1694,
+        "text": "(first_beat_v && (first_beat === inject_first)) ? \"OK\" : \"FAIL\","
+      },
+      {
+        "line": 1696,
+        "text": "$display(\"[xsim]   PASS5 事件被接受        : %s (ACCEPTED=%0d DROPPED=%0d)\","
+      },
+      {
+        "line": 1697,
+        "text": "(st_acc_final != 0) ? \"OK\" : \"FAIL\", st_acc_final, st_drop_final);"
+      },
+      {
+        "line": 1698,
+        "text": "$display(\"[xsim]   PASS6 ERROR_CODE=0      : %s (ERROR_CODE=%0d)\","
+      },
+      {
+        "line": 1699,
+        "text": "(st_err_final == 0) ? \"OK\" : \"FAIL\", st_err_final);"
+      },
+      {
+        "line": 1735,
+        "text": "//  ★原值 5 ms 太短，是「TEST_FAIL (watchdog)」的真因，不是 IP 卡死："
+      },
+      {
+        "line": 1747,
+        "text": "$display(\"TEST_FAIL (watchdog)\");"
+      }
+    ],
+    "runners": [
+      "graduation_project/scripts/bd_expose_m00.tcl",
+      "graduation_project/scripts/run_xsim_board.tcl"
+    ],
+    "status": "本次未运行 RTL 仿真",
+    "tool": "ModelSim / Questa 或 Vivado XSim（以入口为准）",
+    "header": "// ============================================================================\n//  tb_xsim_board.sv —— XSim 板级仿真（上板架构 + 全官方 IP 模型）\n//\n//  DUT = efhi_axu15eg_top（上板顶层）\n//    └─ system_wrapper (BD)\n//         ├─ zynq_ultra_ps_e_0   官方 PS VIP\n//         │    ├─ M_AXI_HPM0_FPD  master → axi_smc_ctrl → efhi.S_AXI  (写寄存器)\n//         │    └─ S_AXI_HP0_FPD   slave  → 官方 PS DDR 模型          (efhi 数据口)\n//         ├─ axi_smc_data / axi_smc_ctrl  官方 SmartConnect\n//         └─ efhi_preprocess_top         被测 IP\n//    └─ ddr4_0 (MIG 2.2, BFM 行为模型)  → init_calib_complete = ddr_ready\n//\n//  激励走官方前门 API：\n//    zynq_ultra_ps_e_vip_v1_0_13_apis.sv 里的 write_data / read_data\n//    （0xA0000000 的 addr[31:28]=0xA ⇒ 内部自动路由到 M_AXI_HPM0_FPD）\n//"
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/set_throttle.py",
+  "text": "# 限流阈值 16 → 2：留 18 余量 > 2 个在途读(64 拍 = 16 组)，避免 push 溢出\nimport io, re\n\nP = 'rtl/rtl/absmax_quant.sv'\ns = io.open(P, encoding='utf-8').read()\nnew = re.sub(r\"wire  wq_hold  = \\(wq_cnt >= 5'd\\d+\\);.*\",\n             \"wire  wq_hold  = (wq_cnt >= 5'd2);    // 限流读请求（留 18 余量 > 2 个在途读 64 拍 = 16 组）\",\n             s, count=1)\nio.open(P, 'w', encoding='utf-8', newline='').write(new)\nprint('throttle set to 2' if new != s else 'no change')\nfor ln in new.splitlines():\n    if 'wq_hold ' in ln or 'wq_push' in ln:\n        print('   ', ln.strip()[:90])\n",
+  "sha256": "a886b2f65efcca4d736489e44c79dd810cbaed13868e3620d846c7c636532e9b"
+}

@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/fix_ar_pend.py",
+  "text": "# ar_pend 改为 ar_hs 的 1 拍延迟：原来\"握手置位、装载清零\"，若装载条件长期不满足\n# 就会永久为 1 ⇒ arready 恒 0 ⇒ DUT 卡在 R_AR（B200 档实测）。\nimport io\n\nP = 'rtl/tb/axi_slv_ram.sv'\ns = io.open(P, encoding='utf-8').read()\norig = s\n\n# 1) 去掉\"握手置 1\"\ns = s.replace(\"        ar_pend <= 1'b1;\\n\", \"\")\n# 2) 去掉\"装载清 0\"\ns = s.replace(\"        ar_pend  <= 1'b0;\\n\", \"\")\n# 3) 加统一的 1 拍延迟（放在 cyc 递增之后）\ns = s.replace(\"      cyc <= cyc + 1;\\n\", \"      cyc <= cyc + 1;\\n      ar_pend <= ar_hs;          // AR 握手后仅屏蔽 1 拍（复刻旧模型 ar_hs_q）\\n\")\n\nio.open(P, 'w', encoding='utf-8', newline='').write(s)\nprint('ar_pend -> 1-cycle pulse' if s != orig else 'no change')\n",
+  "sha256": "4bfff109611d54cb05bc3feb0f242708e142358b31de0d376767227c4bd3e3fc"
+}

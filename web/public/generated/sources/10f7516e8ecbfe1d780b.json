@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_add_scanbeat.py",
+  "text": "import io\np=\"rtl/tb/tb_ui_conc.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\nif \"scan_beats\" not in s:\n    s=s.replace(\"  int unsigned asked_beats = 0;\",\n\"\"\"  // ?174?mux ???scan ?????????? 0x138 SCAN_BEATS ???\n  int unsigned scan_beats = 0;\n  always @(posedge clk) if (rst_n & scan_rd_valid) scan_beats <= scan_beats + 1;\n\n  int unsigned asked_beats = 0;\"\"\")\n    s=s.replace('''    $display(\"[ui] === ?? === ASKED=%0d SEEN=%0d ??=%0d ????=%0d\",\n             asked_beats, seen_beats, p_beats, rev_cnt);''',\n'''    $display(\"[ui] === ?? === ASKED=%0d SEEN=%0d SCAN_BEATS=%0d ??=%0d ????=%0d\",\n             asked_beats, seen_beats, scan_beats, p_beats, rev_cnt);\n    if (asked_beats == p_beats & seen_beats == p_beats & scan_beats < p_beats)\n      $display(\"[ui] ????????? scan ?? %0d ??mux native ?????\", p_beats - scan_beats);''')\n    io.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"scan_beats added:\", \"SCAN_BEATS\" in s)\n",
+  "sha256": "515b22add7256acf3c261cd72233015a3a96c5e122122cb636d5218ef4c642df"
+}

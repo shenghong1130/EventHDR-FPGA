@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_add_scanbeat2.py",
+  "text": "import io\np=\"rtl/tb/tb_ui_conc.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\nif \"SCAN_BEATS=%0d\" not in s:\n    head, sep, tail = s.rpartition(\"    $finish;\")\n    s = head + '    $display(\"[ui] ?mux ???SCAN_BEATS=%0d (?? %0d) %s\", scan_beats, p_beats, (scan_beats == p_beats) ? \"OK\" : \"???\");\\n' + sep + tail\n    io.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"display added:\", \"SCAN_BEATS=%0d\" in s)\n",
+  "sha256": "f2b902880a2cf91e1312861b658e744da35d8a7fe0df51f8b4d61f1badd71213"
+}

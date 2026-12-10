@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/check_absmax.py",
+  "text": "import os, numpy as np\nROOT = os.path.dirname(os.path.abspath(__file__)) + os.sep + \"..\"\nG = os.path.join(ROOT, \"out_golden_real\")\nfor w in [\"frame_w0\", \"frame1_w0\", \"frame_w6\"]:\n    p = os.path.join(G, w, \"voxel_q12_hwc.bin\")\n    if not os.path.exists(p):\n        print(f\"  [miss] {w}\"); continue\n    v = np.frombuffer(open(p,\"rb\").read(), dtype=np.int32)      # [600,800,5] HWC 展平\n    a = np.abs(v.astype(np.int64))\n    M = int(a.max())\n    print(f\"  [{w}] M={M:,}  ⇒ M/4096 = {M/4096:.1f} 等效事件数\")\n    top = np.argsort(a.reshape(-1))[-5:][::-1]\n    print(f\"       Top5 |voxel| = {[int(a.reshape(-1)[i]) for i in top]}\")\n    print(f\"       非零体素 {int((a>0).sum()):,} / {a.size:,} ({100*(a>0).mean():.1f}%)，均值(非零)={a[a>0].mean():.0f}\")\n    # 分布：超过 M 的 10% 的体素数量\n    print(f\"       >M/10 的体素 {int((a > M//10).sum()):,} · >M/100 的 {int((a > M//100).sum()):,}\")\n",
+  "sha256": "c05c46f36520a45421a7a69dcf768c6b1c387010c1cb843f210dad872418ff52"
+}

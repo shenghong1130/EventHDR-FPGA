@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_patch_directive.py",
+  "text": "import io\np=\"fpga/rebuild_all.tcl\"\ns=io.open(p,encoding=\"utf-8\").read()\nif \"STEPS.ROUTE_DESIGN.ARGS.DIRECTIVE\" not in s:\n    s=s.replace(\"launch_runs impl_1 -to_step write_bitstream -jobs 8\",\n\"\"\"# ??178?2026-11-02??????????? hold ???????overlaps 9?1455??\n#   ?????????/????????????\ncatch { set_property STEPS.PHYS_OPT_DESIGN.ARGS.DIRECTIVE AggressiveExplore [get_runs impl_1] }\ncatch { set_property STEPS.ROUTE_DESIGN.ARGS.DIRECTIVE Explore [get_runs impl_1] }\nlaunch_runs impl_1 -to_step write_bitstream -jobs 8\"\"\")\n    io.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"directive patched:\", \"AggressiveExplore\" in s)\n",
+  "sha256": "16979fca46328aa4eccded0d3c3514b9fcfc82186fcc1913a14df50df2dc96d3"
+}

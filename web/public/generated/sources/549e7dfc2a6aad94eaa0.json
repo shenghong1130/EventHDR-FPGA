@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/fix_bug3_freeze.py",
+  "text": "# 在写 FIFO 将满（>=6/8）时冻结消费（不丢组、不错拍）\nimport io\n\nP = 'rtl/rtl/absmax_quant.sv'\ns = io.open(P, encoding='utf-8').read()\norig = s\n\n# 1) 增加 wq_hold6 阈值线\nif 'wq_hold6' not in s:\n    a = \"wire  wq_hold  = (wq_cnt >= 4'd4);\"\n    assert a in s, 'hold anchor'\n    s = s.replace(a, a + \"\\n  wire  wq_hold6 = (wq_cnt >= 4'd6);   // 冻结消费阈值（8 深留 2 余量吸收在飞拍）\")\n\n# 2) 冻结消费\nold = \"\"\"          rb_cnt <= rb_cnt + (rd_valid ? 4'd1 : 4'd0) - ((rb_cnt != 4'd0) ? 4'd1 : 4'd0);\n          if (rb_cnt != 4'd0) begin\"\"\"\nnew = \"\"\"          // ★ 写 FIFO 将满（>=6/8）时冻结消费：在飞 <=3 拍最多再凑满 1 组 ⇒ 不溢出、不丢组\n          rb_cnt <= rb_cnt + (rd_valid ? 4'd1 : 4'd0) - (((rb_cnt != 4'd0) && !wq_hold6) ? 4'd1 : 4'd0);\n          if ((rb_cnt != 4'd0) && !wq_hold6) begin\"\"\"\nassert old in s, 'rb anchor'\ns = s.replace(old, new)\n\nio.open(P, 'w', encoding='utf-8', newline='').write(s)\nprint('freeze-consume applied' if s != orig else 'no change')\n",
+  "sha256": "57faeda3e1d13f7484f7f0360421d3697f635d4941d4aa20c21f56ca36706443"
+}

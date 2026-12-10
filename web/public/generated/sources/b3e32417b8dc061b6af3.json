@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/step2_move_ack2.py",
+  "text": "import io\n\nP = 'rtl/rtl/axi_master_mux_multi.sv'\nL = io.open(P, encoding='utf-8', errors='ignore').read().split('\\n')\n\ns = next(j for j, l in enumerate(L) if 'win scan_acc_hit' in l.replace('wire', 'win'))\ne = next(j for j in range(s, len(L)) if 'assign scan_rd_ack' in L[j])\nblk = L[s:e + 1]\ndel L[s:e + 1]\nprint('removed block: lines %d..%d' % (s + 1, e + 1))\n\n# 找到 sc_busy 的声明/赋值行，插到其后\ncands = [j for j, l in enumerate(L) if 'sc_busy' in l and ('wire' in l or 'logic' in l or 'assign' in l)]\nassert cands, 'sc_busy decl not found'\nk = cands[0]\nL[k + 1:k + 1] = [''] + blk\nprint('inserted after line %d: %s' % (k + 1, L[k].strip()[:70]))\n\nio.open(P, 'w', encoding='utf-8', newline='\\n').write('\\n'.join(L))\n",
+  "sha256": "04d900202b6dfaff35c16eec1d211263e033a951337c479a393cf5275f0c2fe8"
+}

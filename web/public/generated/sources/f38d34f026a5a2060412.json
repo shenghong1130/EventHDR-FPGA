@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/fix_port_line.py",
+  "text": "# 修端口行：原注释末尾多了一个逗号（被吞进注释里）⇒ 端口列表缺分隔符\nimport io\n\nP = 'rtl/rtl/axi_master_mux_multi.sv'\nlines = io.open(P, encoding='utf-8').read().split('\\n')\nfor i, ln in enumerate(lines):\n    if 'axi_err_sub' in ln and 'output' in ln:\n        lines[i] = \"  output logic [31:0] axi_err_sub,    // [7:0] 孤儿B  [15:8] BRESP错  [23:16] RRESP错\"\n        print('fixed line', i + 1)\nio.open(P, 'w', encoding='utf-8', newline='\\n').write('\\n'.join(lines))\n",
+  "sha256": "812335511470993aa03e0d1a6218e4112ccb7c6749dff441169a56d14efdd14d"
+}

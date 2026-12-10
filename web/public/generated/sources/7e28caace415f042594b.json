@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/scripts/bd_probe_cmds.tcl",
+  "text": "# 探查 Vivado 2022.2 有哪些 BD 复制/另存类命令\nputs \"=== info commands 匹配 bd_design ===\"\nforeach c [info commands *bd_design*] { puts \"  $c\" }\n\nputs \"=== info commands 匹配 save_bd ===\"\nforeach c [info commands save_bd*] { puts \"  $c\" }\n\nputs \"=== info commands 匹配 copy_bd ===\"\nforeach c [info commands copy_bd*] { puts \"  $c\" }\n\nputs \"=== help save_bd_design_as（若存在）===\"\nif {[catch {help save_bd_design_as} e]} { puts \"  不存在：$e\" } else { puts $e }\n\nputs \"=== help create_bd_design ===\"\nif {[catch {help create_bd_design} e2]} { puts \"  失败：$e2\" } else { puts $e2 }\n\nputs \"=== PROBE_DONE ===\"\nexit 0\n",
+  "sha256": "e588fde8c5eef0fd60274f0326edb622edc318c005e2523b9166b691a7d4da3e"
+}

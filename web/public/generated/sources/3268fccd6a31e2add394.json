@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/scripts/export_xsa_t9.tcl",
+  "text": "# ============================================================================\n#  export_xsa_t9.tcl —— 从 vivado_proj_t9 导出固定硬件平台（含 bit）\n#  用途：交给软件人员，在 Vitis 里 create platform component → 选这个 .xsa\n# ============================================================================\nset script_dir [file normalize [file dirname [info script]]]\nset out_dir [file join $script_dir xsa]\nfile mkdir $out_dir\nset xsa [file join $out_dir efhi_axu15eg_t9.xsa]\n\nopen_project [file join $script_dir vivado_proj_t9 efhi_axu15eg.xpr]\n\nset ps [get_property PROGRESS [get_runs impl_1]]\nputs \"=== impl_1 progress=$ps ===\"\nif {$ps ne \"100%\"} { error \"impl_1 未完成，无法导出（$ps）\" }\n\nopen_run impl_1\nputs \"=== 导出 XSA（-fixed -include_bit）===\"\nwrite_hw_platform -fixed -include_bit -force $xsa\nputs \"=== XSA: $xsa ===\"\nif {[file exists $xsa]} {\n    puts \"=== size = [file size $xsa] bytes ===\"\n} else {\n    error \"XSA 未生成\"\n}\nclose_project\nputs \"=== DONE ===\"\n",
+  "sha256": "2a74f447c5f48967c8ebe1976cb5000eda789d83ec506107df49a2baeb816b58"
+}

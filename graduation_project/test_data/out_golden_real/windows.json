@@ -1,0 +1,401 @@
+{
+  "data_dir": "D:/1.Project/3DGS/DVS_camera/data",
+  "T_us": 10000,
+  "tail": 512,
+  "roi": [
+    240,
+    60,
+    800,
+    600
+  ],
+  "streams": [
+    {
+      "dataset": "frame",
+      "stream": {
+        "records": 649764,
+        "t_min": 2786335,
+        "t_max": 2853338,
+        "span_us": 67003,
+        "t_sorted": true,
+        "x_range": [
+          0,
+          1279
+        ],
+        "y_range": [
+          0,
+          719
+        ],
+        "polarity": [
+          0,
+          1
+        ],
+        "pixel_in_sensor": true
+      },
+      "T_us": 10000,
+      "windows": [
+        {
+          "k": 0,
+          "t0_us": 2786335,
+          "events_window": -484861,
+          "accepted": 48562,
+          "absmax": 45175851,
+          "saturated": false
+        },
+        {
+          "k": 1,
+          "t0_us": 2796335,
+          "events_window": -387842,
+          "accepted": 48514,
+          "absmax": 45212976,
+          "saturated": false
+        },
+        {
+          "k": 2,
+          "t0_us": 2806335,
+          "events_window": -290917,
+          "accepted": 48451,
+          "absmax": 45053230,
+          "saturated": false
+        },
+        {
+          "k": 3,
+          "t0_us": 2816335,
+          "events_window": -193951,
+          "accepted": 48524,
+          "absmax": 45023211,
+          "saturated": false
+        },
+        {
+          "k": 4,
+          "t0_us": 2826335,
+          "events_window": -97005,
+          "accepted": 48523,
+          "absmax": 45046059,
+          "saturated": false
+        },
+        {
+          "k": 5,
+          "t0_us": 2836335,
+          "events_window": 0,
+          "accepted": 48455,
+          "absmax": 45180305,
+          "saturated": false
+        },
+        {
+          "k": 6,
+          "t0_us": 2846335,
+          "events_window": 67907,
+          "accepted": 33978,
+          "absmax": 45073325,
+          "saturated": false
+        }
+      ]
+    },
+    {
+      "dataset": "frame1",
+      "stream": {
+        "records": 657154,
+        "t_min": 2915303,
+        "t_max": 2982307,
+        "span_us": 67004,
+        "t_sorted": true,
+        "x_range": [
+          0,
+          1279
+        ],
+        "y_range": [
+          0,
+          719
+        ],
+        "polarity": [
+          0,
+          1
+        ],
+        "pixel_in_sensor": true
+      },
+      "T_us": 10000,
+      "windows": [
+        {
+          "k": 0,
+          "t0_us": 2915303,
+          "events_window": -490415,
+          "accepted": 38310,
+          "absmax": 26893630,
+          "saturated": false
+        },
+        {
+          "k": 1,
+          "t0_us": 2925303,
+          "events_window": -392344,
+          "accepted": 38450,
+          "absmax": 26614027,
+          "saturated": false
+        },
+        {
+          "k": 2,
+          "t0_us": 2935303,
+          "events_window": -294268,
+          "accepted": 38176,
+          "absmax": 26888015,
+          "saturated": false
+        },
+        {
+          "k": 3,
+          "t0_us": 2945303,
+          "events_window": -196192,
+          "accepted": 38244,
+          "absmax": 26893880,
+          "saturated": false
+        },
+        {
+          "k": 4,
+          "t0_us": 2955303,
+          "events_window": -98102,
+          "accepted": 38152,
+          "absmax": 26725151,
+          "saturated": false
+        },
+        {
+          "k": 5,
+          "t0_us": 2965303,
+          "events_window": 0,
+          "accepted": 38351,
+          "absmax": 26844823,
+          "saturated": false
+        },
+        {
+          "k": 6,
+          "t0_us": 2975303,
+          "events_window": 68671,
+          "accepted": 27053,
+          "absmax": 26651694,
+          "saturated": false
+        }
+      ]
+    }
+  ],
+  "goldens": [
+    {
+      "tag": "frame_w0",
+      "dataset": "frame",
+      "window": {
+        "t0_us": 2786335,
+        "T_us": 10000,
+        "t_end_us": 2796335,
+        "index_range": [
+          0,
+          96996
+        ],
+        "events_in_window": 96996,
+        "events_in_file": 97508,
+        "tail_records": 512,
+        "t_last_in_window_us": 2796334
+      },
+      "stats": {
+        "events_window": 96996,
+        "accepted": 48562,
+        "drop_roi": 48434,
+        "absmax": 45175851,
+        "saturated": false,
+        "voxel_min": -4096,
+        "voxel_max": 45175851
+      },
+      "rtl_expect": {
+        "ERROR_CODE": 0,
+        "ACCEPTED": 48562,
+        "DROPPED": 48950,
+        "DROP_ROI": 48434,
+        "ABSMAX": 45175851,
+        "COMPLETED_WINDOW": 1,
+        "PAIR_READY": 1
+      },
+      "dir": "frame_w0",
+      "run": "vsim -c -onfinish stop work.tb_efhi_preprocess +GOLDEN_DIR=../out_golden_real/frame_w0 +MAX_CYCLES=60000000 +LDR_FRAME=frame"
+    },
+    {
+      "tag": "frame_w1",
+      "dataset": "frame",
+      "window": {
+        "t0_us": 2796335,
+        "T_us": 10000,
+        "t_end_us": 2806335,
+        "index_range": [
+          96996,
+          194015
+        ],
+        "events_in_window": 97019,
+        "events_in_file": 97532,
+        "tail_records": 513,
+        "t_last_in_window_us": 2806334
+      },
+      "stats": {
+        "events_window": 97019,
+        "accepted": 48514,
+        "drop_roi": 48505,
+        "absmax": 45212976,
+        "saturated": false,
+        "voxel_min": -4094,
+        "voxel_max": 45212976
+      },
+      "rtl_expect": {
+        "ERROR_CODE": 0,
+        "ACCEPTED": 48514,
+        "DROPPED": 49022,
+        "DROP_ROI": 48505,
+        "ABSMAX": 45212976,
+        "COMPLETED_WINDOW": 1,
+        "PAIR_READY": 1
+      },
+      "dir": "frame_w1",
+      "run": "vsim -c -onfinish stop work.tb_efhi_preprocess +GOLDEN_DIR=../out_golden_real/frame_w1 +MAX_CYCLES=60000000 +LDR_FRAME=frame"
+    },
+    {
+      "tag": "frame_w6",
+      "dataset": "frame",
+      "window": {
+        "t0_us": 2846335,
+        "T_us": 10000,
+        "t_end_us": 2856335,
+        "index_range": [
+          581857,
+          649764
+        ],
+        "events_in_window": 67907,
+        "events_in_file": 67907,
+        "tail_records": 0,
+        "t_last_in_window_us": 2853338
+      },
+      "stats": {
+        "events_window": 67907,
+        "accepted": 33978,
+        "drop_roi": 33929,
+        "absmax": 45073325,
+        "saturated": false,
+        "voxel_min": -4091,
+        "voxel_max": 45073325
+      },
+      "rtl_expect": {
+        "ERROR_CODE": 0,
+        "ACCEPTED": 33978,
+        "DROPPED": 33934,
+        "DROP_ROI": 33929,
+        "ABSMAX": 45073325,
+        "COMPLETED_WINDOW": 1,
+        "PAIR_READY": 1
+      },
+      "dir": "frame_w6",
+      "run": "vsim -c -onfinish stop work.tb_efhi_preprocess +GOLDEN_DIR=../out_golden_real/frame_w6 +MAX_CYCLES=60000000 +LDR_FRAME=frame"
+    },
+    {
+      "tag": "frame1_w0",
+      "dataset": "frame1",
+      "window": {
+        "t0_us": 2915303,
+        "T_us": 10000,
+        "t_end_us": 2925303,
+        "index_range": [
+          0,
+          98068
+        ],
+        "events_in_window": 98068,
+        "events_in_file": 98580,
+        "tail_records": 512,
+        "t_last_in_window_us": 2925302
+      },
+      "stats": {
+        "events_window": 98068,
+        "accepted": 38310,
+        "drop_roi": 59758,
+        "absmax": 26893630,
+        "saturated": false,
+        "voxel_min": -5184,
+        "voxel_max": 26893630
+      },
+      "rtl_expect": {
+        "ERROR_CODE": 0,
+        "ACCEPTED": 38310,
+        "DROPPED": 60274,
+        "DROP_ROI": 59758,
+        "ABSMAX": 26893630,
+        "COMPLETED_WINDOW": 1,
+        "PAIR_READY": 1
+      },
+      "dir": "frame1_w0",
+      "run": "vsim -c -onfinish stop work.tb_efhi_preprocess +GOLDEN_DIR=../out_golden_real/frame1_w0 +MAX_CYCLES=60000000 +LDR_FRAME=frame1"
+    },
+    {
+      "tag": "frame1_w3",
+      "dataset": "frame1",
+      "window": {
+        "t0_us": 2945303,
+        "T_us": 10000,
+        "t_end_us": 2955303,
+        "index_range": [
+          294215,
+          392291
+        ],
+        "events_in_window": 98076,
+        "events_in_file": 98588,
+        "tail_records": 512,
+        "t_last_in_window_us": 2955302
+      },
+      "stats": {
+        "events_window": 98076,
+        "accepted": 38244,
+        "drop_roi": 59832,
+        "absmax": 26893880,
+        "saturated": false,
+        "voxel_min": -4522,
+        "voxel_max": 26893880
+      },
+      "rtl_expect": {
+        "ERROR_CODE": 0,
+        "ACCEPTED": 38244,
+        "DROPPED": 60348,
+        "DROP_ROI": 59832,
+        "ABSMAX": 26893880,
+        "COMPLETED_WINDOW": 1,
+        "PAIR_READY": 1
+      },
+      "dir": "frame1_w3",
+      "run": "vsim -c -onfinish stop work.tb_efhi_preprocess +GOLDEN_DIR=../out_golden_real/frame1_w3 +MAX_CYCLES=60000000 +LDR_FRAME=frame1"
+    },
+    {
+      "tag": "frame1_w6",
+      "dataset": "frame1",
+      "window": {
+        "t0_us": 2975303,
+        "T_us": 10000,
+        "t_end_us": 2985303,
+        "index_range": [
+          588483,
+          657154
+        ],
+        "events_in_window": 68671,
+        "events_in_file": 68671,
+        "tail_records": 0,
+        "t_last_in_window_us": 2982307
+      },
+      "stats": {
+        "events_window": 68671,
+        "accepted": 27053,
+        "drop_roi": 41618,
+        "absmax": 26651694,
+        "saturated": false,
+        "voxel_min": -4096,
+        "voxel_max": 26651694
+      },
+      "rtl_expect": {
+        "ERROR_CODE": 0,
+        "ACCEPTED": 27053,
+        "DROPPED": 41623,
+        "DROP_ROI": 41618,
+        "ABSMAX": 26651694,
+        "COMPLETED_WINDOW": 1,
+        "PAIR_READY": 1
+      },
+      "dir": "frame1_w6",
+      "run": "vsim -c -onfinish stop work.tb_efhi_preprocess +GOLDEN_DIR=../out_golden_real/frame1_w6 +MAX_CYCLES=60000000 +LDR_FRAME=frame1"
+    }
+  ]
+}

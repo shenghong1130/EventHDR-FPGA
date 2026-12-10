@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_p10.py",
+  "text": "import io\np=\"fpga/jtag/board_B_appflow.tcl\"\ns=io.open(p,encoding=\"utf-8\").read().replace(\"_g.bit\",\"_h.bit\")\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"tcl->_h:\", \"_h.bit\" in s)\n",
+  "sha256": "0a796f9ff2245e4e416b75c9f6d7f9b78ad329c0a61b3a3b555407b1dbe17b56"
+}

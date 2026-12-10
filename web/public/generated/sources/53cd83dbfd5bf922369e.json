@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/cmp_slice_vs_full.py",
+  "text": "import subprocess, os\nROOT = os.path.dirname(os.path.abspath(__file__)) + os.sep + \"..\"\nold = subprocess.run([\"git\",\"show\",\"HEAD:out_golden_real/frame1_w0/events_event2d.bin\"], cwd=ROOT, capture_output=True).stdout\nnew = open(os.path.join(ROOT,\"out_golden_real\",\"frame1_w0\",\"events_event2d.bin\"),\"rb\").read()\nimport struct\ndef rec(b,i): \n    x,y,p = struct.unpack_from(\"<HHB\", b, i*16); t = struct.unpack_from(\"<Q\", b, i*16+8)[0]; return x,y,p,t\nprint(f\"  旧切片 {len(old)}B = {len(old)//16} 条 ；新全帧 {len(new)}B = {len(new)//16} 条\")\nfor i in [0,1,2]:\n    print(f\"    旧[{i}] = {rec(old,i)}\")\n    print(f\"    新[{i}] = {rec(new,i)}\")\n# 旧切片首记录在新全帧里的位置\nt0 = rec(old,0)[3]\nidx = next(i for i in range(len(new)//16) if rec(new,i)[3] >= t0)\nprint(f\"  旧首 ts={t0} 在新全帧中的首个 ≥ 该 ts 的索引 = {idx}  ⇒ 旧首记录 {'是' if idx==0 or rec(new,idx)[3]==t0 else '不是'} 窗起点\")\nprint(f\"  旧切片记录是否与 新全帧[同索引] 逐条相同：{old[0:1600] == new[0:1600]}（仅前 100 条比较）\")\n",
+  "sha256": "7be433e5ecfcfaf27b020d710689eb9a0a03f64daa6cf233b36ec686aafda65b"
+}

@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/mk_proj_t2.py",
+  "text": "# 生成 \"第二套工程目录\" 变体，绕开被残留 vivado 进程锁住的 fpga/vivado_proj\nimport io, os\n\npairs = [('fpga/create_project.tcl', 'fpga/create_project_t2.tcl'),\n         ('fpga/run_impl.tcl',      'fpga/run_impl_t2.tcl')]\n\nfor src, dst in pairs:\n    s = io.open(src, encoding='utf-8', errors='ignore').read()\n    s = s.replace('vivado_proj', 'vivado_proj_t2')\n    io.open(dst, 'w', encoding='utf-8', newline='').write(s)\n    print('made', dst, len(s))\n",
+  "sha256": "5a411e33b630540ab53955b5b3b997c0b0dd5bbe3acdab3fb0859a7bb0158898"
+}

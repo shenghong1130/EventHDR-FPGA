@@ -1,0 +1,3536 @@
+[
+  {
+    "parent": "absmax_quant",
+    "module": "quant_core",
+    "name": "u_q",
+    "line": 140,
+    "parameters": "",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "reset_n",
+        "signal": "reset_n"
+      },
+      {
+        "port": "v",
+        "signal": "rb_do[gl*32 +: 32]"
+      },
+      {
+        "port": "m",
+        "signal": "m_reg"
+      },
+      {
+        "port": "legacy",
+        "signal": "legacy_round"
+      },
+      {
+        "port": "k127",
+        "signal": "k127_r"
+      },
+      {
+        "port": "q",
+        "signal": "q_lane[gl]"
+      },
+      {
+        "port": "clip_flag",
+        "signal": "clip_lane[gl]"
+      }
+    ],
+    "context": "  // ??183????????? ?? ??????????????mux ???/???????\n  //   ?????????? lost_flag??? rq_out ????????????\n  logic [15:0]       rq_stall_cnt;\n  logic              lost_flag;            // 已\"发起\"的 beat 数（地址推进用）\n\n  assign rd_req = req_hold;\n\n  // 并行 8 lane 量化（组合；m_reg 在 S_BROAD 锁存）\n  logic signed [7:0] q_lane [0:ELEMS_PER_BEAT-1];\n  logic              clip_lane [0:ELEMS_PER_BEAT-1];\n  genvar gl;\n  generate\n    for (gl = 0; gl < ELEMS_PER_BEAT; gl++) begin : g_q\n      quant_core u_q (",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "dm_cmd_seq",
+    "module": "dm_cmd_pack",
+    "name": "u_pack",
+    "line": 159,
+    "parameters": ".ADDR_W(ADDR_W), .BTT_W(BTT_W)",
+    "connections": [
+      {
+        "port": "addr",
+        "signal": "cur_addr"
+      },
+      {
+        "port": "btt",
+        "signal": "this_btt"
+      },
+      {
+        "port": "tag",
+        "signal": "tag"
+      },
+      {
+        "port": "eof",
+        "signal": "this_eof"
+      },
+      {
+        "port": "cmd",
+        "signal": "cmd_tdata"
+      }
+    ],
+    "context": "        //     3*11520*k mod 2048 = 1792k mod 2048 ⇒ 仅 k%8==0 才对齐。\n        //   不对齐时首条 2048 B burst 跨页 ⇒ 数据错位（板上实测 70.5% 错、\n        //   正确行严格为 (y0+r)%8==0，stride=12288 时 100% 正确）。\n        if (cap > (32'd2048 - {21'd0, cur_addr[10:0]}))\n            cap = 32'd2048 - {21'd0, cur_addr[10:0]};\n\n        this_btt32 = cap;\n        this_btt   = cap[BTT_W-1:0];\n        // 只有\"本条之后没有剩余\"才是流末尾 ⇒ 置 EOF（产生 TLAST）\n        this_eof   = (remaining <= cap);\n    end\n\n    // ---- 打包 ----\n    dm_cmd_pack #(.ADDR_W(ADDR_W), .BTT_W(BTT_W)) u_pack (",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "ctrl_regs_axi_lite",
+    "name": "u_ctrl",
+    "line": 308,
+    "parameters": ".C_S_AXI_ADDR_WIDTH(C_S_AXI_ADDR_WIDTH)",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "reset_n",
+        "signal": "reset_n"
+      },
+      {
+        "port": "s_axi_awaddr",
+        "signal": "s_axi_awaddr"
+      },
+      {
+        "port": "s_axi_awvalid",
+        "signal": "s_axi_awvalid"
+      },
+      {
+        "port": "s_axi_awready",
+        "signal": "s_axi_awready"
+      },
+      {
+        "port": "s_axi_wdata",
+        "signal": "s_axi_wdata"
+      },
+      {
+        "port": "s_axi_wstrb",
+        "signal": "s_axi_wstrb"
+      },
+      {
+        "port": "s_axi_wvalid",
+        "signal": "s_axi_wvalid"
+      },
+      {
+        "port": "s_axi_wready",
+        "signal": "s_axi_wready"
+      },
+      {
+        "port": "s_axi_bresp",
+        "signal": "s_axi_bresp"
+      },
+      {
+        "port": "s_axi_bvalid",
+        "signal": "s_axi_bvalid"
+      },
+      {
+        "port": "s_axi_bready",
+        "signal": "s_axi_bready"
+      },
+      {
+        "port": "s_axi_araddr",
+        "signal": "s_axi_araddr"
+      },
+      {
+        "port": "s_axi_arvalid",
+        "signal": "s_axi_arvalid"
+      },
+      {
+        "port": "s_axi_arready",
+        "signal": "s_axi_arready"
+      },
+      {
+        "port": "s_axi_rdata",
+        "signal": "s_axi_rdata"
+      },
+      {
+        "port": "s_axi_rresp",
+        "signal": "s_axi_rresp"
+      },
+      {
+        "port": "s_axi_rvalid",
+        "signal": "s_axi_rvalid"
+      },
+      {
+        "port": "s_axi_rready",
+        "signal": "s_axi_rready"
+      },
+      {
+        "port": "start_pulse",
+        "signal": "start_pulse"
+      },
+      {
+        "port": "abort_pulse",
+        "signal": "abort_pulse"
+      },
+      {
+        "port": "irq_en",
+        "signal": "irq_en"
+      },
+      {
+        "port": "irq_status",
+        "signal": "irq_status_lat"
+      },
+      {
+        "port": "window_id",
+        "signal": "window_id"
+      },
+      {
+        "port": "window_end",
+        "signal": "window_end"
+      },
+      {
+        "port": "window_us",
+        "signal": "window_us"
+      },
+      {
+        "port": "flags",
+        "signal": "flags"
+      },
+      {
+        "port": "evt_addr",
+        "signal": "evt_addr"
+      },
+      {
+        "port": "rec_count",
+        "signal": "rec_count"
+      },
+      {
+        "port": "event_out_addr",
+        "signal": "event_out_addr"
+      },
+      {
+        "port": "ldr_out_addr",
+        "signal": "ldr_out_addr"
+      },
+      {
+        "port": "scratch_a_addr",
+        "signal": "scratch_a_addr"
+      },
+      {
+        "port": "scratch_b_addr",
+        "signal": "scratch_b_addr"
+      },
+      {
+        "port": "aps_addr",
+        "signal": "aps_addr"
+      },
+      {
+        "port": "aps_stride",
+        "signal": "aps_stride"
+      },
+      {
+        "port": "o_hot_en",
+        "signal": "hot_en_r"
+      },
+      {
+        "port": "o_hot0",
+        "signal": "hot0_r"
+      },
+      {
+        "port": "o_hot1",
+        "signal": "hot1_r"
+      },
+      {
+        "port": "o_hot2",
+        "signal": "hot2_r"
+      },
+      {
+        "port": "o_hot3",
+        "signal": "hot3_r"
+      },
+      {
+        "port": "i_hot_drop",
+        "signal": "evt_hot_drop"
+      },
+      {
+        "port": "i_dbg_r0",
+        "signal": "ldr_dbg_r0"
+      },
+      {
+        "port": "i_dbg_r1",
+        "signal": "ldr_dbg_r1"
+      },
+      {
+        "port": "i_dbg_r1a",
+        "signal": "ldr_dbg_r1a"
+      },
+      {
+        "port": "i_dbg_col_a",
+        "signal": "ldr_dbg_col_a"
+      },
+      {
+        "port": "i_dbg_col_b",
+        "signal": "ldr_dbg_col_b"
+      },
+      {
+        "port": "i_dbg_sum",
+        "signal": "ldr_dbg_sum"
+      },
+      {
+        "port": "o_exp_end",
+        "signal": "exp_end_r"
+      },
+      {
+        "port": "o_frame_span",
+        "signal": "frame_span_r"
+      },
+      {
+        "port": "dbg_state",
+        "signal": "dbg_state"
+      },
+      {
+        "port": "dbg2_state",
+        "signal": "dbg2_state"
+      },
+      {
+        "port": "dbg3_state",
+        "signal": "dbg3_state"
+      },
+      {
+        "port": "dbg4_state",
+        "signal": "dbg4_state"
+      },
+      {
+        "port": "dbg5_state",
+        "signal": "dbg5_state"
+      },
+      {
+        "port": "dbg6_state",
+        "signal": "dbg6_state"
+      },
+      {
+        "port": "dbg7_state",
+        "signal": "dbg7_state"
+      },
+      {
+        "port": "dbg8_t0",
+        "signal": "evt_dbg_t0"
+      },
+      {
+        "port": "dbg8_t1",
+        "signal": "evt_dbg_t1"
+      },
+      {
+        "port": "dbg8_first_t",
+        "signal": "evt_dbg_first_t"
+      },
+      {
+        "port": "dbg8_first_xy",
+        "signal": "evt_dbg_first_xy"
+      },
+      {
+        "port": "dbg8_flags",
+        "signal": "evt_dbg_flags"
+      },
+      {
+        "port": "dbg9_state",
+        "signal": "dbg9_state"
+      },
+      {
+        "port": "dbg10_state",
+        "signal": "dbg10_state"
+      },
+      {
+        "port": "roi_x0",
+        "signal": "roi_x0"
+      },
+      {
+        "port": "roi_y0",
+        "signal": "roi_y0"
+      },
+      {
+        "port": "num_engines",
+        "signal": "num_engines"
+      },
+      {
+        "port": "watchdog_cycles",
+        "signal": "watchdog_cycles"
+      },
+      {
+        "port": "cfg_err",
+        "signal": "cfg_err"
+      },
+      {
+        "port": "soft_reset_pulse",
+        "signal": "soft_reset_pulse"
+      },
+      {
+        "port": "st_absmax",
+        "signal": "st_absmax"
+      },
+      {
+        "port": "st_accepted",
+        "signal": "st_accepted"
+      },
+      {
+        "port": "st_dropped",
+        "signal": "st_dropped"
+      },
+      {
+        "port": "st_drop_roi",
+        "signal": "drop_roi"
+      },
+      {
+        "port": "st_error_code",
+        "signal": "st_error_code"
+      },
+      {
+        "port": "st_status",
+        "signal": "st_status_out"
+      },
+      {
+        "port": "st_completed_window",
+        "signal": "st_completed_window"
+      },
+      {
+        "port": "st_event_out_bytes",
+        "signal": "st_event_out_bytes"
+      },
+      {
+        "port": "st_ldr_out_bytes",
+        "signal": "st_ldr_out_bytes"
+      },
+      {
+        "port": "st_irq_src",
+        "signal": "st_irq_src"
+      },
+      {
+        "port": "o_clear_en",
+        "signal": "clear_en"
+      },
+      {
+        "port": "o_clear_len",
+        "signal": "clear_len"
+      },
+      {
+        "port": "i_clear_addr",
+        "signal": "clr_addr"
+      },
+      {
+        "port": "i_clear_cycles",
+        "signal": "clr_cycles"
+      }
+    ],
+    "context": "  logic        clear_done_r;            // STATUS.bit6：本窗清零已完成\n  // ★WP1：事件阶段的启动脉冲（**必须在清零结束之后**）\n  //   原先用 start_pulse 直接启动 evt_reader ⇒ 清零（T_CLEAR）与事件累加并发写同一片\n  //   scratch ⇒ 竞争 ⇒ 累加值被清零覆盖（实测 voxel_q12 差 8589 B）。\n  //   现在：T_IDLE→T_EVT（不清零）或 T_CLEAR→T_EVT（清零）时才拉起 evt_start。\n  logic        evt_start;\n  wire [63:0]  scratch_cur;             // 本窗所用面（定义见阶段调度区；清零引擎要用）\n\n  // ---------------------------------------------------------------- 控制面\n  // LDR 调试直连（必须先声明：u_ctrl 例化在其前即引用）\n  logic [31:0] ldr_dbg_r0, ldr_dbg_r1, ldr_dbg_r1a;\n  logic [31:0] ldr_dbg_col_a, ldr_dbg_col_b, ldr_dbg_sum;\n\n  ctrl_regs_axi_lite #(.C_S_AXI_ADDR_WIDTH(C_S_AXI_ADDR_WIDTH)) u_ctrl (",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "scratch_clear",
+    "name": "u_clear",
+    "line": 360,
+    "parameters": ".DATA_W(M_AXI_DATA_WIDTH), .MAX_BEATS(128)",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "reset_n",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "start",
+        "signal": "clr_start"
+      },
+      {
+        "port": "base",
+        "signal": "scratch_cur"
+      },
+      {
+        "port": "len",
+        "signal": "(clear_len != 32'd0) ? clear_len : `EFHI_SCRATCH_BYTES"
+      },
+      {
+        "port": "wr_req",
+        "signal": "clr_wr_req"
+      },
+      {
+        "port": "wr_addr",
+        "signal": "clr_wr_addr"
+      },
+      {
+        "port": "wr_beats",
+        "signal": "clr_wr_beats"
+      },
+      {
+        "port": "wr_zero",
+        "signal": "clr_wr_zero"
+      },
+      {
+        "port": "wr_gnt",
+        "signal": "clr_wr_gnt"
+      },
+      {
+        "port": "busy",
+        "signal": "clr_busy"
+      },
+      {
+        "port": "done",
+        "signal": "clr_done"
+      },
+      {
+        "port": "cycles",
+        "signal": "clr_cycles"
+      },
+      {
+        "port": "beats_issued",
+        "signal": "clr_beats_issued"
+      }
+    ],
+    "context": "  );\n\n  // ---------------------------------------------------------------- scratch 清零（WP1）\n  //   清本窗所用面（scratch_cur）；走主口 OUT 写通道的多拍 burst（全零模式）。\n  //   地址/长度：scratch_cur + (clear_len ? clear_len : EFHI_SCRATCH_BYTES)。\n  always_ff @(posedge clk or negedge dp_reset_n) begin\n    if (!dp_reset_n) clr_start <= 1'b0;\n    else begin\n      clr_start <= 1'b0;\n      if (start_pulse && clear_en) clr_start <= 1'b1;   // 进入 T_CLEAR 的那一拍发起\n    end\n  end\n\n  scratch_clear #(.DATA_W(M_AXI_DATA_WIDTH), .MAX_BEATS(128)) u_clear (",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "evt_reader",
+    "name": "u_evt_reader",
+    "line": 564,
+    "parameters": ".DATA_W(M_AXI_DATA_WIDTH)",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "reset_n",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "start",
+        "signal": "evt_start"
+      },
+      {
+        "port": "evt_addr",
+        "signal": "evt_addr"
+      },
+      {
+        "port": "rec_count",
+        "signal": "rec_count"
+      },
+      {
+        "port": "window_end",
+        "signal": "win_end_eff"
+      },
+      {
+        "port": "window_us",
+        "signal": "window_us"
+      },
+      {
+        "port": "roi_x0",
+        "signal": "roi_x0"
+      },
+      {
+        "port": "roi_y0",
+        "signal": "roi_y0"
+      },
+      {
+        "port": "out_w",
+        "signal": "`EFHI_OUT_W"
+      },
+      {
+        "port": "out_h",
+        "signal": "`EFHI_OUT_H"
+      },
+      {
+        "port": "hot_en",
+        "signal": "hot_en_r"
+      },
+      {
+        "port": "hot_xy0",
+        "signal": "hot0_r"
+      },
+      {
+        "port": "hot_xy1",
+        "signal": "hot1_r"
+      },
+      {
+        "port": "hot_xy2",
+        "signal": "hot2_r"
+      },
+      {
+        "port": "hot_xy3",
+        "signal": "hot3_r"
+      },
+      {
+        "port": "rd_req",
+        "signal": "ev_rd_req"
+      },
+      {
+        "port": "rd_addr",
+        "signal": "ev_rd_addr"
+      },
+      {
+        "port": "rd_beats",
+        "signal": "ev_rd_beats"
+      },
+      {
+        "port": "rd_ack",
+        "signal": "ev_rd_ack"
+      },
+      {
+        "port": "rd_data",
+        "signal": "ev_rd_data"
+      },
+      {
+        "port": "rd_valid",
+        "signal": "ev_rd_valid"
+      },
+      {
+        "port": "rd_last",
+        "signal": "ev_rd_last"
+      },
+      {
+        "port": "rd_ready",
+        "signal": "ev_rd_ready"
+      },
+      {
+        "port": "ev_valid",
+        "signal": "ev_valid"
+      },
+      {
+        "port": "ev_ready",
+        "signal": "ev_ready"
+      },
+      {
+        "port": "ev_x",
+        "signal": "ev_x"
+      },
+      {
+        "port": "ev_y",
+        "signal": "ev_y"
+      },
+      {
+        "port": "ev_p",
+        "signal": "ev_p"
+      },
+      {
+        "port": "ev_t",
+        "signal": "ev_t"
+      },
+      {
+        "port": "ev_bin_hint",
+        "signal": ""
+      },
+      {
+        "port": "accepted",
+        "signal": "accepted"
+      },
+      {
+        "port": "dropped",
+        "signal": "dropped"
+      },
+      {
+        "port": "drop_roi",
+        "signal": "drop_roi"
+      },
+      {
+        "port": "hot_drop",
+        "signal": "evt_hot_drop"
+      },
+      {
+        "port": "order_err",
+        "signal": "order_err"
+      },
+      {
+        "port": "bus_ovf",
+        "signal": "bus_ovf"
+      },
+      {
+        "port": "done",
+        "signal": "ev_reader_done"
+      },
+      {
+        "port": "dbg_t0",
+        "signal": "evt_dbg_t0"
+      },
+      {
+        "port": "dbg_t1",
+        "signal": "evt_dbg_t1"
+      },
+      {
+        "port": "dbg_first_t",
+        "signal": "evt_dbg_first_t"
+      },
+      {
+        "port": "dbg_first_xy",
+        "signal": "evt_dbg_first_xy"
+      },
+      {
+        "port": "dbg_flags",
+        "signal": "evt_dbg_flags"
+      }
+    ],
+    "context": "  logic [M_AXI_DATA_WIDTH-1:0] dm_aps_rdata;\n  logic [1:0]        dm_aps_rresp;\n  logic              dm_aps_rlast, dm_aps_rvalid, dm_aps_rready;\n\n  logic [31:0]       dm_aps_seg_beats_left;\n  logic              dm_aps_seg_active;\n  logic        ev_valid, ev_p;\n  logic [15:0] ev_x, ev_y;\n  logic [63:0] ev_t;\n  logic [31:0] accepted, dropped;\n  logic        order_err, bus_ovf;\n  logic        ev_reader_done;\n\n  evt_reader #(.DATA_W(M_AXI_DATA_WIDTH)) u_evt_reader (",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "q12_weight",
+    "name": "u_q12",
+    "line": 605,
+    "parameters": ".LANES(1)",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "reset_n",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "valid",
+        "signal": "ev_valid"
+      },
+      {
+        "port": "dt_us_flat",
+        "signal": "dt_us"
+      },
+      {
+        "port": "t_us",
+        "signal": "16'(window_us)"
+      },
+      {
+        "port": "k_q",
+        "signal": "k_q_sel"
+      },
+      {
+        "port": "k_shift",
+        "signal": "`KQ_SHIFT_B"
+      },
+      {
+        "port": "bin_l_flat",
+        "signal": "q_bin_l"
+      },
+      {
+        "port": "w_l_flat",
+        "signal": "q_wl"
+      },
+      {
+        "port": "w_r_flat",
+        "signal": "q_wr"
+      },
+      {
+        "port": "lane_valid",
+        "signal": "q_lane_valid"
+      }
+    ],
+    "context": "  // ★ center 口径：center = exposure_end − ((span+1)>>1)，win_end = center + T/2\n  assign exp_center   = exp_end_r - 64'((frame_span_r + 32'd1) >> 1);\n  assign win_end_eff  = flags[6] ? (exp_center + 64'(window_us >> 1)) : window_end;\n  wire [63:0] win_t0 = win_end_eff - 64'(window_us);\n  assign dt_us = 14'(ev_t - win_t0);            // ≤ T（合法 T ≤ 10000，14 bit 内）\n\n  // K_Q 按 WINDOW_US 二选一（合法值 5000 / 10000，非法写由 ctrl_regs 拒绝并置 cfg_err）\n  logic [29:0] k_q_sel;\n  always_comb begin\n    if (window_us == `EFHI_T_5MS) k_q_sel = `EFHI_KQ_5MS;\n    else                          k_q_sel = `EFHI_KQ_10MS;\n  end\n\n  q12_weight #(.LANES(1)) u_q12 (",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "absmax_quant",
+    "name": "u_absmax_quant",
+    "line": 624,
+    "parameters": ".DATA_W(M_AXI_DATA_WIDTH)",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "reset_n",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "start",
+        "signal": "ev_done"
+      },
+      {
+        "port": "scratch_base",
+        "signal": "scratch_cur"
+      },
+      {
+        "port": "out_addr",
+        "signal": "event_out_addr"
+      },
+      {
+        "port": "elem_count",
+        "signal": "`EFHI_SCRATCH_BYTES / 4"
+      },
+      {
+        "port": "legacy_round",
+        "signal": "flags[`FLAG_LEGACY_ROUND]"
+      },
+      {
+        "port": "rd_req",
+        "signal": "scan_rd_req"
+      },
+      {
+        "port": "rd_addr",
+        "signal": "scan_rd_addr"
+      },
+      {
+        "port": "rd_beats",
+        "signal": "scan_rd_beats"
+      },
+      {
+        "port": "rd_ack",
+        "signal": "scan_rd_ack"
+      },
+      {
+        "port": "rd_data",
+        "signal": "scan_rd_data"
+      },
+      {
+        "port": "rd_valid",
+        "signal": "scan_rd_valid"
+      },
+      {
+        "port": "rd_last",
+        "signal": "scan_rd_last"
+      },
+      {
+        "port": "wr_req",
+        "signal": "abs_wr_req"
+      },
+      {
+        "port": "wr_addr",
+        "signal": "abs_wr_addr"
+      },
+      {
+        "port": "wr_data",
+        "signal": "abs_wr_data"
+      },
+      {
+        "port": "wr_strb",
+        "signal": "abs_wr_strb"
+      },
+      {
+        "port": "wr_gnt",
+        "signal": "abs_wr_gnt"
+      },
+      {
+        "port": "wr_done",
+        "signal": "abs_wr_done"
+      },
+      {
+        "port": "absmax",
+        "signal": "absmax_v"
+      },
+      {
+        "port": "out_bytes",
+        "signal": "out_bytes_v"
+      },
+      {
+        "port": "busy",
+        "signal": "quant_busy"
+      },
+      {
+        "port": "done",
+        "signal": "quant_done_p"
+      },
+      {
+        "port": "scan_done",
+        "signal": "scan_done_w"
+      },
+      {
+        "port": "clip_seen",
+        "signal": "quant_clip"
+      }
+    ],
+    "context": "\n  // ---------------------------------------------------------------- 扫描/量化（scan 读 + 输出写，均经 axi_master_mux）\n  logic [31:0] absmax_v, out_bytes_v;\n  logic        quant_busy, quant_done_p, quant_clip;\n  logic        scan_rd_req, scan_rd_valid, scan_rd_last, scan_rd_ack;\n  logic [63:0] scan_rd_addr;\n  logic [31:0] scan_rd_beats;\n  logic [M_AXI_DATA_WIDTH-1:0] scan_rd_data;\n  logic        abs_wr_req, abs_wr_gnt, abs_wr_done;\n  logic [63:0] abs_wr_addr;\n  logic [M_AXI_DATA_WIDTH-1:0]   abs_wr_data;\n  logic [M_AXI_DATA_WIDTH/8-1:0] abs_wr_strb;\n\n  absmax_quant #(.DATA_W(M_AXI_DATA_WIDTH)) u_absmax_quant (",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "ldr_path",
+    "name": "u_ldr",
+    "line": 650,
+    "parameters": ".DATA_W(M_AXI_DATA_WIDTH)",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "reset_n",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "start",
+        "signal": "ldr_start"
+      },
+      {
+        "port": "aps_base",
+        "signal": "aps_addr"
+      },
+      {
+        "port": "aps_stride",
+        "signal": "aps_stride"
+      },
+      {
+        "port": "roi_x0",
+        "signal": "roi_x0"
+      },
+      {
+        "port": "roi_y0",
+        "signal": "roi_y0"
+      },
+      {
+        "port": "out_w",
+        "signal": "`EFHI_OUT_W"
+      },
+      {
+        "port": "out_h",
+        "signal": "`EFHI_OUT_H"
+      },
+      {
+        "port": "input_bgr",
+        "signal": "flags[`FLAG_INPUT_BGR]"
+      },
+      {
+        "port": "ldr_enable",
+        "signal": "flags[`FLAG_LDR_ENABLE]"
+      },
+      {
+        "port": "resize_en",
+        "signal": "flags[`FLAG_RESIZE3X3]"
+      },
+      {
+        "port": "out_addr",
+        "signal": "ldr_out_addr"
+      },
+      {
+        "port": "rd_req",
+        "signal": "ldr_rd_req"
+      },
+      {
+        "port": "rd_addr",
+        "signal": "ldr_rd_addr"
+      },
+      {
+        "port": "rd_bytes",
+        "signal": "ldr_rd_bytes"
+      },
+      {
+        "port": "rd_ready",
+        "signal": "ldr_rd_ready"
+      },
+      {
+        "port": "rd_data",
+        "signal": "aps_rd_data"
+      },
+      {
+        "port": "rd_valid",
+        "signal": "aps_rd_valid"
+      },
+      {
+        "port": "rd_last",
+        "signal": "aps_rd_last"
+      },
+      {
+        "port": "wr_req",
+        "signal": "ldr_wr_req"
+      },
+      {
+        "port": "wr_addr",
+        "signal": "ldr_wr_addr"
+      },
+      {
+        "port": "wr_data",
+        "signal": "ldr_wr_data"
+      },
+      {
+        "port": "wr_strb",
+        "signal": "ldr_wr_strb"
+      },
+      {
+        "port": "wr_gnt",
+        "signal": "ldr_wr_gnt"
+      },
+      {
+        "port": "wr_done",
+        "signal": "ldr_wr_done"
+      },
+      {
+        "port": "row_idx",
+        "signal": ""
+      },
+      {
+        "port": "busy",
+        "signal": "ldr_busy"
+      },
+      {
+        "port": "done",
+        "signal": "ldr_done_p"
+      },
+      {
+        "port": "dbg_r0_beats",
+        "signal": "ldr_dbg_r0"
+      },
+      {
+        "port": "dbg_r1_beats",
+        "signal": "ldr_dbg_r1"
+      },
+      {
+        "port": "dbg_r1_addr",
+        "signal": "ldr_dbg_r1a"
+      },
+      {
+        "port": "dbg_col_a",
+        "signal": "ldr_dbg_col_a"
+      },
+      {
+        "port": "dbg_col_b",
+        "signal": "ldr_dbg_col_b"
+      },
+      {
+        "port": "dbg_sum",
+        "signal": "ldr_dbg_sum"
+      }
+    ],
+    "context": "\n  // ---------------------------------------------------------------- LDR 通路（APS → ROI 裁剪 + 颜色重排）\n  logic        ldr_start, ldr_busy, ldr_done_p;\n  logic        ldr_rd_req, ldr_rd_last;\n  logic [63:0] ldr_rd_addr;\n  logic [15:0] ldr_rd_bytes;\n  logic [M_AXI_DATA_WIDTH-1:0]   aps_rd_data;\n  logic        aps_rd_valid, aps_rd_last;\n  logic        ldr_wr_req, ldr_wr_gnt, ldr_wr_done;\n  logic [63:0] ldr_wr_addr;\n  logic [M_AXI_DATA_WIDTH-1:0]   ldr_wr_data;\n  logic [M_AXI_DATA_WIDTH/8-1:0] ldr_wr_strb;\n\n  ldr_path #(.DATA_W(M_AXI_DATA_WIDTH)) u_ldr (",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "dm_cmd_seq",
+    "name": "u_dm_ev_cmd",
+    "line": 854,
+    "parameters": ".ADDR_W (32),\n    .MAX_BTT(65535),\n    .TAG_W  (4)",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "reset_n",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "start",
+        "signal": "dm_ev_start"
+      },
+      {
+        "port": "base",
+        "signal": "dm_ev_base[31:0]"
+      },
+      {
+        "port": "bytes",
+        "signal": "dm_ev_bytes"
+      },
+      {
+        "port": "tag",
+        "signal": "4'h1"
+      },
+      {
+        "port": "busy",
+        "signal": "dm_ev_busy"
+      },
+      {
+        "port": "done",
+        "signal": "dm_ev_done"
+      },
+      {
+        "port": "cmd_tdata",
+        "signal": "dm_ev_cmd_tdata"
+      },
+      {
+        "port": "cmd_tvalid",
+        "signal": "dm_ev_cmd_tvalid"
+      },
+      {
+        "port": "cmd_tready",
+        "signal": "dm_ev_cmd_tready"
+      },
+      {
+        "port": "cmd_issued",
+        "signal": "dm_ev_cmd_issued"
+      },
+      {
+        "port": "bytes_issued",
+        "signal": "dm_ev_bytes_issued"
+      }
+    ],
+    "context": "  always_ff @(posedge clk or negedge dp_reset_n) begin\n    if (!dp_reset_n) ev_rd_sent <= 1'b0;\n    else if (!ev_rd_req)                              ev_rd_sent <= 1'b0;  // 请求已撤 ⇒ 复位\n    else if (dm_ev_cmd_tvalid && dm_ev_cmd_tready)    ev_rd_sent <= 1'b1;  // 命令已发出 ⇒ 已受理\n  end\n  assign dm_ev_start = ev_rd_req & ~ev_rd_sent & ~dm_ev_busy;\n\n  // 受理应答（1 拍脉冲：dm_ev_start 只在命令发出的那一拍为 1）\n  assign ev_rd_ack = dm_ev_start;\n\n  assign dm_ev_base  = ev_rd_addr;\n  assign dm_ev_bytes = {ev_rd_beats[26:0], 5'b0};    // beats × 32 B\n\n  dm_cmd_seq #(",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "axi_datamover_mm2s",
+    "name": "u_dm_ev",
+    "line": 884,
+    "parameters": "",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "rstn",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "cmd_tdata",
+        "signal": "dm_ev_cmd_tdata"
+      },
+      {
+        "port": "cmd_tvalid",
+        "signal": "dm_ev_cmd_tvalid"
+      },
+      {
+        "port": "cmd_tready",
+        "signal": "dm_ev_cmd_tready"
+      },
+      {
+        "port": "m_tdata",
+        "signal": "dm_ev_m_tdata"
+      },
+      {
+        "port": "m_tkeep",
+        "signal": "dm_ev_m_tkeep"
+      },
+      {
+        "port": "m_tlast",
+        "signal": "dm_ev_m_tlast"
+      },
+      {
+        "port": "m_tvalid",
+        "signal": "dm_ev_m_tvalid"
+      },
+      {
+        "port": "m_tready",
+        "signal": "dm_ev_m_tready"
+      },
+      {
+        "port": "sts_tdata",
+        "signal": "dm_ev_sts_tdata"
+      },
+      {
+        "port": "sts_tvalid",
+        "signal": "dm_ev_sts_tvalid"
+      },
+      {
+        "port": "sts_tready",
+        "signal": "1'b1"
+      },
+      {
+        "port": "araddr",
+        "signal": "dm_ev_araddr"
+      },
+      {
+        "port": "arlen",
+        "signal": "dm_ev_arlen"
+      },
+      {
+        "port": "arsize",
+        "signal": "dm_ev_arsize"
+      },
+      {
+        "port": "arburst",
+        "signal": "dm_ev_arburst"
+      },
+      {
+        "port": "arvalid",
+        "signal": "dm_ev_arvalid"
+      },
+      {
+        "port": "arready",
+        "signal": "dm_ev_arready"
+      },
+      {
+        "port": "rdata",
+        "signal": "dm_ev_rdata"
+      },
+      {
+        "port": "rresp",
+        "signal": "dm_ev_rresp"
+      },
+      {
+        "port": "rlast",
+        "signal": "dm_ev_rlast"
+      },
+      {
+        "port": "rvalid",
+        "signal": "dm_ev_rvalid"
+      },
+      {
+        "port": "rready",
+        "signal": "dm_ev_rready"
+      }
+    ],
+    "context": "    .bytes_issued(dm_ev_bytes_issued)\n  );\n\n  // ---- DataMover 本体：仿真用行为模型，综合用真 IP ----\n`ifdef NATIVE_SIM\n`ifdef USE_REAL_DM\n  axi_datamover_mm2s u_dm_ev (          // ★NATIVE_SIM + USE_REAL_DM ⇒ 真 IP\n`else\n  axi_datamover_model #(\n    .DATA_W(M_AXI_DATA_WIDTH), .ADDR_W(32), .BTT_W(16), .MAX_BURST(64)\n  ) u_dm_ev (\n`endif\n`else\n  axi_datamover_mm2s u_dm_ev (   // ← 综合路径：Xilinx axi_datamover(MM2S) 的简化外壳",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "dm_cmd_seq",
+    "name": "u_dm_aps_cmd",
+    "line": 998,
+    "parameters": ".ADDR_W (32),\n    .MAX_BTT(65535),\n    .TAG_W  (4)",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "reset_n",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "start",
+        "signal": "dm_aps_start"
+      },
+      {
+        "port": "base",
+        "signal": "dm_aps_base[31:0]"
+      },
+      {
+        "port": "bytes",
+        "signal": "dm_aps_bytes"
+      },
+      {
+        "port": "tag",
+        "signal": "4'h2"
+      },
+      {
+        "port": "busy",
+        "signal": "dm_aps_busy"
+      },
+      {
+        "port": "done",
+        "signal": "dm_aps_done"
+      },
+      {
+        "port": "cmd_tdata",
+        "signal": "dm_aps_cmd_tdata"
+      },
+      {
+        "port": "cmd_tvalid",
+        "signal": "dm_aps_cmd_tvalid"
+      },
+      {
+        "port": "cmd_tready",
+        "signal": "dm_aps_cmd_tready"
+      },
+      {
+        "port": "cmd_issued",
+        "signal": "dm_aps_cmd_issued"
+      },
+      {
+        "port": "bytes_issued",
+        "signal": "dm_aps_bytes_issued"
+      }
+    ],
+    "context": "    else             ldr_rd_req_q <= ldr_rd_req;\n  end\n  // ★同 EV：用\"已受理\"标志（命令已发出）而不是上升沿，避免 busy 期间死锁\n  always_ff @(posedge clk or negedge dp_reset_n) begin\n    if (!dp_reset_n) dm_aps_sent <= 1'b0;\n    else if (!ldr_rd_req)                           dm_aps_sent <= 1'b0;\n    else if (dm_aps_cmd_tvalid && dm_aps_cmd_tready) dm_aps_sent <= 1'b1;\n  end\n  assign dm_aps_start = ldr_rd_req & ~dm_aps_sent & ~dm_aps_busy;\n\n  assign dm_aps_base  = ldr_rd_addr;\n  assign dm_aps_bytes = {16'd0, ldr_rd_bytes};      // rd_bytes 是 16 位字节数\n\n  dm_cmd_seq #(",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "axi_datamover_mm2s",
+    "name": "u_dm_aps",
+    "line": 1023,
+    "parameters": "",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "rstn",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "cmd_tdata",
+        "signal": "dm_aps_cmd_tdata"
+      },
+      {
+        "port": "cmd_tvalid",
+        "signal": "dm_aps_cmd_tvalid"
+      },
+      {
+        "port": "cmd_tready",
+        "signal": "dm_aps_cmd_tready"
+      },
+      {
+        "port": "m_tdata",
+        "signal": "dm_aps_m_tdata"
+      },
+      {
+        "port": "m_tkeep",
+        "signal": "dm_aps_m_tkeep"
+      },
+      {
+        "port": "m_tlast",
+        "signal": "dm_aps_m_tlast"
+      },
+      {
+        "port": "m_tvalid",
+        "signal": "dm_aps_m_tvalid"
+      },
+      {
+        "port": "m_tready",
+        "signal": "dm_aps_m_tready"
+      },
+      {
+        "port": "sts_tdata",
+        "signal": "dm_aps_sts_tdata"
+      },
+      {
+        "port": "sts_tvalid",
+        "signal": "dm_aps_sts_tvalid"
+      },
+      {
+        "port": "sts_tready",
+        "signal": "1'b1"
+      },
+      {
+        "port": "araddr",
+        "signal": "dm_aps_araddr"
+      },
+      {
+        "port": "arlen",
+        "signal": "dm_aps_arlen"
+      },
+      {
+        "port": "arsize",
+        "signal": "dm_aps_arsize"
+      },
+      {
+        "port": "arburst",
+        "signal": "dm_aps_arburst"
+      },
+      {
+        "port": "arvalid",
+        "signal": "dm_aps_arvalid"
+      },
+      {
+        "port": "arready",
+        "signal": "dm_aps_arready"
+      },
+      {
+        "port": "rdata",
+        "signal": "dm_aps_rdata"
+      },
+      {
+        "port": "rresp",
+        "signal": "dm_aps_rresp"
+      },
+      {
+        "port": "rlast",
+        "signal": "dm_aps_rlast"
+      },
+      {
+        "port": "rvalid",
+        "signal": "dm_aps_rvalid"
+      },
+      {
+        "port": "rready",
+        "signal": "dm_aps_rready"
+      }
+    ],
+    "context": "    .done        (dm_aps_done),\n    .cmd_tdata   (dm_aps_cmd_tdata),\n    .cmd_tvalid  (dm_aps_cmd_tvalid),\n    .cmd_tready  (dm_aps_cmd_tready),\n    .cmd_issued  (dm_aps_cmd_issued),\n    .bytes_issued(dm_aps_bytes_issued)\n  );\n\n`ifdef NATIVE_SIM\n  axi_datamover_model #(\n    .DATA_W(M_AXI_DATA_WIDTH), .ADDR_W(32), .BTT_W(16), .MAX_BURST(64)\n  ) u_dm_aps (\n`else\n  axi_datamover_mm2s u_dm_aps (   // ← 综合路径：Xilinx axi_datamover(MM2S) 的简化外壳",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "axi_master_mux_multi",
+    "name": "u_axi_mux",
+    "line": 1104,
+    "parameters": ".ADDR_W(M_AXI_ADDR_WIDTH), .DATA_W(M_AXI_DATA_WIDTH), .ID_W(M_AXI_ID_WIDTH)\n                      \n                                                   \n                                        \n                                                \n                                                                    \n                                         \n                                           \n                                               \n                                                   \n                                              \n                                                      \n   ,.USE_NATIVE_PL(1'b0)",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "reset_n",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "ev_rd_req",
+        "signal": "1'b0"
+      },
+      {
+        "port": "ev_rd_addr",
+        "signal": "'0"
+      },
+      {
+        "port": "ev_rd_beats",
+        "signal": "'0"
+      },
+      {
+        "port": "ev_rd_ack",
+        "signal": ""
+      },
+      {
+        "port": "ev_rd_data",
+        "signal": ""
+      },
+      {
+        "port": "ev_rd_valid",
+        "signal": ""
+      },
+      {
+        "port": "ev_rd_last",
+        "signal": ""
+      },
+      {
+        "port": "ev_rd_ready",
+        "signal": "1'b1"
+      },
+      {
+        "port": "sc_req",
+        "signal": "SCRATCH_NATIVE ? 1'b0         : acc_rmw_req"
+      },
+      {
+        "port": "sc_addr",
+        "signal": "SCRATCH_NATIVE ? '0           : acc_rmw_addr"
+      },
+      {
+        "port": "sc_wdata_lo",
+        "signal": "SCRATCH_NATIVE ? '0           : eng_rmw_lo"
+      },
+      {
+        "port": "sc_wdata_hi",
+        "signal": "SCRATCH_NATIVE ? '0           : eng_rmw_hi"
+      },
+      {
+        "port": "sc_word_sel",
+        "signal": "SCRATCH_NATIVE ? 2'b0         : eng_rmw_sel"
+      },
+      {
+        "port": "sc_rdata_lo",
+        "signal": "sc_rdata_lo_axi"
+      },
+      {
+        "port": "sc_rdata_hi",
+        "signal": "sc_rdata_hi_axi"
+      },
+      {
+        "port": "sc_rd_val",
+        "signal": "sc_rd_val_axi"
+      },
+      {
+        "port": "sc_done",
+        "signal": "sc_done_axi"
+      },
+      {
+        "port": "sc_gnt",
+        "signal": "sc_gnt_axi"
+      },
+      {
+        "port": "sc_req_tag",
+        "signal": "sc_owner[1:0]"
+      },
+      {
+        "port": "sc_rd_val_tag",
+        "signal": "sc_rd_val_tag_axi"
+      },
+      {
+        "port": "sc_done_tag",
+        "signal": "sc_done_tag_axi"
+      },
+      {
+        "port": "scan_rd_req",
+        "signal": "SCRATCH_NATIVE ? 1'b0 : scan_rd_req"
+      },
+      {
+        "port": "scan_rd_addr",
+        "signal": "SCRATCH_NATIVE ? '0   : scan_rd_addr"
+      },
+      {
+        "port": "scan_rd_beats",
+        "signal": "SCRATCH_NATIVE ? '0   : scan_rd_beats"
+      },
+      {
+        "port": "scan_rd_ack",
+        "signal": "scan_rd_ack_axi"
+      },
+      {
+        "port": "ui_rd_req",
+        "signal": "ui_rd_req_axi"
+      },
+      {
+        "port": "ui_rd_addr",
+        "signal": "ui_rd_addr_axi"
+      },
+      {
+        "port": "ui_rd_beats",
+        "signal": "ui_rd_beats_axi"
+      },
+      {
+        "port": "ui_rd_ack",
+        "signal": "1'b0"
+      },
+      {
+        "port": "ui_rd_data",
+        "signal": "'0"
+      },
+      {
+        "port": "ui_rd_valid",
+        "signal": "1'b0"
+      },
+      {
+        "port": "ui_rd_last",
+        "signal": "1'b0"
+      },
+      {
+        "port": "ui_rd_ready",
+        "signal": "ui_rd_ready_axi"
+      },
+      {
+        "port": "ui_wr_req",
+        "signal": "ui_wr_req_axi"
+      },
+      {
+        "port": "ui_wr_addr",
+        "signal": "ui_wr_addr_axi"
+      },
+      {
+        "port": "ui_wr_beats",
+        "signal": "ui_wr_beats_axi"
+      },
+      {
+        "port": "ui_wr_valid",
+        "signal": "ui_wr_valid_axi"
+      },
+      {
+        "port": "ui_wr_ack",
+        "signal": "1'b0"
+      },
+      {
+        "port": "ui_wr_data",
+        "signal": "ui_wr_data_axi"
+      },
+      {
+        "port": "ui_wr_strb",
+        "signal": "ui_wr_strb_axi"
+      },
+      {
+        "port": "ui_wr_last",
+        "signal": "ui_wr_last_axi"
+      },
+      {
+        "port": "ui_wr_ready",
+        "signal": "1'b0"
+      },
+      {
+        "port": "ui_wr_commit",
+        "signal": "1'b0"
+      },
+      {
+        "port": "scan_rd_data",
+        "signal": "scan_rd_data_axi"
+      },
+      {
+        "port": "scan_rd_valid",
+        "signal": "scan_rd_valid_axi"
+      },
+      {
+        "port": "scan_rd_last",
+        "signal": "scan_rd_last_axi"
+      },
+      {
+        "port": "aps_rd_req",
+        "signal": "1'b0"
+      },
+      {
+        "port": "aps_rd_addr",
+        "signal": "'0"
+      },
+      {
+        "port": "aps_rd_bytes",
+        "signal": "'0"
+      },
+      {
+        "port": "aps_rd_data",
+        "signal": ""
+      },
+      {
+        "port": "aps_rd_valid",
+        "signal": ""
+      },
+      {
+        "port": "aps_rd_last",
+        "signal": ""
+      },
+      {
+        "port": "out_wr_req",
+        "signal": "mux_out_req"
+      },
+      {
+        "port": "out_wr_addr",
+        "signal": "mux_out_addr"
+      },
+      {
+        "port": "out_wr_data",
+        "signal": "mux_out_data"
+      },
+      {
+        "port": "out_wr_strb",
+        "signal": "mux_out_strb"
+      },
+      {
+        "port": "out_wr_gnt",
+        "signal": "mux_out_gnt"
+      },
+      {
+        "port": "out_wr_done",
+        "signal": "mux_out_done"
+      },
+      {
+        "port": "out_wr_beats",
+        "signal": "mux_out_beats"
+      },
+      {
+        "port": "out_wr_zero",
+        "signal": "mux_out_zero"
+      },
+      {
+        "port": "m_axi_awid",
+        "signal": "m_axi_awid"
+      },
+      {
+        "port": "m_axi_awaddr",
+        "signal": "m_axi_awaddr"
+      },
+      {
+        "port": "m_axi_awlen",
+        "signal": "m_axi_awlen"
+      },
+      {
+        "port": "m_axi_awsize",
+        "signal": "m_axi_awsize"
+      },
+      {
+        "port": "m_axi_awburst",
+        "signal": "m_axi_awburst"
+      },
+      {
+        "port": "m_axi_awvalid",
+        "signal": "m_axi_awvalid"
+      },
+      {
+        "port": "m_axi_awready",
+        "signal": "m_axi_awready"
+      },
+      {
+        "port": "m_axi_wdata",
+        "signal": "m_axi_wdata"
+      },
+      {
+        "port": "m_axi_wstrb",
+        "signal": "m_axi_wstrb"
+      },
+      {
+        "port": "m_axi_wlast",
+        "signal": "m_axi_wlast"
+      },
+      {
+        "port": "m_axi_wvalid",
+        "signal": "m_axi_wvalid"
+      },
+      {
+        "port": "m_axi_wready",
+        "signal": "m_axi_wready"
+      },
+      {
+        "port": "m_axi_bid",
+        "signal": "m_axi_bid"
+      },
+      {
+        "port": "m_axi_bresp",
+        "signal": "m_axi_bresp"
+      },
+      {
+        "port": "m_axi_bvalid",
+        "signal": "m_axi_bvalid"
+      },
+      {
+        "port": "m_axi_bready",
+        "signal": "m_axi_bready"
+      },
+      {
+        "port": "m_axi_arid",
+        "signal": "m_axi_arid"
+      },
+      {
+        "port": "m_axi_araddr",
+        "signal": "m_axi_araddr"
+      },
+      {
+        "port": "m_axi_arlen",
+        "signal": "m_axi_arlen"
+      },
+      {
+        "port": "m_axi_arsize",
+        "signal": "m_axi_arsize"
+      },
+      {
+        "port": "m_axi_arburst",
+        "signal": "m_axi_arburst"
+      },
+      {
+        "port": "m_axi_arvalid",
+        "signal": "m_axi_arvalid"
+      },
+      {
+        "port": "m_axi_arready",
+        "signal": "m_axi_arready"
+      },
+      {
+        "port": "m_axi_rid",
+        "signal": "m_axi_rid"
+      },
+      {
+        "port": "m_axi_rdata",
+        "signal": "m_axi_rdata"
+      },
+      {
+        "port": "m_axi_rresp",
+        "signal": "m_axi_rresp"
+      },
+      {
+        "port": "m_axi_rlast",
+        "signal": "m_axi_rlast"
+      },
+      {
+        "port": "m_axi_rvalid",
+        "signal": "m_axi_rvalid"
+      },
+      {
+        "port": "m_axi_rready",
+        "signal": "m_axi_rready"
+      },
+      {
+        "port": "outstanding_cnt",
+        "signal": "mux_outstanding_axi"
+      },
+      {
+        "port": "axi_err_code",
+        "signal": "axi_err_code"
+      },
+      {
+        "port": "axi_err_sub",
+        "signal": "dbg5_state"
+      },
+      {
+        "port": "axi_err_addr",
+        "signal": "dbg6_state"
+      },
+      {
+        "port": "axi_err_info",
+        "signal": "dbg7_state[2:0]"
+      }
+    ],
+    "context": "    end else if (dm_aps_m_tvalid && dm_aps_m_tready) begin\n      if (dm_aps_seg_beats_left <= 32'd1) begin\n        dm_aps_seg_beats_left <= 32'd0;\n        dm_aps_seg_active     <= 1'b0;\n      end else begin\n        dm_aps_seg_beats_left <= dm_aps_seg_beats_left - 32'd1;\n      end\n    end\n  end\n\n  assign aps_rd_last = dm_aps_seg_active && (dm_aps_seg_beats_left == 32'd1) && dm_aps_m_tvalid;\n\n`ifndef USE_MUX_SERIAL\n  axi_master_mux_multi #(          // 默认：读写双状态机 + EV FIFO4 + SC 2-beat（31.2 ms，实测全绿）",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "axi_master_mux_multi",
+    "name": "u_mux_ui",
+    "line": 1214,
+    "parameters": ".ADDR_W(M_AXI_ADDR_WIDTH), .DATA_W(M_AXI_DATA_WIDTH), .ID_W(M_AXI_ID_WIDTH),\n      .USE_NATIVE_PL(1'b1)",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "reset_n",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "ev_rd_req",
+        "signal": "1'b0"
+      },
+      {
+        "port": "ev_rd_addr",
+        "signal": "'0"
+      },
+      {
+        "port": "ev_rd_beats",
+        "signal": "'0"
+      },
+      {
+        "port": "ev_rd_ack",
+        "signal": ""
+      },
+      {
+        "port": "ev_rd_data",
+        "signal": ""
+      },
+      {
+        "port": "ev_rd_valid",
+        "signal": ""
+      },
+      {
+        "port": "ev_rd_last",
+        "signal": ""
+      },
+      {
+        "port": "ev_rd_ready",
+        "signal": "1'b1"
+      },
+      {
+        "port": "aps_rd_req",
+        "signal": "1'b0"
+      },
+      {
+        "port": "aps_rd_addr",
+        "signal": "'0"
+      },
+      {
+        "port": "aps_rd_bytes",
+        "signal": "'0"
+      },
+      {
+        "port": "aps_rd_data",
+        "signal": ""
+      },
+      {
+        "port": "aps_rd_valid",
+        "signal": ""
+      },
+      {
+        "port": "aps_rd_last",
+        "signal": ""
+      },
+      {
+        "port": "out_wr_req",
+        "signal": "clr_wr_req"
+      },
+      {
+        "port": "out_wr_addr",
+        "signal": "clr_wr_addr"
+      },
+      {
+        "port": "out_wr_data",
+        "signal": "'0"
+      },
+      {
+        "port": "out_wr_strb",
+        "signal": "'0"
+      },
+      {
+        "port": "out_wr_beats",
+        "signal": "clr_wr_beats"
+      },
+      {
+        "port": "out_wr_zero",
+        "signal": "clr_wr_zero"
+      },
+      {
+        "port": "out_wr_gnt",
+        "signal": "clr_wr_gnt_ui"
+      },
+      {
+        "port": "out_wr_done",
+        "signal": "clr_wr_done_ui"
+      },
+      {
+        "port": "sc_req",
+        "signal": "acc_rmw_req"
+      },
+      {
+        "port": "sc_addr",
+        "signal": "acc_rmw_addr"
+      },
+      {
+        "port": "sc_wdata_lo",
+        "signal": "eng_rmw_lo"
+      },
+      {
+        "port": "sc_wdata_hi",
+        "signal": "eng_rmw_hi"
+      },
+      {
+        "port": "sc_word_sel",
+        "signal": "eng_rmw_sel"
+      },
+      {
+        "port": "sc_rdata_lo",
+        "signal": "sc_rdata_lo_ui"
+      },
+      {
+        "port": "sc_rdata_hi",
+        "signal": "sc_rdata_hi_ui"
+      },
+      {
+        "port": "sc_rd_val",
+        "signal": "sc_rd_val_ui"
+      },
+      {
+        "port": "sc_done",
+        "signal": "sc_done_ui"
+      },
+      {
+        "port": "sc_gnt",
+        "signal": "sc_gnt_ui"
+      },
+      {
+        "port": "sc_req_tag",
+        "signal": "sc_owner[1:0]"
+      },
+      {
+        "port": "sc_rd_val_tag",
+        "signal": "sc_rd_val_tag_ui"
+      },
+      {
+        "port": "sc_done_tag",
+        "signal": "sc_done_tag_ui"
+      },
+      {
+        "port": "scan_rd_req",
+        "signal": "scan_rd_req"
+      },
+      {
+        "port": "scan_rd_addr",
+        "signal": "scan_rd_addr"
+      },
+      {
+        "port": "scan_rd_beats",
+        "signal": "scan_rd_beats"
+      },
+      {
+        "port": "scan_rd_ack",
+        "signal": "scan_rd_ack_ui"
+      },
+      {
+        "port": "scan_rd_data",
+        "signal": "scan_rd_data_ui"
+      },
+      {
+        "port": "scan_rd_valid",
+        "signal": "scan_rd_valid_ui"
+      },
+      {
+        "port": "scan_rd_last",
+        "signal": "scan_rd_last_ui"
+      },
+      {
+        "port": "ui_rd_req",
+        "signal": "ui_rd_req"
+      },
+      {
+        "port": "ui_rd_addr",
+        "signal": "ui_rd_addr"
+      },
+      {
+        "port": "ui_rd_beats",
+        "signal": "ui_rd_beats"
+      },
+      {
+        "port": "ui_rd_ack",
+        "signal": "ui_rd_ack"
+      },
+      {
+        "port": "ui_rd_data",
+        "signal": "ui_rd_data"
+      },
+      {
+        "port": "ui_rd_valid",
+        "signal": "ui_rd_valid"
+      },
+      {
+        "port": "ui_rd_last",
+        "signal": "ui_rd_last"
+      },
+      {
+        "port": "ui_rd_ready",
+        "signal": "ui_rd_ready"
+      },
+      {
+        "port": "ui_wr_req",
+        "signal": "ui_wr_req"
+      },
+      {
+        "port": "ui_wr_addr",
+        "signal": "ui_wr_addr"
+      },
+      {
+        "port": "ui_wr_beats",
+        "signal": "ui_wr_beats"
+      },
+      {
+        "port": "ui_wr_valid",
+        "signal": "ui_wr_valid"
+      },
+      {
+        "port": "ui_wr_ack",
+        "signal": "ui_wr_ack"
+      },
+      {
+        "port": "ui_wr_data",
+        "signal": "ui_wr_data"
+      },
+      {
+        "port": "ui_wr_strb",
+        "signal": "ui_wr_strb"
+      },
+      {
+        "port": "ui_wr_last",
+        "signal": "ui_wr_last"
+      },
+      {
+        "port": "ui_wr_ready",
+        "signal": "ui_wr_ready"
+      },
+      {
+        "port": "ui_wr_commit",
+        "signal": "ui_wr_commit"
+      },
+      {
+        "port": "m_axi_awid",
+        "signal": "d_awid"
+      },
+      {
+        "port": "m_axi_awaddr",
+        "signal": "d_awaddr"
+      },
+      {
+        "port": "m_axi_awlen",
+        "signal": "d_awlen"
+      },
+      {
+        "port": "m_axi_awsize",
+        "signal": "d_awsize"
+      },
+      {
+        "port": "m_axi_awburst",
+        "signal": "d_awburst"
+      },
+      {
+        "port": "m_axi_awvalid",
+        "signal": "d_awvalid"
+      },
+      {
+        "port": "m_axi_awready",
+        "signal": "1'b0"
+      },
+      {
+        "port": "m_axi_wdata",
+        "signal": "d_wdata"
+      },
+      {
+        "port": "m_axi_wstrb",
+        "signal": "d_wstrb"
+      },
+      {
+        "port": "m_axi_wlast",
+        "signal": "d_wlast"
+      },
+      {
+        "port": "m_axi_wvalid",
+        "signal": "d_wvalid"
+      },
+      {
+        "port": "m_axi_wready",
+        "signal": "1'b0"
+      },
+      {
+        "port": "m_axi_bid",
+        "signal": "'0"
+      },
+      {
+        "port": "m_axi_bresp",
+        "signal": "2'b0"
+      },
+      {
+        "port": "m_axi_bvalid",
+        "signal": "1'b0"
+      },
+      {
+        "port": "m_axi_bready",
+        "signal": "d_bready"
+      },
+      {
+        "port": "m_axi_arid",
+        "signal": "d_arid"
+      },
+      {
+        "port": "m_axi_araddr",
+        "signal": "d_araddr"
+      },
+      {
+        "port": "m_axi_arlen",
+        "signal": "d_arlen"
+      },
+      {
+        "port": "m_axi_arsize",
+        "signal": "d_arsize"
+      },
+      {
+        "port": "m_axi_arburst",
+        "signal": "d_arburst"
+      },
+      {
+        "port": "m_axi_arvalid",
+        "signal": "d_arvalid"
+      },
+      {
+        "port": "m_axi_arready",
+        "signal": "1'b0"
+      },
+      {
+        "port": "m_axi_rid",
+        "signal": "'0"
+      },
+      {
+        "port": "m_axi_rdata",
+        "signal": "'0"
+      },
+      {
+        "port": "m_axi_rresp",
+        "signal": "2'b0"
+      },
+      {
+        "port": "m_axi_rlast",
+        "signal": "1'b0"
+      },
+      {
+        "port": "m_axi_rvalid",
+        "signal": "1'b0"
+      },
+      {
+        "port": "m_axi_rready",
+        "signal": "d_rready"
+      },
+      {
+        "port": "outstanding_cnt",
+        "signal": "ui_os_cnt"
+      },
+      {
+        "port": "axi_err_code",
+        "signal": "d_err_code"
+      },
+      {
+        "port": "axi_err_sub",
+        "signal": "d_err_sub"
+      },
+      {
+        "port": "axi_err_addr",
+        "signal": "d_err_addr"
+      },
+      {
+        "port": "axi_err_info",
+        "signal": "d_err_info"
+      }
+    ],
+    "context": "    logic [1:0]                    d_awburst, d_arburst;\n    logic                          d_awvalid, d_wvalid, d_bvalid, d_arvalid, d_rvalid;\n    logic                          d_bready, d_rready;      // mux 的 output（不能接常量）\n    logic [M_AXI_DATA_WIDTH-1:0]   d_wdata, d_rdata;\n    logic [M_AXI_DATA_WIDTH/8-1:0] d_wstrb;\n    logic                          d_wlast, d_rlast;\n    logic [1:0]                    d_bresp, d_rresp;\n    logic [31:0]                   d_os_cnt;\n    logic [3:0]                    d_err_code;\n    logic [31:0]                   d_err_sub;\n    logic [M_AXI_ADDR_WIDTH-1:0]   d_err_addr;              // 与端口同宽\n    logic [2:0]                    d_err_info;\n\n    axi_master_mux_multi #(",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "accum_engine",
+    "name": "u_eng",
+    "line": 1343,
+    "parameters": ".ENGINE_ID(ge), .BAND_SHIFT(`BAND_SHIFT)",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "reset_n",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "ev_valid",
+        "signal": "ev_sel"
+      },
+      {
+        "port": "ev_x",
+        "signal": "ev_x"
+      },
+      {
+        "port": "ev_y",
+        "signal": "ev_y"
+      },
+      {
+        "port": "ev_p",
+        "signal": "ev_p"
+      },
+      {
+        "port": "ev_bin_l",
+        "signal": "q_bin_l"
+      },
+      {
+        "port": "ev_w_l",
+        "signal": "q_wl"
+      },
+      {
+        "port": "ev_w_r",
+        "signal": "q_wr"
+      },
+      {
+        "port": "num_engines",
+        "signal": "num_engines"
+      },
+      {
+        "port": "scratch_base",
+        "signal": "scratch_cur"
+      },
+      {
+        "port": "out_w",
+        "signal": "`EFHI_OUT_W"
+      },
+      {
+        "port": "out_h",
+        "signal": "`EFHI_OUT_H"
+      },
+      {
+        "port": "rmw_req",
+        "signal": "eng_rmw_req[ge]"
+      },
+      {
+        "port": "rmw_addr",
+        "signal": "eng_rmw_addr[ge*64 +: 64]"
+      },
+      {
+        "port": "rmw_wdata_lo",
+        "signal": "eng_rmw_lo[ge*32 +: 32]"
+      },
+      {
+        "port": "rmw_wdata_hi",
+        "signal": "eng_rmw_hi[ge*32 +: 32]"
+      },
+      {
+        "port": "rmw_word_sel",
+        "signal": "eng_rmw_sel[ge*2 +: 2]"
+      },
+      {
+        "port": "rmw_gnt",
+        "signal": "eng_rmw_gnt[ge]"
+      },
+      {
+        "port": "rmw_rdata_lo",
+        "signal": "acc_rdata_lo"
+      },
+      {
+        "port": "rmw_rdata_hi",
+        "signal": "acc_rdata_hi"
+      },
+      {
+        "port": "rmw_done",
+        "signal": "eng_rmw_done[ge]"
+      },
+      {
+        "port": "rmw_wr_done",
+        "signal": "eng_wr_done[ge]"
+      },
+      {
+        "port": "acc_counted",
+        "signal": "eng_acc_cnt[ge*32 +: 32]"
+      },
+      {
+        "port": "sat_flag",
+        "signal": "eng_sat[ge]"
+      },
+      {
+        "port": "idle",
+        "signal": "eng_idle[ge]"
+      }
+    ],
+    "context": "  logic [3:0]  pend_eng;\n  logic        pend_v;\n\n  // 事件按区带 one-hot 分发（同一拍至多一个引擎有效）\n  wire [3:0] band_tgt = 4'((ev_y >> `BAND_SHIFT) % {12'b0, num_engines});\n\n  // 事件流背压：目标引擎空闲即可接收；权重为 0 的\"空事件\"直接消耗\n  assign ev_ready = eng_idle[band_tgt] | ~q_lane_valid;\n\n  genvar ge;\n  generate\n    for (ge = 0; ge < NUM_ENGINES; ge++) begin : g_eng\n      wire ev_sel = ev_valid & (band_tgt == 4'(ge)) & q_lane_valid;\n      accum_engine #(.ENGINE_ID(ge), .BAND_SHIFT(`BAND_SHIFT)) u_eng (",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "ui_async_bridge",
+    "name": "u_ui_mig",
+    "line": 1622,
+    "parameters": ".ADDR_W (M_AXI_ADDR_WIDTH),\n    .DATA_W (M_AXI_DATA_WIDTH),\n    .UI_AW  (29)",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "reset_n",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "clk_ui",
+        "signal": "clk_ui"
+      },
+      {
+        "port": "reset_ui_n",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "rd_req",
+        "signal": "ui_rd_req"
+      },
+      {
+        "port": "rd_addr",
+        "signal": "ui_rd_addr"
+      },
+      {
+        "port": "rd_beats",
+        "signal": "ui_rd_beats"
+      },
+      {
+        "port": "rd_ack",
+        "signal": "ui_rd_ack"
+      },
+      {
+        "port": "rd_valid",
+        "signal": "ui_rd_valid"
+      },
+      {
+        "port": "rd_data",
+        "signal": "ui_rd_data"
+      },
+      {
+        "port": "rd_last",
+        "signal": "ui_rd_last"
+      },
+      {
+        "port": "rd_ready",
+        "signal": "ui_rd_ready"
+      },
+      {
+        "port": "wr_req",
+        "signal": "ui_wr_req"
+      },
+      {
+        "port": "wr_addr",
+        "signal": "ui_wr_addr"
+      },
+      {
+        "port": "wr_beats",
+        "signal": "ui_wr_beats"
+      },
+      {
+        "port": "wr_ack",
+        "signal": "ui_wr_ack"
+      },
+      {
+        "port": "wr_valid",
+        "signal": "ui_wr_valid"
+      },
+      {
+        "port": "wr_data",
+        "signal": "ui_wr_data"
+      },
+      {
+        "port": "wr_strb",
+        "signal": "ui_wr_strb"
+      },
+      {
+        "port": "wr_last",
+        "signal": "ui_wr_last"
+      },
+      {
+        "port": "wr_ready",
+        "signal": "ui_wr_ready"
+      },
+      {
+        "port": "wr_commit",
+        "signal": "ui_wr_commit"
+      },
+      {
+        "port": "app_addr",
+        "signal": "app_addr"
+      },
+      {
+        "port": "app_cmd",
+        "signal": "app_cmd"
+      },
+      {
+        "port": "app_en",
+        "signal": "app_en"
+      },
+      {
+        "port": "app_rdy",
+        "signal": "app_rdy"
+      },
+      {
+        "port": "app_wdf_data",
+        "signal": "app_wdf_data"
+      },
+      {
+        "port": "app_wdf_wren",
+        "signal": "app_wdf_wren"
+      },
+      {
+        "port": "app_wdf_end",
+        "signal": "app_wdf_end"
+      },
+      {
+        "port": "app_wdf_mask",
+        "signal": "app_wdf_mask"
+      },
+      {
+        "port": "app_wdf_rdy",
+        "signal": "app_wdf_rdy"
+      },
+      {
+        "port": "app_rd_data",
+        "signal": "app_rd_data"
+      },
+      {
+        "port": "app_rd_data_end",
+        "signal": "app_rd_data_end"
+      },
+      {
+        "port": "app_rd_data_valid",
+        "signal": "app_rd_data_valid"
+      },
+      {
+        "port": "init_calib_complete",
+        "signal": "ddr_ready"
+      }
+    ],
+    "context": "        if (ui_rd_last) dbg_ui_last_cnt <= dbg_ui_last_cnt + 16'd1;\n      end\n    end\n  end\n  assign dbg9_state  = {dbg_ui_last_cnt,   dbg_scan_ack_cnt};\n  assign dbg10_state = {dbg_scan_beat_cnt, dbg_ui_beat_cnt};\n  // ================================================================ WP5：PL DDR4 native 通路\n  //   语义：1 条命令 = 1 个 UI 字（32 B）；前端 32 B 拍与 UI 字 1:1\n  //   注：本步只接管线（USE_NATIVE_PL 仍为 0），行为与基线逐拍一致。\n\n\n  // ★100MHz(mux 侧) <-> ui_clk(300MHz, MIG 侧) 异步桥：内含 4 条 gray 码双时钟 FIFO\n  //   native UI 的 app_* 同步于 ui_clk；100MHz 的 1 拍 app_en 会被 300MHz 采到 3 次 => 必须跨域\n  ui_async_bridge #(",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "axi_master_mux",
+    "name": "u_axi_mux",
+    "line": 1106,
+    "parameters": ".ADDR_W(M_AXI_ADDR_WIDTH), .DATA_W(M_AXI_DATA_WIDTH), .ID_W(M_AXI_ID_WIDTH)",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "reset_n",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "ev_rd_req",
+        "signal": "1'b0"
+      },
+      {
+        "port": "ev_rd_addr",
+        "signal": "'0"
+      },
+      {
+        "port": "ev_rd_beats",
+        "signal": "'0"
+      },
+      {
+        "port": "ev_rd_ack",
+        "signal": ""
+      },
+      {
+        "port": "ev_rd_data",
+        "signal": ""
+      },
+      {
+        "port": "ev_rd_valid",
+        "signal": ""
+      },
+      {
+        "port": "ev_rd_last",
+        "signal": ""
+      },
+      {
+        "port": "ev_rd_ready",
+        "signal": "1'b1"
+      },
+      {
+        "port": "sc_req",
+        "signal": "SCRATCH_NATIVE ? 1'b0         : acc_rmw_req"
+      },
+      {
+        "port": "sc_addr",
+        "signal": "SCRATCH_NATIVE ? '0           : acc_rmw_addr"
+      },
+      {
+        "port": "sc_wdata_lo",
+        "signal": "SCRATCH_NATIVE ? '0           : eng_rmw_lo"
+      },
+      {
+        "port": "sc_wdata_hi",
+        "signal": "SCRATCH_NATIVE ? '0           : eng_rmw_hi"
+      },
+      {
+        "port": "sc_word_sel",
+        "signal": "SCRATCH_NATIVE ? 2'b0         : eng_rmw_sel"
+      },
+      {
+        "port": "sc_rdata_lo",
+        "signal": "sc_rdata_lo_axi"
+      },
+      {
+        "port": "sc_rdata_hi",
+        "signal": "sc_rdata_hi_axi"
+      },
+      {
+        "port": "sc_rd_val",
+        "signal": "sc_rd_val_axi"
+      },
+      {
+        "port": "sc_done",
+        "signal": "sc_done_axi"
+      },
+      {
+        "port": "sc_gnt",
+        "signal": "sc_gnt_axi"
+      },
+      {
+        "port": "sc_req_tag",
+        "signal": "sc_owner[1:0]"
+      },
+      {
+        "port": "sc_rd_val_tag",
+        "signal": "sc_rd_val_tag_axi"
+      },
+      {
+        "port": "sc_done_tag",
+        "signal": "sc_done_tag_axi"
+      },
+      {
+        "port": "scan_rd_req",
+        "signal": "SCRATCH_NATIVE ? 1'b0 : scan_rd_req"
+      },
+      {
+        "port": "scan_rd_addr",
+        "signal": "SCRATCH_NATIVE ? '0   : scan_rd_addr"
+      },
+      {
+        "port": "scan_rd_beats",
+        "signal": "SCRATCH_NATIVE ? '0   : scan_rd_beats"
+      },
+      {
+        "port": "scan_rd_ack",
+        "signal": "scan_rd_ack_axi"
+      },
+      {
+        "port": "scan_rd_data",
+        "signal": "scan_rd_data_axi"
+      },
+      {
+        "port": "scan_rd_valid",
+        "signal": "scan_rd_valid_axi"
+      },
+      {
+        "port": "scan_rd_last",
+        "signal": "scan_rd_last_axi"
+      },
+      {
+        "port": "aps_rd_req",
+        "signal": "1'b0"
+      },
+      {
+        "port": "aps_rd_addr",
+        "signal": "'0"
+      },
+      {
+        "port": "aps_rd_bytes",
+        "signal": "'0"
+      },
+      {
+        "port": "aps_rd_data",
+        "signal": ""
+      },
+      {
+        "port": "aps_rd_valid",
+        "signal": ""
+      },
+      {
+        "port": "aps_rd_last",
+        "signal": ""
+      },
+      {
+        "port": "out_wr_req",
+        "signal": "mux_out_req"
+      },
+      {
+        "port": "out_wr_addr",
+        "signal": "mux_out_addr"
+      },
+      {
+        "port": "out_wr_data",
+        "signal": "mux_out_data"
+      },
+      {
+        "port": "out_wr_strb",
+        "signal": "mux_out_strb"
+      },
+      {
+        "port": "out_wr_gnt",
+        "signal": "mux_out_gnt"
+      },
+      {
+        "port": "out_wr_done",
+        "signal": "mux_out_done"
+      },
+      {
+        "port": "out_wr_beats",
+        "signal": "mux_out_beats"
+      },
+      {
+        "port": "out_wr_zero",
+        "signal": "mux_out_zero"
+      },
+      {
+        "port": "m_axi_awid",
+        "signal": "m_axi_awid"
+      },
+      {
+        "port": "m_axi_awaddr",
+        "signal": "m_axi_awaddr"
+      },
+      {
+        "port": "m_axi_awlen",
+        "signal": "m_axi_awlen"
+      },
+      {
+        "port": "m_axi_awsize",
+        "signal": "m_axi_awsize"
+      },
+      {
+        "port": "m_axi_awburst",
+        "signal": "m_axi_awburst"
+      },
+      {
+        "port": "m_axi_awvalid",
+        "signal": "m_axi_awvalid"
+      },
+      {
+        "port": "m_axi_awready",
+        "signal": "m_axi_awready"
+      },
+      {
+        "port": "m_axi_wdata",
+        "signal": "m_axi_wdata"
+      },
+      {
+        "port": "m_axi_wstrb",
+        "signal": "m_axi_wstrb"
+      },
+      {
+        "port": "m_axi_wlast",
+        "signal": "m_axi_wlast"
+      },
+      {
+        "port": "m_axi_wvalid",
+        "signal": "m_axi_wvalid"
+      },
+      {
+        "port": "m_axi_wready",
+        "signal": "m_axi_wready"
+      },
+      {
+        "port": "m_axi_bid",
+        "signal": "m_axi_bid"
+      },
+      {
+        "port": "m_axi_bresp",
+        "signal": "m_axi_bresp"
+      },
+      {
+        "port": "m_axi_bvalid",
+        "signal": "m_axi_bvalid"
+      },
+      {
+        "port": "m_axi_bready",
+        "signal": "m_axi_bready"
+      },
+      {
+        "port": "m_axi_arid",
+        "signal": "m_axi_arid"
+      },
+      {
+        "port": "m_axi_araddr",
+        "signal": "m_axi_araddr"
+      },
+      {
+        "port": "m_axi_arlen",
+        "signal": "m_axi_arlen"
+      },
+      {
+        "port": "m_axi_arsize",
+        "signal": "m_axi_arsize"
+      },
+      {
+        "port": "m_axi_arburst",
+        "signal": "m_axi_arburst"
+      },
+      {
+        "port": "m_axi_arvalid",
+        "signal": "m_axi_arvalid"
+      },
+      {
+        "port": "m_axi_arready",
+        "signal": "m_axi_arready"
+      },
+      {
+        "port": "m_axi_rid",
+        "signal": "m_axi_rid"
+      },
+      {
+        "port": "m_axi_rdata",
+        "signal": "m_axi_rdata"
+      },
+      {
+        "port": "m_axi_rresp",
+        "signal": "m_axi_rresp"
+      },
+      {
+        "port": "m_axi_rlast",
+        "signal": "m_axi_rlast"
+      },
+      {
+        "port": "m_axi_rvalid",
+        "signal": "m_axi_rvalid"
+      },
+      {
+        "port": "m_axi_rready",
+        "signal": "m_axi_rready"
+      },
+      {
+        "port": "outstanding_cnt",
+        "signal": "mux_outstanding_axi"
+      },
+      {
+        "port": "axi_err_code",
+        "signal": "axi_err_code"
+      },
+      {
+        "port": "axi_err_sub",
+        "signal": "dbg5_state"
+      },
+      {
+        "port": "axi_err_addr",
+        "signal": "dbg6_state"
+      },
+      {
+        "port": "axi_err_info",
+        "signal": "dbg7_state[2:0]"
+      }
+    ],
+    "context": "        dm_aps_seg_beats_left <= 32'd0;\n        dm_aps_seg_active     <= 1'b0;\n      end else begin\n        dm_aps_seg_beats_left <= dm_aps_seg_beats_left - 32'd1;\n      end\n    end\n  end\n\n  assign aps_rd_last = dm_aps_seg_active && (dm_aps_seg_beats_left == 32'd1) && dm_aps_m_tvalid;\n\n`ifndef USE_MUX_SERIAL\n  axi_master_mux_multi #(          // 默认：读写双状态机 + EV FIFO4 + SC 2-beat（31.2 ms，实测全绿）\n`else\n  axi_master_mux #(                // 回退：串行功能基线（+define+USE_MUX_SERIAL 开启）",
+    "conditional": true,
+    "configurations": [
+      "serial"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "axi_datamover_model",
+    "name": "u_dm_ev",
+    "line": 879,
+    "parameters": ".DATA_W(M_AXI_DATA_WIDTH), .ADDR_W(32), .BTT_W(16), .MAX_BURST(64)",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "rstn",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "cmd_tdata",
+        "signal": "dm_ev_cmd_tdata"
+      },
+      {
+        "port": "cmd_tvalid",
+        "signal": "dm_ev_cmd_tvalid"
+      },
+      {
+        "port": "cmd_tready",
+        "signal": "dm_ev_cmd_tready"
+      },
+      {
+        "port": "m_tdata",
+        "signal": "dm_ev_m_tdata"
+      },
+      {
+        "port": "m_tkeep",
+        "signal": "dm_ev_m_tkeep"
+      },
+      {
+        "port": "m_tlast",
+        "signal": "dm_ev_m_tlast"
+      },
+      {
+        "port": "m_tvalid",
+        "signal": "dm_ev_m_tvalid"
+      },
+      {
+        "port": "m_tready",
+        "signal": "dm_ev_m_tready"
+      },
+      {
+        "port": "sts_tdata",
+        "signal": "dm_ev_sts_tdata"
+      },
+      {
+        "port": "sts_tvalid",
+        "signal": "dm_ev_sts_tvalid"
+      },
+      {
+        "port": "sts_tready",
+        "signal": "1'b1"
+      },
+      {
+        "port": "araddr",
+        "signal": "dm_ev_araddr"
+      },
+      {
+        "port": "arlen",
+        "signal": "dm_ev_arlen"
+      },
+      {
+        "port": "arsize",
+        "signal": "dm_ev_arsize"
+      },
+      {
+        "port": "arburst",
+        "signal": "dm_ev_arburst"
+      },
+      {
+        "port": "arvalid",
+        "signal": "dm_ev_arvalid"
+      },
+      {
+        "port": "arready",
+        "signal": "dm_ev_arready"
+      },
+      {
+        "port": "rdata",
+        "signal": "dm_ev_rdata"
+      },
+      {
+        "port": "rresp",
+        "signal": "dm_ev_rresp"
+      },
+      {
+        "port": "rlast",
+        "signal": "dm_ev_rlast"
+      },
+      {
+        "port": "rvalid",
+        "signal": "dm_ev_rvalid"
+      },
+      {
+        "port": "rready",
+        "signal": "dm_ev_rready"
+      }
+    ],
+    "context": "    .done        (dm_ev_done),\n    .cmd_tdata   (dm_ev_cmd_tdata),\n    .cmd_tvalid  (dm_ev_cmd_tvalid),\n    .cmd_tready  (dm_ev_cmd_tready),\n    .cmd_issued  (dm_ev_cmd_issued),\n    .bytes_issued(dm_ev_bytes_issued)\n  );\n\n  // ---- DataMover 本体：仿真用行为模型，综合用真 IP ----\n`ifdef NATIVE_SIM\n`ifdef USE_REAL_DM\n  axi_datamover_mm2s u_dm_ev (          // ★NATIVE_SIM + USE_REAL_DM ⇒ 真 IP\n`else\n  axi_datamover_model #(",
+    "conditional": true,
+    "configurations": [
+      "native_sim"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "axi_datamover_model",
+    "name": "u_dm_aps",
+    "line": 1019,
+    "parameters": ".DATA_W(M_AXI_DATA_WIDTH), .ADDR_W(32), .BTT_W(16), .MAX_BURST(64)",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "rstn",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "cmd_tdata",
+        "signal": "dm_aps_cmd_tdata"
+      },
+      {
+        "port": "cmd_tvalid",
+        "signal": "dm_aps_cmd_tvalid"
+      },
+      {
+        "port": "cmd_tready",
+        "signal": "dm_aps_cmd_tready"
+      },
+      {
+        "port": "m_tdata",
+        "signal": "dm_aps_m_tdata"
+      },
+      {
+        "port": "m_tkeep",
+        "signal": "dm_aps_m_tkeep"
+      },
+      {
+        "port": "m_tlast",
+        "signal": "dm_aps_m_tlast"
+      },
+      {
+        "port": "m_tvalid",
+        "signal": "dm_aps_m_tvalid"
+      },
+      {
+        "port": "m_tready",
+        "signal": "dm_aps_m_tready"
+      },
+      {
+        "port": "sts_tdata",
+        "signal": "dm_aps_sts_tdata"
+      },
+      {
+        "port": "sts_tvalid",
+        "signal": "dm_aps_sts_tvalid"
+      },
+      {
+        "port": "sts_tready",
+        "signal": "1'b1"
+      },
+      {
+        "port": "araddr",
+        "signal": "dm_aps_araddr"
+      },
+      {
+        "port": "arlen",
+        "signal": "dm_aps_arlen"
+      },
+      {
+        "port": "arsize",
+        "signal": "dm_aps_arsize"
+      },
+      {
+        "port": "arburst",
+        "signal": "dm_aps_arburst"
+      },
+      {
+        "port": "arvalid",
+        "signal": "dm_aps_arvalid"
+      },
+      {
+        "port": "arready",
+        "signal": "dm_aps_arready"
+      },
+      {
+        "port": "rdata",
+        "signal": "dm_aps_rdata"
+      },
+      {
+        "port": "rresp",
+        "signal": "dm_aps_rresp"
+      },
+      {
+        "port": "rlast",
+        "signal": "dm_aps_rlast"
+      },
+      {
+        "port": "rvalid",
+        "signal": "dm_aps_rvalid"
+      },
+      {
+        "port": "rready",
+        "signal": "dm_aps_rready"
+      }
+    ],
+    "context": "    .base        (dm_aps_base[31:0]),\n    .bytes       (dm_aps_bytes),\n    .tag         (4'h2),\n    .busy        (dm_aps_busy),\n    .done        (dm_aps_done),\n    .cmd_tdata   (dm_aps_cmd_tdata),\n    .cmd_tvalid  (dm_aps_cmd_tvalid),\n    .cmd_tready  (dm_aps_cmd_tready),\n    .cmd_issued  (dm_aps_cmd_issued),\n    .bytes_issued(dm_aps_bytes_issued)\n  );\n\n`ifdef NATIVE_SIM\n  axi_datamover_model #(",
+    "conditional": true,
+    "configurations": [
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "module": "axi_datamover_mm2s",
+    "name": "u_dm_ev",
+    "line": 877,
+    "parameters": "",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk"
+      },
+      {
+        "port": "rstn",
+        "signal": "dp_reset_n"
+      },
+      {
+        "port": "cmd_tdata",
+        "signal": "dm_ev_cmd_tdata"
+      },
+      {
+        "port": "cmd_tvalid",
+        "signal": "dm_ev_cmd_tvalid"
+      },
+      {
+        "port": "cmd_tready",
+        "signal": "dm_ev_cmd_tready"
+      },
+      {
+        "port": "m_tdata",
+        "signal": "dm_ev_m_tdata"
+      },
+      {
+        "port": "m_tkeep",
+        "signal": "dm_ev_m_tkeep"
+      },
+      {
+        "port": "m_tlast",
+        "signal": "dm_ev_m_tlast"
+      },
+      {
+        "port": "m_tvalid",
+        "signal": "dm_ev_m_tvalid"
+      },
+      {
+        "port": "m_tready",
+        "signal": "dm_ev_m_tready"
+      },
+      {
+        "port": "sts_tdata",
+        "signal": "dm_ev_sts_tdata"
+      },
+      {
+        "port": "sts_tvalid",
+        "signal": "dm_ev_sts_tvalid"
+      },
+      {
+        "port": "sts_tready",
+        "signal": "1'b1"
+      },
+      {
+        "port": "araddr",
+        "signal": "dm_ev_araddr"
+      },
+      {
+        "port": "arlen",
+        "signal": "dm_ev_arlen"
+      },
+      {
+        "port": "arsize",
+        "signal": "dm_ev_arsize"
+      },
+      {
+        "port": "arburst",
+        "signal": "dm_ev_arburst"
+      },
+      {
+        "port": "arvalid",
+        "signal": "dm_ev_arvalid"
+      },
+      {
+        "port": "arready",
+        "signal": "dm_ev_arready"
+      },
+      {
+        "port": "rdata",
+        "signal": "dm_ev_rdata"
+      },
+      {
+        "port": "rresp",
+        "signal": "dm_ev_rresp"
+      },
+      {
+        "port": "rlast",
+        "signal": "dm_ev_rlast"
+      },
+      {
+        "port": "rvalid",
+        "signal": "dm_ev_rvalid"
+      },
+      {
+        "port": "rready",
+        "signal": "dm_ev_rready"
+      }
+    ],
+    "context": "    .tag         (4'h1),\n    .busy        (dm_ev_busy),\n    .done        (dm_ev_done),\n    .cmd_tdata   (dm_ev_cmd_tdata),\n    .cmd_tvalid  (dm_ev_cmd_tvalid),\n    .cmd_tready  (dm_ev_cmd_tready),\n    .cmd_issued  (dm_ev_cmd_issued),\n    .bytes_issued(dm_ev_bytes_issued)\n  );\n\n  // ---- DataMover 本体：仿真用行为模型，综合用真 IP ----\n`ifdef NATIVE_SIM\n`ifdef USE_REAL_DM\n  axi_datamover_mm2s u_dm_ev (          // ★NATIVE_SIM + USE_REAL_DM ⇒ 真 IP",
+    "conditional": true,
+    "configurations": [
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "ui_async_bridge",
+    "module": "ui_afifo",
+    "name": "u_cmd",
+    "line": 166,
+    "parameters": ".W(CW), .AW(3)",
+    "connections": [
+      {
+        "port": "wclk",
+        "signal": "clk"
+      },
+      {
+        "port": "wrst_n",
+        "signal": "reset_n"
+      },
+      {
+        "port": "winc",
+        "signal": "cmd_winc"
+      },
+      {
+        "port": "wdata",
+        "signal": "cmd_wdata"
+      },
+      {
+        "port": "wfull",
+        "signal": "cmd_wfull"
+      },
+      {
+        "port": "rclk",
+        "signal": "clk_ui"
+      },
+      {
+        "port": "rrst_n",
+        "signal": "reset_ui_n"
+      },
+      {
+        "port": "rinc",
+        "signal": "cmd_rinc"
+      },
+      {
+        "port": "rdata",
+        "signal": "cmd_rdata"
+      },
+      {
+        "port": "rempty",
+        "signal": "cmd_rempty"
+      }
+    ],
+    "context": "  localparam int WW = DATA_W + DATA_W/8 + 1;\n  logic          wd_winc, wd_wfull, wd_rinc, wd_rempty;\n  logic [WW-1:0] wd_wdata, wd_rdata;\n\n  // 读数据：{data, last}\n  localparam int RW = DATA_W + 1;\n  logic          rd_winc, rd_wfull, rd_rinc, rd_rempty;\n  logic [RW-1:0] rd_wdata, rd_rdata;\n\n  // 完成令牌：1 bit\n  logic          cm_winc, cm_wfull, cm_rinc, cm_rempty;\n  logic [0:0]    cm_wdata, cm_rdata;\n\n  ui_afifo #(.W(CW), .AW(3)) u_cmd (",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "ui_async_bridge",
+    "module": "ui_afifo",
+    "name": "u_wdata",
+    "line": 170,
+    "parameters": ".W(WW), .AW(3)",
+    "connections": [
+      {
+        "port": "wclk",
+        "signal": "clk"
+      },
+      {
+        "port": "wrst_n",
+        "signal": "reset_n"
+      },
+      {
+        "port": "winc",
+        "signal": "wd_winc"
+      },
+      {
+        "port": "wdata",
+        "signal": "wd_wdata"
+      },
+      {
+        "port": "wfull",
+        "signal": "wd_wfull"
+      },
+      {
+        "port": "rclk",
+        "signal": "clk_ui"
+      },
+      {
+        "port": "rrst_n",
+        "signal": "reset_ui_n"
+      },
+      {
+        "port": "rinc",
+        "signal": "wd_rinc"
+      },
+      {
+        "port": "rdata",
+        "signal": "wd_rdata"
+      },
+      {
+        "port": "rempty",
+        "signal": "wd_rempty"
+      }
+    ],
+    "context": "  // 读数据：{data, last}\n  localparam int RW = DATA_W + 1;\n  logic          rd_winc, rd_wfull, rd_rinc, rd_rempty;\n  logic [RW-1:0] rd_wdata, rd_rdata;\n\n  // 完成令牌：1 bit\n  logic          cm_winc, cm_wfull, cm_rinc, cm_rempty;\n  logic [0:0]    cm_wdata, cm_rdata;\n\n  ui_afifo #(.W(CW), .AW(3)) u_cmd (\n    .wclk(clk), .wrst_n(reset_n), .winc(cmd_winc), .wdata(cmd_wdata), .wfull(cmd_wfull),\n    .rclk(clk_ui), .rrst_n(reset_ui_n), .rinc(cmd_rinc), .rdata(cmd_rdata), .rempty(cmd_rempty));\n\n  ui_afifo #(.W(WW), .AW(3)) u_wdata (",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "ui_async_bridge",
+    "module": "ui_afifo",
+    "name": "u_rdata",
+    "line": 174,
+    "parameters": ".W(RW), .AW(5)",
+    "connections": [
+      {
+        "port": "wclk",
+        "signal": "clk_ui"
+      },
+      {
+        "port": "wrst_n",
+        "signal": "reset_ui_n"
+      },
+      {
+        "port": "winc",
+        "signal": "rd_winc"
+      },
+      {
+        "port": "wdata",
+        "signal": "rd_wdata"
+      },
+      {
+        "port": "wfull",
+        "signal": "rd_wfull"
+      },
+      {
+        "port": "rclk",
+        "signal": "clk"
+      },
+      {
+        "port": "rrst_n",
+        "signal": "reset_n"
+      },
+      {
+        "port": "rinc",
+        "signal": "rd_rinc"
+      },
+      {
+        "port": "rdata",
+        "signal": "rd_rdata"
+      },
+      {
+        "port": "rempty",
+        "signal": "rd_rempty"
+      }
+    ],
+    "context": "\n  // 完成令牌：1 bit\n  logic          cm_winc, cm_wfull, cm_rinc, cm_rempty;\n  logic [0:0]    cm_wdata, cm_rdata;\n\n  ui_afifo #(.W(CW), .AW(3)) u_cmd (\n    .wclk(clk), .wrst_n(reset_n), .winc(cmd_winc), .wdata(cmd_wdata), .wfull(cmd_wfull),\n    .rclk(clk_ui), .rrst_n(reset_ui_n), .rinc(cmd_rinc), .rdata(cmd_rdata), .rempty(cmd_rempty));\n\n  ui_afifo #(.W(WW), .AW(3)) u_wdata (\n    .wclk(clk), .wrst_n(reset_n), .winc(wd_winc), .wdata(wd_wdata), .wfull(wd_wfull),\n    .rclk(clk_ui), .rrst_n(reset_ui_n), .rinc(wd_rinc), .rdata(wd_rdata), .rempty(wd_rempty));\n\n  ui_afifo #(.W(RW), .AW(5)) u_rdata (",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "ui_async_bridge",
+    "module": "ui_afifo",
+    "name": "u_cmt",
+    "line": 178,
+    "parameters": ".W(1), .AW(3)",
+    "connections": [
+      {
+        "port": "wclk",
+        "signal": "clk_ui"
+      },
+      {
+        "port": "wrst_n",
+        "signal": "reset_ui_n"
+      },
+      {
+        "port": "winc",
+        "signal": "cm_winc"
+      },
+      {
+        "port": "wdata",
+        "signal": "cm_wdata"
+      },
+      {
+        "port": "wfull",
+        "signal": "cm_wfull"
+      },
+      {
+        "port": "rclk",
+        "signal": "clk"
+      },
+      {
+        "port": "rrst_n",
+        "signal": "reset_n"
+      },
+      {
+        "port": "rinc",
+        "signal": "cm_rinc"
+      },
+      {
+        "port": "rdata",
+        "signal": "cm_rdata"
+      },
+      {
+        "port": "rempty",
+        "signal": "cm_rempty"
+      }
+    ],
+    "context": "\n  ui_afifo #(.W(CW), .AW(3)) u_cmd (\n    .wclk(clk), .wrst_n(reset_n), .winc(cmd_winc), .wdata(cmd_wdata), .wfull(cmd_wfull),\n    .rclk(clk_ui), .rrst_n(reset_ui_n), .rinc(cmd_rinc), .rdata(cmd_rdata), .rempty(cmd_rempty));\n\n  ui_afifo #(.W(WW), .AW(3)) u_wdata (\n    .wclk(clk), .wrst_n(reset_n), .winc(wd_winc), .wdata(wd_wdata), .wfull(wd_wfull),\n    .rclk(clk_ui), .rrst_n(reset_ui_n), .rinc(wd_rinc), .rdata(wd_rdata), .rempty(wd_rempty));\n\n  ui_afifo #(.W(RW), .AW(5)) u_rdata (\n    .wclk(clk_ui), .wrst_n(reset_ui_n), .winc(rd_winc), .wdata(rd_wdata), .wfull(rd_wfull),\n    .rclk(clk), .rrst_n(reset_n), .rinc(rd_rinc), .rdata(rd_rdata), .rempty(rd_rempty));\n\n  ui_afifo #(.W(1), .AW(3)) u_cmt (",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  },
+  {
+    "parent": "ui_async_bridge",
+    "module": "mig_ui_master",
+    "name": "u_eng",
+    "line": 282,
+    "parameters": ".ADDR_W (ADDR_W),\n    .BEAT_B (DATA_W/8),\n    .UI_DW  (DATA_W),\n    .UI_AW  (UI_AW)",
+    "connections": [
+      {
+        "port": "clk",
+        "signal": "clk_ui"
+      },
+      {
+        "port": "reset_n",
+        "signal": "reset_ui_n"
+      },
+      {
+        "port": "rd_req",
+        "signal": "eng_rd_req"
+      },
+      {
+        "port": "rd_addr",
+        "signal": "eng_rd_addr"
+      },
+      {
+        "port": "rd_beats",
+        "signal": "eng_rd_beats"
+      },
+      {
+        "port": "rd_ack",
+        "signal": "eng_rd_ack"
+      },
+      {
+        "port": "rd_valid",
+        "signal": "eng_rd_valid"
+      },
+      {
+        "port": "rd_data",
+        "signal": "eng_rd_data"
+      },
+      {
+        "port": "rd_last",
+        "signal": "eng_rd_last"
+      },
+      {
+        "port": "rd_ready",
+        "signal": "eng_rd_ready"
+      },
+      {
+        "port": "wr_req",
+        "signal": "eng_wr_req"
+      },
+      {
+        "port": "wr_addr",
+        "signal": "eng_wr_addr"
+      },
+      {
+        "port": "wr_beats",
+        "signal": "eng_wr_beats"
+      },
+      {
+        "port": "wr_ack",
+        "signal": "eng_wr_ack"
+      },
+      {
+        "port": "wr_valid",
+        "signal": "eng_wr_valid"
+      },
+      {
+        "port": "wr_data",
+        "signal": "eng_wr_data"
+      },
+      {
+        "port": "wr_strb",
+        "signal": "eng_wr_strb"
+      },
+      {
+        "port": "wr_last",
+        "signal": "eng_wr_last"
+      },
+      {
+        "port": "wr_ready",
+        "signal": "eng_wr_ready"
+      },
+      {
+        "port": "wr_commit",
+        "signal": "eng_wr_commit"
+      },
+      {
+        "port": "app_addr",
+        "signal": "app_addr"
+      },
+      {
+        "port": "app_cmd",
+        "signal": "app_cmd"
+      },
+      {
+        "port": "app_en",
+        "signal": "app_en"
+      },
+      {
+        "port": "app_rdy",
+        "signal": "app_rdy"
+      },
+      {
+        "port": "app_wdf_data",
+        "signal": "app_wdf_data"
+      },
+      {
+        "port": "app_wdf_wren",
+        "signal": "app_wdf_wren"
+      },
+      {
+        "port": "app_wdf_end",
+        "signal": "app_wdf_end"
+      },
+      {
+        "port": "app_wdf_mask",
+        "signal": "app_wdf_mask"
+      },
+      {
+        "port": "app_wdf_rdy",
+        "signal": "app_wdf_rdy"
+      },
+      {
+        "port": "app_rd_data",
+        "signal": "app_rd_data"
+      },
+      {
+        "port": "app_rd_data_end",
+        "signal": "app_rd_data_end"
+      },
+      {
+        "port": "app_rd_data_valid",
+        "signal": "app_rd_data_valid"
+      },
+      {
+        "port": "init_calib_complete",
+        "signal": "init_calib_complete"
+      }
+    ],
+    "context": "  assign eng_wr_strb  = wd_rdata[DATA_W/8 : 1];\n  assign eng_wr_last  = wd_rdata[0];\n  assign wd_rinc      = eng_wr_valid && eng_wr_ready;\n\n  // 读数据入队 ← engine\n  assign rd_winc  = eng_rd_valid && !rd_wfull;\n  assign rd_wdata = {eng_rd_data, eng_rd_last};\n  assign eng_rd_ready = !rd_wfull;\n\n  // 完成令牌入队 ← engine\n  assign cm_winc  = eng_wr_commit;\n  assign cm_wdata = 1'b1;\n\n  mig_ui_master #(",
+    "conditional": true,
+    "configurations": [
+      "default",
+      "serial",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "词法实例；指定宏配置，不展开 generate/参数，非网表"
+  }
+]

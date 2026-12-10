@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_mk_oldbit_tcl.py",
+  "text": "import io\ns=io.open(\"fpga/jtag/board_B_case.tcl\",encoding=\"utf-8\").read()\ns=s.replace(\"efhi_axu15eg_dbg_20261102_d.bit\",\"efhi_axu15eg.bit\")\nio.open(\"fpga/jtag/board_B_oldbit.tcl\",\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"old-bit tcl written\")\n",
+  "sha256": "6f794289f3acf6681f121e0b81eb92defaffbd7009e69c5116eb0ddf33472679"
+}

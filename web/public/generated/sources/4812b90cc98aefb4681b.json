@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/check_golden_head.py",
+  "text": "import os, struct\nROOT = os.path.dirname(os.path.abspath(__file__)) + os.sep + \"..\"\np = os.path.join(ROOT,\"out_golden_real\",\"frame1_w0\",\"voxel_q12_hwc.bin\")\nb = open(p,\"rb\").read()\nprint(f\"  {os.path.basename(p)}: {len(b)} B  前16字节 = {b[:16].hex()}\")\nnz = next((i for i,x in enumerate(b) if x), None)\nprint(f\"  首个非零偏移 = {nz}   该处前后 16B = {b[max(0,nz-4):nz+12].hex() if nz is not None else '-'}\")\nimport glob\nt = os.path.join(ROOT,\"msim\",\"ff_frame1_w0.log\")\nif os.path.exists(t):\n    d = [l for l in open(t,encoding=\"utf-8\",errors=\"ignore\").read().splitlines() if \"cmp]\" in l]\n    print(\"  本次比对前 3 条:\", [x.strip()[:60] for x in d[:3]])\n",
+  "sha256": "665f52b51204027c745ffd3b95c467319ed2cdc14e16a05a8a4119de02b1c2c9"
+}

@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/scripts/_exp_xsa.tcl",
+  "text": "set ROOT \"D:/1.Project/3DGS/DVS_camera/efhi_opt_ai\"\nopen_project \"$ROOT/fpga/vivado_proj_t22/efhi_axu15eg.xpr\"\nset xsa \"$ROOT/fpga/xsa/efhi_axu15eg_t22.xsa\"\nfile mkdir [file dirname $xsa]\nif {[catch {write_hw_platform -fixed -include_bit -force $xsa} e]} {\n    puts \"XSA-FAIL: $e\"\n} else {\n    puts \"XSA-OK: $xsa  size=[file size $xsa]\"\n}\nclose_project\nexit 0\n",
+  "sha256": "f805164d7b184a0aa57018da1f61d9a561bae595ff2e2820d0bc0e39110b378d"
+}

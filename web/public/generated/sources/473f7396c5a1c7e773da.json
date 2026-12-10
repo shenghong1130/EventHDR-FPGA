@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_fix_paps.py",
+  "text": "import io\np=\"rtl/tb/tb_ui_conc.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\ns=s.replace(\"  int unsigned p_aps2 = 1;\",\"  int unsigned p_aps = 1;\\n  int unsigned p_aps2 = 1;\")\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"ok\")\n",
+  "sha256": "82f25592b0e6cc41a4bd0abd853e7b75eb831318efedc5592c88442075e35c41"
+}

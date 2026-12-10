@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/move_epoch_top.py",
+  "text": "import io\n\nP = 'rtl/rtl/efhi_preprocess_top.sv'\nL = io.open(P, encoding='utf-8', errors='ignore').read().split('\\n')\n\ns = next(j for j, x in enumerate(L) if '阶段序号：用于读通路' in x)\n# 块 = 注释行 + logic + always_comb begin ... end（到第一个与开始缩进相同的 end）\ne = next(j for j in range(s, len(L)) if L[j].strip() == 'end')\nblk = L[s:e + 1]\ndel L[s:e + 1]\nprint('removed %d lines from %d' % (len(blk), s + 1))\n\nk = next(j for j, x in enumerate(L) if 'axi_master_mux_multi' in x)\nL[k:k] = blk + ['']\nprint('inserted before instance line %d' % (k + 1))\n\nio.open(P, 'w', encoding='utf-8', newline='\\n').write('\\n'.join(L))\nprint('ok')\n",
+  "sha256": "395abb1afcabb0b2883e23e6cfa45378783bc70ba1aa858874b5a541df3b0777"
+}

@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_add_phase.py",
+  "text": "import io\np=\"rtl/tb/tb_ui_conc.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\nold_sys=\"\"\"  logic sys_clk = 1'b0;\n  always #1.6667 sys_clk = ~sys_clk; // ~300 MHz?MIG ???\"\"\"\nnew_sys=\"\"\"  logic sys_clk = 1'b0;\n  // ??175?+PHASE=<ps> ? sys_clk ?? clk ????????????????\n  int unsigned p_phase = 0;\n  initial begin\n    void'($value$plusargs(\"PHASE=%d\", p_phase));\n    if (p_phase != 0) #(p_phase / 1000.0);\n    forever #1.6667 sys_clk = ~sys_clk;\n  end\"\"\"\nif old_sys in s:\n    s=s.replace(old_sys,new_sys)\n    io.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"phase gen added:\", \"PHASE=%d\" in s)\n",
+  "sha256": "6a49c1b84e066e7a045805b55748dcc9633850c2d23fd402ebe183c882615bab"
+}

@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_patch_tcl4.py",
+  "text": "import io\np=\"fpga/jtag/board_B_case.tcl\"\ns=io.open(p,encoding=\"utf-8\").read().replace(\"_b.bit\",\"_c.bit\")\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"bit ->\", \"_c.bit\" in s)\n",
+  "sha256": "9964a71116b5b8ce4521608dc98f743a312dd78f2af812a1317eba0ae4b34d84"
+}

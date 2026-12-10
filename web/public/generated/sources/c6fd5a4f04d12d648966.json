@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/fix_rdlast_gate.py",
+  "text": "import io\n\nP = 'rtl/rtl/absmax_quant.sv'\nL = io.open(P, encoding='utf-8').read().split('\\n')\nassert not any('RDLAST_GATE' in l for l in L), 'already patched'\n\nn = 0\nfor i, l in enumerate(L):\n    if l.strip() == 'if (rd_last) state <= S_BROAD;':\n        ind = l[:len(l) - len(l.lstrip())]\n        L[i] = (ind + '// ★ RDLAST_GATE（2026-10-22）：rd_last 只在\"本遍已收满 total_beats\"时才认。\\n'\n                + ind + '//   若 mux 因上下文重载提前给出 last，这里不退遍 ⇒ 剩余拍在扫描遍内被吃掉，\\n'\n                + ind + '//   不会跨过 S_BROAD 漏进量化遍（板上表现为 event 输出前移 512B）。\\n'\n                + ind + 'if (rd_last && ((rd_cnt + 32\\'d1) >= total_beats)) state <= S_BROAD;')\n        n += 1\n\nassert n == 1, 'expected 1 site, got %d' % n\nio.open(P, 'w', encoding='utf-8', newline='\\n').write('\\n'.join(L))\nprint('rd_last gated by rd_cnt == total_beats')\n",
+  "sha256": "893ec844715694e93bb39cd1e7a3982ee2fbc10866de7124e74bd29c697b6735"
+}

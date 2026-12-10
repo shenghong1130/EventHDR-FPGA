@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/scripts/diag_ip.tcl",
+  "text": "set ROOT [file normalize [file join [file dirname [info script]] ..]]\nopen_project [file join $ROOT fpga vivado_proj_t22 efhi_axu15eg.xpr]\ncatch { stop_runs [get_runs system_efhi_0_0_synth_1] }\nset BD [file join $ROOT fpga vivado_proj_t22 efhi_axu15eg.srcs sources_1 bd system system.bd]\nopen_bd_design $BD\nputs \"===== report_ip_status =====\"\ncatch { report_ip_status } e\nputs $e\nputs \"===== get_ips in bd =====\"\nforeach ip [get_ips -quiet] { puts \"  IP: $ip  vlnv=[get_property -quiet VLNV $ip]  locked=[get_property -quiet IS_LOCKED $ip]\" }\nputs \"===== efhi_0 cell ip =====\"\nset c [get_bd_cells -quiet efhi_0]\nif {$c ne \"\"} {\n  puts \"  cell VLNV = [get_property -quiet VLNV $c]\"\n  set ipobj [get_ips -quiet -of_objects $c]\n  puts \"  ipobj = $ipobj\"\n}\nclose_project",
+  "sha256": "369e58218b0113509105b862c024c1350487622d0ce8b3f8a61ad375856d384b"
+}

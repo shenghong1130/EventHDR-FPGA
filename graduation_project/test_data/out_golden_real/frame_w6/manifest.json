@@ -1,0 +1,127 @@
+{
+  "sample": "real: frame/dvs_events.bin window 6",
+  "source": {
+    "dataset": "frame",
+    "events_name": "dvs_events.bin",
+    "events_path": "data/frame/dvs_events.bin",
+    "events_bytes": 10396224,
+    "events_sha256": "b7397712e5e6ee099bd05100d5286b6977db075e3a21268ed0c20f54c164031c",
+    "aps_input": "aps_frame_frame.bin（= frame/aps_frame.raw 原样镜像，**4K 3840×2160 BGR888** ✓ v2）",
+    "aps_resized_sha256": "51c39c9e3cd87f546840a2782355c703e094a97b29721733f90a76db50cecf65",
+    "aps_resized_golden_from": "data/frame/aps_frame_resized.raw 的 ROI(240,60,800,600) + BGR→RGB 交换 ✓",
+    "events_path_v2_note": "真实 DVS：data/frame/dvs_events.bin 的该窗切片 ✓"
+  },
+  "geometry": {
+    "sensor": [
+      1280,
+      720
+    ],
+    "roi": [
+      240,
+      60,
+      800,
+      600
+    ],
+    "out_hw": [
+      600,
+      800
+    ],
+    "bins": 5
+  },
+  "window": {
+    "t0_us": 2846335,
+    "T_us": 10000,
+    "t_end_us": 2856335,
+    "index_range": [
+      581857,
+      649764
+    ],
+    "events_in_window": 67907,
+    "events_in_file": 67907,
+    "tail_records": 0,
+    "t_last_in_window_us": 2853338
+  },
+  "rules": {
+    "weight": "u_q12 = round_half_even((t-t0)*4*4096/T); w_R = u_q12 & 0xFFF; w_L = 4096 - w_R",
+    "node": "bin_L = u_q12 >> 12（0..4），右节点 bin_L+1",
+    "accum": "按事件序，int32 饱和（sat_add32）",
+    "quant": "round_half_even(127*V/M), clip[-128,127]; M=0 → 全零快路径",
+    "ldr": "中心 ROI 裁剪 + BGR→RGB，uint8，无 gamma 无 resize",
+    "layout": "HWC：addr = (y*800 + x)*5 + c（int8 输出同序）"
+  },
+  "stats": {
+    "events_window": 67907,
+    "accepted": 33978,
+    "drop_roi": 33929,
+    "absmax": 45073325,
+    "saturated": false,
+    "voxel_min": -4091,
+    "voxel_max": 45073325,
+    "M": 45073325
+  },
+  "rtl_expect": {
+    "ERROR_CODE": 0,
+    "ACCEPTED": 33978,
+    "DROPPED": 33934,
+    "DROP_ROI": 33929,
+    "ABSMAX": 45073325,
+    "COMPLETED_WINDOW": 1,
+    "PAIR_READY": 1
+  },
+  "rtl_flags": "0x22 = bit1 LDR_ENABLE | bit5 INPUT_BGR，bit3 LEGACY_ROUND=0（tie_even）",
+  "files": {
+    "events_event2d.bin": {
+      "bytes": 1086512,
+      "sha256": "b88d75bfc2c2406f1a3a5498f7d8751a1d56759a86ddabb411ce7923a5e6b9a9"
+    },
+    "voxel_q12_hwc.bin": {
+      "dtype": "int32",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "bytes": 9600000,
+      "sha256": "120823f2e7efc2280c36485678559c1ee3aca3fa8a24bf49d3ee4364b56abea6"
+    },
+    "event_int8_hwc.bin": {
+      "dtype": "int8",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "bytes": 2400000,
+      "sha256": "b0aee3f51de721cd709f075002b835fbf342549f5d4b598cf0bd7b3596af9efb"
+    },
+    "aps_frame_frame.bin": {
+      "bytes": 2764800,
+      "sha256": "51c39c9e3cd87f546840a2782355c703e094a97b29721733f90a76db50cecf65"
+    },
+    "ldr_golden_frame.bin": {
+      "dtype": "uint8",
+      "shape": [
+        600,
+        800,
+        3
+      ],
+      "bytes": 1440000,
+      "sha256": "41a13e2e9acedc40b9f69258ba2be003463a30f1d3cca5c953c86ce81e2aa2c0"
+    }
+  },
+  "run": "vsim -c -onfinish stop work.tb_efhi_preprocess +GOLDEN_DIR=../out_golden_real/frame_w6 +MAX_CYCLES=60000000 +LDR_FRAME=frame",
+  "v2": {
+    "APS": "4K 3840×2160（24.88 MB），resize 在 FPGA（PASS）",
+    "aps_stride": 11520,
+    "FLAGS": "bit1 LDR_ENABLE | bit2 RESIZE3X3 | bit5 INPUT_BGR ⇒ 0x26",
+    "resize_rule": "out = (Σ9 + 4) * 1821 >> 14   （等价 cv::resize INTER_AREA；全域 100.0000% 吻合 ✓）",
+    "tb_define": "TB_APS4K",
+    "run": "vsim -c -do run.do work.tb_efhi_preprocess +GOLDEN_DIR=../out_golden_real/<win> +MAX_CYCLES=200000000 +LDR_FRAME=<frame>",
+    "measured": {
+      "accepted": 33978,
+      "total_ms_100MHz": 24.22,
+      "verdict": "voxel_q12 / event_int8 / ldr_u8 三处逐字节 PASS ✓"
+    },
+    "note_align": "APS 与 DVS 的**时间配对（对齐）由 PS 负责** ✗；IP 仅按 WINDOW_END/EVT_ADDR/REC_COUNT 执行 t0≤t<t1 过滤与 ROI 判定 ✓"
+  }
+}

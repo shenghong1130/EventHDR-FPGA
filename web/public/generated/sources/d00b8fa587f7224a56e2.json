@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/add_probe_ifq2.py",
+  "text": "# 追加 ifq 细节探针：队首 beats/hlast、rd_rem_q、seg_len、sc_rd_active\nimport io\n\nP = 'rtl/tb/tb_efhi_preprocess.sv'\ns = io.open(P, encoding='utf-8').read()\n\nif 'probeIFQ2' in s:\n    print('exists')\n    raise SystemExit\n\nanchor = '        $display(\"[tb] probe15'\ni = s.find(anchor)\nassert i > 0, 'anchor miss'\nen = s.find(';', i) + 1\n\nadd = ('\\n        $display(\"[tb] probeIFQ2: ifq_cnt=%0d hkind=%0d hbeats=%0d hlast=%b | rd_rem_q=%0d seg_len=%0d '\n       'sc_rd_active=%b rd_active=%b rd_addr_q=%h\",\\n'\n       '                 dut.u_axi_mux.ifq_cnt, dut.u_axi_mux.ifq_hkind, dut.u_axi_mux.ifq_hbeats,\\n'\n       '                 dut.u_axi_mux.ifq_hlast, dut.u_axi_mux.rd_rem_q, dut.u_axi_mux.seg_len,\\n'\n       '                 dut.u_axi_mux.sc_rd_active, dut.u_axi_mux.rd_active, dut.u_axi_mux.rd_addr_q);')\n\ns = s[:en] + add + s[en:]\nio.open(P, 'w', encoding='utf-8', newline='').write(s)\nprint('probeIFQ2 added')\n",
+  "sha256": "0ecc1f6acb641efc27f62de31092f2e40adb36dbeb37c840be84c43b0680ac53"
+}

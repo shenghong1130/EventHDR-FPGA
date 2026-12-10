@@ -1,0 +1,777 @@
+[
+  {
+    "module": "absmax_quant",
+    "states": [
+      "S_IDLE"
+    ],
+    "transitions": [
+      {
+        "to": "S_IDLE",
+        "line": 173,
+        "context": [
+          "",
+          "  always_ff @(posedge clk or negedge reset_n) begin",
+          "    if (!reset_n) begin",
+          "      state      <= S_IDLE;",
+          "      m_reg      <= 32'h0;"
+        ]
+      },
+      {
+        "to": "S_IDLE",
+        "line": 483,
+        "context": [
+          "          //    且 abs.state 已回 0、wr_cnt 已到顶 7,500。",
+          "          wr_req    <= 1'b0;",
+          "          wr_pending<= 1'b0;",
+          "          state     <= S_IDLE;",
+          "        end"
+        ]
+      },
+      {
+        "to": "S_IDLE",
+        "line": 485,
+        "context": [
+          "          wr_pending<= 1'b0;",
+          "          state     <= S_IDLE;",
+          "        end",
+          "        default: state <= S_IDLE;",
+          "      endcase"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "axi4_to_mig_ui",
+    "states": [
+      "R_IDLE",
+      "R_CMD",
+      "R_DATA",
+      "R_LAST",
+      "W_IDLE",
+      "W_COLLECT",
+      "W_WDF",
+      "W_CMD",
+      "W_RESP"
+    ],
+    "transitions": []
+  },
+  {
+    "module": "axi_datamover_model",
+    "states": [
+      "S_IDLE",
+      "S_ISSUE",
+      "S_FETCH"
+    ],
+    "transitions": [
+      {
+        "to": "S_IDLE",
+        "line": 146,
+        "context": [
+          "    // ---- 状态机 ----",
+          "    always_ff @(posedge clk or negedge rstn) begin",
+          "        if (!rstn) begin",
+          "            state      <= S_IDLE;",
+          "            cur_addr   <= '0;"
+        ]
+      },
+      {
+        "to": "S_FETCH",
+        "line": 171,
+        "context": [
+          "                    if (arvalid && arready) begin",
+          "                        burst_beats <= beats_this;",
+          "                        beats_left  <= beats_this;",
+          "                        state       <= S_FETCH;",
+          "                    end"
+        ]
+      },
+      {
+        "to": "S_IDLE",
+        "line": 185,
+        "context": [
+          "                            beats_left <= 9'd0;",
+          "                            if (rem_bytes <= 32'd32) begin",
+          "                                // 整个 frame 结束",
+          "                                state      <= S_IDLE;",
+          "                                sts_tdata  <= {frame_tag, 1'b1, 3'b000};  // {tag, eof, err=0}"
+        ]
+      },
+      {
+        "to": "S_ISSUE",
+        "line": 189,
+        "context": [
+          "                                sts_tdata  <= {frame_tag, 1'b1, 3'b000};  // {tag, eof, err=0}",
+          "                                sts_tvalid <= 1'b1;",
+          "                            end else begin",
+          "                                state <= S_ISSUE;",
+          "                            end"
+        ]
+      },
+      {
+        "to": "S_IDLE",
+        "line": 197,
+        "context": [
+          "                    end",
+          "                end",
+          "",
+          "                default: state <= S_IDLE;",
+          "            endcase"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "axi_master_mux",
+    "states": [
+      "S_IDLE",
+      "S_RD_AR",
+      "S_RD_DATA",
+      "S_SC_AR",
+      "S_SC_DATA",
+      "S_WR_AW",
+      "S_WR_W",
+      "S_WR_RESP"
+    ],
+    "transitions": [
+      {
+        "to": "S_IDLE",
+        "line": 224,
+        "context": [
+          "  // ---------------------------------------------------------------- 主状态机",
+          "  always_ff @(posedge clk or negedge reset_n) begin",
+          "    if (!reset_n) begin",
+          "      st            <= S_IDLE;",
+          "      m_axi_arvalid <= 1'b0;"
+        ]
+      },
+      {
+        "to": "S_SC_AR",
+        "line": 269,
+        "context": [
+          "            sc_beat      <= 1'b0;",
+          "            sc_gnt       <= 1'b1;                  // 接受请求",
+          "            sc_req_seen  <= 1'b1;",
+          "            st           <= S_SC_AR;",
+          "          end else if (out_wr_req && !out_req_seen) begin"
+        ]
+      },
+      {
+        "to": "S_WR_AW",
+        "line": 277,
+        "context": [
+          "            wr_data_q <= out_wr_data;",
+          "            wr_strb_q <= out_wr_strb;",
+          "            out_req_seen <= 1'b1;",
+          "            st        <= S_WR_AW;",
+          "          end else if (rd_active) begin"
+        ]
+      },
+      {
+        "to": "S_RD_AR",
+        "line": 280,
+        "context": [
+          "            st        <= S_WR_AW;",
+          "          end else if (rd_active) begin",
+          "            // 继续未完成的读：消费者就绪才发下一段，否则让出通道（避免背压死锁）",
+          "            if (rd_ready_ok) st <= S_RD_AR;",
+          "          end else if (ev_rd_req) begin"
+        ]
+      },
+      {
+        "to": "S_RD_AR",
+        "line": 286,
+        "context": [
+          "            rd_rem_q  <= ev_rd_beats;",
+          "            rd_kind_q <= K_EV;",
+          "            rd_active <= 1'b1;",
+          "            st        <= S_RD_AR;",
+          "          end else if (scan_rd_req) begin"
+        ]
+      },
+      {
+        "to": "S_RD_AR",
+        "line": 292,
+        "context": [
+          "            rd_rem_q  <= scan_rd_beats;",
+          "            rd_kind_q <= K_SCAN;",
+          "            rd_active <= 1'b1;",
+          "            st        <= S_RD_AR;",
+          "          end else if (aps_rd_req) begin"
+        ]
+      },
+      {
+        "to": "S_RD_AR",
+        "line": 298,
+        "context": [
+          "            rd_rem_q  <= 32'((32'(aps_rd_bytes) + 32'(BEAT_BYTES) - 32'd1) / 32'(BEAT_BYTES));",
+          "            rd_kind_q <= K_APS;",
+          "            rd_active <= 1'b1;",
+          "            st        <= S_RD_AR;",
+          "          end"
+        ]
+      },
+      {
+        "to": "S_RD_DATA",
+        "line": 310,
+        "context": [
+          "          m_axi_arvalid <= 1'b1;",
+          "          if (m_axi_arvalid && m_axi_arready) begin   // arvalid 已为 1 才判握手",
+          "            m_axi_arvalid <= 1'b0;",
+          "            st            <= S_RD_DATA;",
+          "          end"
+        ]
+      },
+      {
+        "to": "S_IDLE",
+        "line": 322,
+        "context": [
+          "            if (m_axi_rlast) begin",
+          "              if (rd_last_beat) begin",
+          "                rd_active <= 1'b0;                     // 整批完成",
+          "                st        <= S_IDLE;",
+          "              end else begin"
+        ]
+      },
+      {
+        "to": "S_IDLE",
+        "line": 324,
+        "context": [
+          "                rd_active <= 1'b0;                     // 整批完成",
+          "                st        <= S_IDLE;",
+          "              end else begin",
+          "                st <= S_IDLE;                          // 段间返回仲裁（可插入 SC/写）",
+          "              end"
+        ]
+      },
+      {
+        "to": "S_SC_DATA",
+        "line": 338,
+        "context": [
+          "          m_axi_arvalid <= 1'b1;",
+          "          if (m_axi_arvalid && m_axi_arready) begin",
+          "            m_axi_arvalid <= 1'b0;",
+          "            st            <= S_SC_DATA;",
+          "          end"
+        ]
+      },
+      {
+        "to": "S_SC_AR",
+        "line": 348,
+        "context": [
+          "              sc_rdata_lo <= m_axi_rdata[sc_off_lo +: 32];   // 第 1 次事务 = lo（按字节通道取）",
+          "              sc_beat     <= 1'b1;",
+          "              sc_rd_addr_q<= sc_rd_addr_q + 64'd4;           // 独立事务：第二次读地址",
+          "              st          <= S_SC_AR;                        // 再发一个单 beat AR",
+          "            end else begin"
+        ]
+      },
+      {
+        "to": "S_WR_AW",
+        "line": 356,
+        "context": [
+          "              wr_addr_q   <= sc_addr_q;",
+          "              wr_size_q   <= 3'd2;",
+          "              sc_beat     <= 1'b0;                     // 写阶段复用",
+          "              st          <= S_WR_AW;                  // 下拍采样引擎更新后的 wdata",
+          "            end"
+        ]
+      },
+      {
+        "to": "S_WR_W",
+        "line": 374,
+        "context": [
+          "            m_axi_wstrb   <= wr_strb_comb;",
+          "            m_axi_wlast   <= 1'b1;                      // 单 beat",
+          "            m_axi_wvalid  <= 1'b1;",
+          "            st            <= S_WR_W;",
+          "          end"
+        ]
+      },
+      {
+        "to": "S_WR_RESP",
+        "line": 383,
+        "context": [
+          "          if (m_axi_wvalid && m_axi_wready) begin",
+          "            m_axi_wvalid <= 1'b0;",
+          "            m_axi_wlast  <= 1'b0;",
+          "            st           <= S_WR_RESP;",
+          "          end"
+        ]
+      },
+      {
+        "to": "S_WR_AW",
+        "line": 393,
+        "context": [
+          "            if (wr_is_sc && !sc_beat) begin",
+          "              sc_beat   <= 1'b1;                        // 第二次独立单 beat 写（hi）",
+          "              wr_addr_q <= sc_addr_q + 64'd4;",
+          "              st        <= S_WR_AW;",
+          "            end else begin"
+        ]
+      },
+      {
+        "to": "S_IDLE",
+        "line": 401,
+        "context": [
+          "              end else begin",
+          "                out_wr_done <= 1'b1;",
+          "              end",
+          "              st <= S_IDLE;",
+          "            end"
+        ]
+      },
+      {
+        "to": "S_IDLE",
+        "line": 406,
+        "context": [
+          "          end",
+          "        end",
+          "",
+          "        default: st <= S_IDLE;",
+          "      endcase"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "axi_master_mux_multi",
+    "states": [
+      "R_IDLE",
+      "R_AR",
+      "R_DATA",
+      "W_IDLE",
+      "W_AW",
+      "W_W",
+      "UI_IDLE",
+      "UI_REQ",
+      "UI_STREAM",
+      "UI_WAITC"
+    ],
+    "transitions": []
+  },
+  {
+    "module": "efhi_preprocess_top",
+    "states": [
+      "T_IDLE",
+      "T_EVT",
+      "T_SCANQUANT",
+      "T_LDR",
+      "T_DONE",
+      "T_DRAIN",
+      "T_CLEAR"
+    ],
+    "transitions": [
+      {
+        "to": "T_IDLE",
+        "line": 398,
+        "context": [
+          "  //   （实测缺陷：中止后 abort_pending 残留 → 下一窗收尾进 T_DRAIN 被误判为中止、无 irq）。",
+          "  always_ff @(posedge clk or negedge reset_n) begin",
+          "    if (!reset_n) begin",
+          "      tstate   <= T_IDLE;",
+          "      pingpong <= 1'b0;"
+        ]
+      },
+      {
+        "to": "T_IDLE",
+        "line": 402,
+        "context": [
+          "      pingpong <= 1'b0;",
+          "      st_status<= 32'h0;",
+          "    end else if (!dp_reset_n) begin          // 中止/看门狗：同步清（数据通路仍走 dp_reset_n 异步复位）",
+          "      tstate   <= T_IDLE;",
+          "      pingpong <= 1'b0;"
+        ]
+      },
+      {
+        "to": "T_CLEAR",
+        "line": 412,
+        "context": [
+          "          st_status <= 32'h1;                 // BUSY",
+          "          clr_started <= 1'b0;                // ★§108：新一轮清零的\"已启动\"标志复位",
+          "          // ★WP1：先清本窗面（scratch 是 RMW 累加，必须先零）再进事件阶段",
+          "          if (clear_en) tstate <= T_CLEAR;",
+          "          else          tstate <= T_EVT;"
+        ]
+      },
+      {
+        "to": "T_EVT",
+        "line": 413,
+        "context": [
+          "          clr_started <= 1'b0;                // ★§108：新一轮清零的\"已启动\"标志复位",
+          "          // ★WP1：先清本窗面（scratch 是 RMW 累加，必须先零）再进事件阶段",
+          "          if (clear_en) tstate <= T_CLEAR;",
+          "          else          tstate <= T_EVT;",
+          "        end"
+        ]
+      },
+      {
+        "to": "T_EVT",
+        "line": 422,
+        "context": [
+          "        //   ★§108：还必须 `clr_started` —— 否则窗 n+1 进来就看到窗 n 残留的 done=1 立即放行。",
+          "        T_CLEAR: begin",
+          "          if (clr_busy) clr_started <= 1'b1;",
+          "          if (clr_done && clr_started && (mux_outstanding == 32'd0)) tstate <= T_EVT;",
+          "        end"
+        ]
+      },
+      {
+        "to": "T_SCANQUANT",
+        "line": 426,
+        "context": [
+          "        end",
+          "        T_EVT: if (ev_done) begin",
+          "          st_status[1] <= 1'b1;                  // EVENT_DONE（阶段结束时置位，供 app 打点）",
+          "          tstate <= T_SCANQUANT;",
+          "        end"
+        ]
+      },
+      {
+        "to": "T_LDR",
+        "line": 432,
+        "context": [
+          "          if (scan_done_w) st_status[4] <= 1'b1;      // SCAN_DONE",
+          "          if (quant_done) begin",
+          "            st_status[5] <= 1'b1;                     // QUANT_DONE",
+          "            tstate <= T_LDR;",
+          "          end"
+        ]
+      },
+      {
+        "to": "T_DRAIN",
+        "line": 436,
+        "context": [
+          "          end",
+          "        end",
+          "        T_LDR: if (ldr_done || !flags[`FLAG_LDR_ENABLE])",
+          "          tstate    <= T_DRAIN;               // 先排空 AXI 在途事务，再收尾/切面",
+          "        T_DRAIN: if (drain_ok) begin"
+        ]
+      },
+      {
+        "to": "T_IDLE",
+        "line": 438,
+        "context": [
+          "        T_LDR: if (ldr_done || !flags[`FLAG_LDR_ENABLE])",
+          "          tstate    <= T_DRAIN;               // 先排空 AXI 在途事务，再收尾/切面",
+          "        T_DRAIN: if (drain_ok) begin",
+          "          if (abort_pending) tstate <= T_IDLE;           // 中止：abort_fire 那拍已复位数据通路",
+          "          else begin"
+        ]
+      },
+      {
+        "to": "T_DONE",
+        "line": 440,
+        "context": [
+          "        T_DRAIN: if (drain_ok) begin",
+          "          if (abort_pending) tstate <= T_IDLE;           // 中止：abort_fire 那拍已复位数据通路",
+          "          else begin",
+          "            tstate   <= T_DONE;",
+          "            pingpong <= ~pingpong;            // 排空完成后才切 scratch（避免在途事务跨窗写旧面）"
+        ]
+      },
+      {
+        "to": "T_IDLE",
+        "line": 447,
+        "context": [
+          "        T_DONE: begin",
+          "          // ★WP1：bit6 = 本窗清零完成（合并进整体赋值，否则会被清掉）",
+          "          st_status <= 32'hE | (32'(clear_done_r) << 6);   // {PAIR_READY, LDR_DONE, EVENT_DONE} + bit6 CLEAR_DONE",
+          "          tstate    <= T_IDLE;",
+          "        end"
+        ]
+      },
+      {
+        "to": "T_IDLE",
+        "line": 449,
+        "context": [
+          "          st_status <= 32'hE | (32'(clear_done_r) << 6);   // {PAIR_READY, LDR_DONE, EVENT_DONE} + bit6 CLEAR_DONE",
+          "          tstate    <= T_IDLE;",
+          "        end",
+          "        default: tstate <= T_IDLE;",
+          "      endcase"
+        ]
+      },
+      {
+        "to": "T_DRAIN",
+        "line": 452,
+        "context": [
+          "        default: tstate <= T_IDLE;",
+          "      endcase",
+          "      // 优雅中止优先级最高：任何状态收到 SOFT_RESET/ABORT → 立即进入排空态（覆盖上面的转移）",
+          "      if (soft_reset_pulse | abort_pulse) tstate <= T_DRAIN;",
+          "    end"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "evt_reader",
+    "states": [
+      "S_IDLE"
+    ],
+    "transitions": [
+      {
+        "to": "S_IDLE",
+        "line": 237,
+        "context": [
+          "",
+          "  always_ff @(posedge clk or negedge reset_n) begin",
+          "    if (!reset_n) begin",
+          "      state        <= S_IDLE;",
+          "      rd_req       <= 1'b0;"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "ldr_path",
+    "states": [
+      "S_IDLE"
+    ],
+    "transitions": [
+      {
+        "to": "S_IDLE",
+        "line": 282,
+        "context": [
+          "",
+          "  always_ff @(posedge clk or negedge reset_n) begin",
+          "    if (!reset_n) begin",
+          "      state   <= S_IDLE;",
+          "      row     <= 16'h0;"
+        ]
+      },
+      {
+        "to": "S_IDLE",
+        "line": 368,
+        "context": [
+          "          if (wr_out == 8'd0) begin                // 等写通道全部落地（done 归零）再报完成",
+          "            busy  <= 1'b0;",
+          "            done  <= 1'b1;",
+          "            state <= S_IDLE;",
+          "          end"
+        ]
+      },
+      {
+        "to": "S_IDLE",
+        "line": 417,
+        "context": [
+          "          end",
+          "        end",
+          "",
+          "        default: state <= S_IDLE;",
+          "      endcase"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "mig_ui_master",
+    "states": [
+      "W_ID",
+      "W_CMD",
+      "W_DATA"
+    ],
+    "transitions": []
+  },
+  {
+    "module": "scratch_channel",
+    "states": [
+      "S_IDLE",
+      "S_RD_REQ",
+      "S_RD_DATA",
+      "S_WR",
+      "S_DONE"
+    ],
+    "transitions": [
+      {
+        "to": "S_IDLE",
+        "line": 102,
+        "context": [
+          "",
+          "  always_ff @(posedge clk or negedge reset_n) begin",
+          "    if (!reset_n) begin",
+          "      st           <= S_IDLE;",
+          "      kind_q       <= 1'b0;"
+        ]
+      },
+      {
+        "to": "S_WR",
+        "line": 136,
+        "context": [
+          "            //   外部读 beats_issued 永远是 0（配平判据失真）",
+          "            issued_q <= '0;",
+          "            off_q    <= '0;",
+          "            if (cmd_kind) st <= S_WR;       // CLEAR",
+          "            else          st <= S_RD_REQ;   // SCAN"
+        ]
+      },
+      {
+        "to": "S_RD_REQ",
+        "line": 137,
+        "context": [
+          "            issued_q <= '0;",
+          "            off_q    <= '0;",
+          "            if (cmd_kind) st <= S_WR;       // CLEAR",
+          "            else          st <= S_RD_REQ;   // SCAN",
+          "          end"
+        ]
+      },
+      {
+        "to": "S_DONE",
+        "line": 170,
+        "context": [
+          "            off_q    <= off_q + 32'd1;",
+          "            left_q   <= left_q - 32'd1;",
+          "            if (left_q == 32'd1) begin",
+          "              st <= S_DONE;",
+          "            end else if (ui_rd_last) begin"
+        ]
+      },
+      {
+        "to": "S_RD_REQ",
+        "line": 173,
+        "context": [
+          "              st <= S_DONE;",
+          "            end else if (ui_rd_last) begin",
+          "              rd_active <= 1'b0;                 // 本段结束，允许发下一段",
+          "              st        <= S_RD_REQ;",
+          "            end"
+        ]
+      },
+      {
+        "to": "S_IDLE",
+        "line": 204,
+        "context": [
+          "              // ★末拍被桥受理即算完成：commit 是端到端回执（可能不来/晚来），",
+          "              //   若用它门控 done，CLEAR 会永久卡在 S_DONE（实测本 TB 的 T3 被连带堵死）",
+          "              done        <= 1'b1;",
+          "              st          <= S_IDLE;",
+          "            end"
+        ]
+      },
+      {
+        "to": "S_IDLE",
+        "line": 215,
+        "context": [
+          "            // CLEAR：等桥回 commit 才报完成（保证数据落盘）",
+          "            if (commit_seen || ui_wr_commit) begin",
+          "              done <= 1'b1;",
+          "              st   <= S_IDLE;",
+          "            end"
+        ]
+      },
+      {
+        "to": "S_IDLE",
+        "line": 219,
+        "context": [
+          "            end",
+          "          end else begin",
+          "            done <= 1'b1;",
+          "            st   <= S_IDLE;",
+          "          end"
+        ]
+      },
+      {
+        "to": "S_IDLE",
+        "line": 223,
+        "context": [
+          "          end",
+          "        end",
+          "",
+          "        default: st <= S_IDLE;",
+          "      endcase"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "scratch_clear",
+    "states": [
+      "S_IDLE",
+      "S_REQ",
+      "S_WAIT",
+      "S_GAP"
+    ],
+    "transitions": [
+      {
+        "to": "S_IDLE",
+        "line": 71,
+        "context": [
+          "",
+          "  always_ff @(posedge clk or negedge reset_n) begin",
+          "    if (!reset_n) begin",
+          "      st           <= S_IDLE;",
+          "      wr_req       <= 1'b0;"
+        ]
+      },
+      {
+        "to": "S_REQ",
+        "line": 102,
+        "context": [
+          "            cyc_q        <= 32'd0;",
+          "            busy         <= 1'b1;",
+          "            done         <= 1'b0;                   // ★ 新一轮开始 ⇒ 清 done 电平",
+          "            st           <= S_REQ;",
+          "          end"
+        ]
+      },
+      {
+        "to": "S_IDLE",
+        "line": 112,
+        "context": [
+          "            busy <= 1'b0;",
+          "            done <= 1'b1;",
+          "            cycles <= cyc_q;",
+          "            st    <= S_IDLE;",
+          "          end else begin"
+        ]
+      },
+      {
+        "to": "S_WAIT",
+        "line": 119,
+        "context": [
+          "            wr_beats <= beats_nxt;",
+          "            pend_beats_q <= beats_nxt;              // ★ 锁存本笔拍数（受理后用它推进地址/长度）",
+          "            wr_zero  <= 1'b1;                       // ★ 全零写（主口按此生成数据/strb）",
+          "            st       <= S_WAIT;",
+          "          end"
+        ]
+      },
+      {
+        "to": "S_GAP",
+        "line": 132,
+        "context": [
+          "            cur_beats_q  <= pend_beats_q;",
+          "            beats_issued <= beats_issued + 32'(pend_beats_q);",
+          "            wr_req       <= 1'b0;                   // ★ 撤请求（\"低→高 = 新一笔\"契约）",
+          "            st           <= S_GAP;                  // 至少 1 拍低电平，再发下一笔",
+          "          end"
+        ]
+      },
+      {
+        "to": "S_REQ",
+        "line": 137,
+        "context": [
+          "        end",
+          "",
+          "        // ---- 空拍（保证 wr_req 至少低 1 拍）----",
+          "        S_GAP: st <= S_REQ;",
+          ""
+        ]
+      },
+      {
+        "to": "S_IDLE",
+        "line": 139,
+        "context": [
+          "        // ---- 空拍（保证 wr_req 至少低 1 拍）----",
+          "        S_GAP: st <= S_REQ;",
+          "",
+          "        default: st <= S_IDLE;",
+          "      endcase"
+        ]
+      }
+    ]
+  }
+]

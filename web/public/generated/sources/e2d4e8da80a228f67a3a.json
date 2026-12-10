@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/add_probe15.py",
+  "text": "# 追加 probe15：arready 的四个条件分项，定位\"AR 握手不出去\"\nimport io\n\nP = 'rtl/tb/tb_efhi_preprocess.sv'\ns = io.open(P, encoding='utf-8').read()\n\nanchor = '                 u_ddr.bq_due[u_ddr.bq_rp], m_bvalid, u_ddr.b_lat);\\n'\ni = s.find(anchor)\nassert i > 0, 'probe14 not found'\nline_end = i + len(anchor)\n\nadd = ('        $display(\"[tb] probe15(arready): arready=%b arvalid=%b | r_active=%b r_wait=%0d '\n       'arq_cnt=%0d ar_pend=%b ar_gap_r=%b r_cnt=%0d r_addr=%h\",\\n'\n       '                 m_arready, m_arvalid, u_ddr.r_active, u_ddr.r_wait,\\n'\n       '                 u_ddr.arq_cnt, u_ddr.ar_pend, u_ddr.ar_gap_r, u_ddr.r_cnt, u_ddr.r_addr);\\n')\n\ns = s[:line_end] + add + s[line_end:]\nio.open(P, 'w', encoding='utf-8', newline='').write(s)\nprint('probe15 added')\n",
+  "sha256": "98d9f021823529f17e61eaf19fb990144de72258790b2bcf374f0c6ac9774ff4"
+}

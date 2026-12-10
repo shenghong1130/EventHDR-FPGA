@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/find_div9_magic.py",
+  "text": "import numpy as np\nm = np.arange(0, 2300, dtype=np.uint64)      # m = sum+4 的取值范围\ntgt = m // 9\nhits = []\nfor S in range(8, 26):\n    for M in range((1 << S) // 9 - 4, (1 << S) // 9 + 5):\n        if M <= 0: continue\n        if np.array_equal((m * M) >> S, tgt):\n            hits.append((S, M, M.bit_length()))\nprint(\"  精确 magic（(m*M)>>S == m//9, m∈[0,2299]）候选：\")\nfor S, M, b in hits[:6]:\n    print(f\"    S={S:2d}  M={M}  (乘 {b} bit)  → 需要 {b}+12 位乘法器\")\nprint(\"  候选数 =\", len(hits))\nprint()\nprint(\"  推荐（最小乘法器）：\", min(hits, key=lambda h: h[2]) if hits else \"无\")\n",
+  "sha256": "f4f9f2620ea25eea5e520912f0641d8599f875608996c4b64e32d170a3023d5d"
+}

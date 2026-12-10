@@ -1,0 +1,302 @@
+[
+  {
+    "id": "7ffcc7293855",
+    "name": "gold_4k",
+    "path": "graduation_project/test_data/gold_4k",
+    "files": [
+      {
+        "name": "aps_frame_0000.bin",
+        "path": "graduation_project/test_data/gold_4k/aps_frame_0000.bin",
+        "size": 24883200
+      },
+      {
+        "name": "event_int8_hwc.bin",
+        "path": "graduation_project/test_data/gold_4k/event_int8_hwc.bin",
+        "size": 2400000
+      },
+      {
+        "name": "events_event2d.bin",
+        "path": "graduation_project/test_data/gold_4k/events_event2d.bin",
+        "size": 10396224
+      },
+      {
+        "name": "ldr_golden_0000.bin",
+        "path": "graduation_project/test_data/gold_4k/ldr_golden_0000.bin",
+        "size": 1440000
+      },
+      {
+        "name": "voxel_q12_hwc.bin",
+        "path": "graduation_project/test_data/gold_4k/voxel_q12_hwc.bin",
+        "size": 9600000
+      }
+    ],
+    "preview": "previews/7ffcc7293855.json"
+  },
+  {
+    "id": "269febf69c56",
+    "name": "gold_4k_c3",
+    "path": "graduation_project/test_data/gold_4k_c3",
+    "files": [
+      {
+        "name": "aps_frame_0000.bin",
+        "path": "graduation_project/test_data/gold_4k_c3/aps_frame_0000.bin",
+        "size": 24883200
+      },
+      {
+        "name": "event_int8_hwc.bin",
+        "path": "graduation_project/test_data/gold_4k_c3/event_int8_hwc.bin",
+        "size": 2400000
+      },
+      {
+        "name": "events_event2d.bin",
+        "path": "graduation_project/test_data/gold_4k_c3/events_event2d.bin",
+        "size": 10396224
+      },
+      {
+        "name": "ldr_golden_0000.bin",
+        "path": "graduation_project/test_data/gold_4k_c3/ldr_golden_0000.bin",
+        "size": 1440000
+      },
+      {
+        "name": "voxel_q12_hwc.bin",
+        "path": "graduation_project/test_data/gold_4k_c3/voxel_q12_hwc.bin",
+        "size": 9600000
+      }
+    ],
+    "preview": "previews/269febf69c56.json"
+  },
+  {
+    "id": "6e6615731609",
+    "name": "out_golden",
+    "path": "graduation_project/test_data/out_golden",
+    "files": [
+      {
+        "name": "aps_frame_0000.bin",
+        "path": "graduation_project/test_data/out_golden/aps_frame_0000.bin",
+        "size": 2764800
+      },
+      {
+        "name": "aps_frame_0001.bin",
+        "path": "graduation_project/test_data/out_golden/aps_frame_0001.bin",
+        "size": 2764800
+      },
+      {
+        "name": "aps_frame_0002.bin",
+        "path": "graduation_project/test_data/out_golden/aps_frame_0002.bin",
+        "size": 2764800
+      },
+      {
+        "name": "aps_frame_0003.bin",
+        "path": "graduation_project/test_data/out_golden/aps_frame_0003.bin",
+        "size": 2764800
+      },
+      {
+        "name": "aps_frame_0004.bin",
+        "path": "graduation_project/test_data/out_golden/aps_frame_0004.bin",
+        "size": 2764800
+      },
+      {
+        "name": "event_int8_hwc.bin",
+        "path": "graduation_project/test_data/out_golden/event_int8_hwc.bin",
+        "size": 2400000
+      },
+      {
+        "name": "events_event2d.bin",
+        "path": "graduation_project/test_data/out_golden/events_event2d.bin",
+        "size": 3200000
+      },
+      {
+        "name": "evt_small_512.bin",
+        "path": "graduation_project/test_data/out_golden/evt_small_512.bin",
+        "size": 8192
+      },
+      {
+        "name": "ldr_golden_0000.bin",
+        "path": "graduation_project/test_data/out_golden/ldr_golden_0000.bin",
+        "size": 1440000
+      },
+      {
+        "name": "ldr_golden_0001.bin",
+        "path": "graduation_project/test_data/out_golden/ldr_golden_0001.bin",
+        "size": 1440000
+      },
+      {
+        "name": "ldr_golden_0002.bin",
+        "path": "graduation_project/test_data/out_golden/ldr_golden_0002.bin",
+        "size": 1440000
+      },
+      {
+        "name": "ldr_golden_0003.bin",
+        "path": "graduation_project/test_data/out_golden/ldr_golden_0003.bin",
+        "size": 1440000
+      },
+      {
+        "name": "ldr_golden_0004.bin",
+        "path": "graduation_project/test_data/out_golden/ldr_golden_0004.bin",
+        "size": 1440000
+      },
+      {
+        "name": "voxel_q12_hwc.bin",
+        "path": "graduation_project/test_data/out_golden/voxel_q12_hwc.bin",
+        "size": 9600000
+      }
+    ],
+    "preview": "previews/6e6615731609.json"
+  },
+  {
+    "id": "098f38453124",
+    "name": "out_golden_real/frame1_w0",
+    "path": "graduation_project/test_data/out_golden_real/frame1_w0",
+    "files": [
+      {
+        "name": "event_int8_hwc.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame1_w0/event_int8_hwc.bin",
+        "size": 2400000
+      },
+      {
+        "name": "events_event2d.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame1_w0/events_event2d.bin",
+        "size": 10514464
+      },
+      {
+        "name": "voxel_q12_hwc.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame1_w0/voxel_q12_hwc.bin",
+        "size": 9600000
+      }
+    ],
+    "preview": "previews/098f38453124.json"
+  },
+  {
+    "id": "cef4bfc83c30",
+    "name": "out_golden_real/frame1_w3",
+    "path": "graduation_project/test_data/out_golden_real/frame1_w3",
+    "files": [
+      {
+        "name": "event_int8_hwc.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame1_w3/event_int8_hwc.bin",
+        "size": 2400000
+      },
+      {
+        "name": "events_event2d.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame1_w3/events_event2d.bin",
+        "size": 10514464
+      },
+      {
+        "name": "voxel_q12_hwc.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame1_w3/voxel_q12_hwc.bin",
+        "size": 9600000
+      }
+    ],
+    "preview": "previews/cef4bfc83c30.json"
+  },
+  {
+    "id": "f36dc6f4318b",
+    "name": "out_golden_real/frame1_w6",
+    "path": "graduation_project/test_data/out_golden_real/frame1_w6",
+    "files": [
+      {
+        "name": "event_int8_hwc.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame1_w6/event_int8_hwc.bin",
+        "size": 2400000
+      },
+      {
+        "name": "events_event2d.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame1_w6/events_event2d.bin",
+        "size": 10514464
+      },
+      {
+        "name": "voxel_q12_hwc.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame1_w6/voxel_q12_hwc.bin",
+        "size": 9600000
+      }
+    ],
+    "preview": "previews/f36dc6f4318b.json"
+  },
+  {
+    "id": "93548d3cc18e",
+    "name": "out_golden_real/frame_w0",
+    "path": "graduation_project/test_data/out_golden_real/frame_w0",
+    "files": [
+      {
+        "name": "event_int8_hwc.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame_w0/event_int8_hwc.bin",
+        "size": 2400000
+      },
+      {
+        "name": "events_event2d.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame_w0/events_event2d.bin",
+        "size": 10396224
+      },
+      {
+        "name": "voxel_q12_hwc.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame_w0/voxel_q12_hwc.bin",
+        "size": 9600000
+      }
+    ],
+    "preview": "previews/93548d3cc18e.json"
+  },
+  {
+    "id": "236577c0f409",
+    "name": "out_golden_real/frame_w1",
+    "path": "graduation_project/test_data/out_golden_real/frame_w1",
+    "files": [
+      {
+        "name": "event_int8_hwc.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame_w1/event_int8_hwc.bin",
+        "size": 2400000
+      },
+      {
+        "name": "events_event2d.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame_w1/events_event2d.bin",
+        "size": 10396224
+      },
+      {
+        "name": "voxel_q12_hwc.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame_w1/voxel_q12_hwc.bin",
+        "size": 9600000
+      }
+    ],
+    "preview": "previews/236577c0f409.json"
+  },
+  {
+    "id": "b5b53b69f4d6",
+    "name": "out_golden_real/frame_w6",
+    "path": "graduation_project/test_data/out_golden_real/frame_w6",
+    "files": [
+      {
+        "name": "event_int8_hwc.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame_w6/event_int8_hwc.bin",
+        "size": 2400000
+      },
+      {
+        "name": "events_event2d.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame_w6/events_event2d.bin",
+        "size": 10396224
+      },
+      {
+        "name": "voxel_q12_hwc.bin",
+        "path": "graduation_project/test_data/out_golden_real/frame_w6/voxel_q12_hwc.bin",
+        "size": 9600000
+      }
+    ],
+    "preview": "previews/b5b53b69f4d6.json"
+  },
+  {
+    "id": "53d2ca3270c9",
+    "name": "out_golden_small",
+    "path": "graduation_project/test_data/out_golden_small",
+    "files": [
+      {
+        "name": "aps_frame_0000.bin",
+        "path": "graduation_project/test_data/out_golden_small/aps_frame_0000.bin",
+        "size": 2764800
+      },
+      {
+        "name": "events_event2d.bin",
+        "path": "graduation_project/test_data/out_golden_small/events_event2d.bin",
+        "size": 8192
+      }
+    ],
+    "preview": "previews/53d2ca3270c9.json"
+  }
+]

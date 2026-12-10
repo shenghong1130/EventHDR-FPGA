@@ -1,0 +1,3163 @@
+[
+  {
+    "id": "graduation_project/model/event2d_io.py::pack_records",
+    "name": "pack_records",
+    "path": "graduation_project/model/event2d_io.py",
+    "line": 33,
+    "endLine": 43,
+    "signature": "x, y, p01, t_us",
+    "calls": [
+      "len",
+      "np.asarray",
+      "np.zeros"
+    ],
+    "description": "把并列数组打包成 (N,) 结构化记录数组。"
+  },
+  {
+    "id": "graduation_project/model/event2d_io.py::unpack_records",
+    "name": "unpack_records",
+    "path": "graduation_project/model/event2d_io.py",
+    "line": 46,
+    "endLine": 50,
+    "signature": "rec: np.ndarray",
+    "calls": [
+      "np.asarray",
+      "rec['p'].astype",
+      "rec['t'].astype",
+      "rec['x'].astype",
+      "rec['y'].astype"
+    ],
+    "description": "(N,) 记录 → (x, y, p01, t_us) 并列数组。"
+  },
+  {
+    "id": "graduation_project/model/event2d_io.py::write_records",
+    "name": "write_records",
+    "path": "graduation_project/model/event2d_io.py",
+    "line": 53,
+    "endLine": 56,
+    "signature": "path: str, rec: np.ndarray",
+    "calls": [
+      "arr.tofile",
+      "np.ascontiguousarray"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/event2d_io.py::read_records",
+    "name": "read_records",
+    "path": "graduation_project/model/event2d_io.py",
+    "line": 59,
+    "endLine": 63,
+    "signature": "path: str",
+    "calls": [
+      "ValueError",
+      "np.fromfile",
+      "raw.view"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/event2d_io.py::synth_events",
+    "name": "synth_events",
+    "path": "graduation_project/model/event2d_io.py",
+    "line": 67,
+    "endLine": 82,
+    "signature": "n: int, seed: int=0, T_us: float=10000.0, w: int=1280, h: int=720, sorted_t: bool=True",
+    "calls": [
+      "np.random.default_rng",
+      "np.rint",
+      "np.rint(t).astype",
+      "np.sort",
+      "rng.integers",
+      "rng.integers(0, 2, n).astype",
+      "rng.uniform",
+      "x.astype",
+      "y.astype"
+    ],
+    "description": "合成一批事件（坐标 0/1 极性 + 微秒时间戳）。\n\nrng 调用顺序与 `rehdr06_cpu_run/tools/demo_golden_layout.py` 保持一致，\n便于与该工程既有 golden（voxel_q12.bin / event_int8.bin）逐字节比对。"
+  },
+  {
+    "id": "graduation_project/model/event2d_io.py::roi_mask",
+    "name": "roi_mask",
+    "path": "graduation_project/model/event2d_io.py",
+    "line": 85,
+    "endLine": 87,
+    "signature": "x, y, roi=ROI_DEFAULT",
+    "calls": [],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/event2d_io.py::crop_xy",
+    "name": "crop_xy",
+    "path": "graduation_project/model/event2d_io.py",
+    "line": 90,
+    "endLine": 94,
+    "signature": "x, y, roi=ROI_DEFAULT",
+    "calls": [
+      "roi_mask",
+      "x[keep].astype",
+      "y[keep].astype"
+    ],
+    "description": "返回 ROI 归一化坐标与保留掩码。"
+  },
+  {
+    "id": "graduation_project/model/event2d_io.py::slice_by_trigger",
+    "name": "slice_by_trigger",
+    "path": "graduation_project/model/event2d_io.py",
+    "line": 98,
+    "endLine": 110,
+    "signature": "t_us: np.ndarray, triggers_us",
+    "calls": [
+      "int",
+      "len",
+      "np.asarray",
+      "np.searchsorted",
+      "out.append",
+      "range",
+      "sorted"
+    ],
+    "description": "按 trigger 沿切窗：返回 [(start_idx, count), ...]（半开 [trig_i, trig_{i+1})）。\n\n记录需严格有序；同一 µs 的多条记录整体归属同一窗口（不会拆开）。"
+  },
+  {
+    "id": "graduation_project/model/event2d_io.py::slice_by_grid",
+    "name": "slice_by_grid",
+    "path": "graduation_project/model/event2d_io.py",
+    "line": 113,
+    "endLine": 122,
+    "signature": "t_us: np.ndarray, t0: int, T_us: int, n_windows: int",
+    "calls": [
+      "int",
+      "np.asarray",
+      "np.searchsorted",
+      "out.append",
+      "range"
+    ],
+    "description": "按固定时间网格切窗：[t0 + k*T, t0 + (k+1)*T)。"
+  },
+  {
+    "id": "graduation_project/model/event2d_io.py::check_ordered",
+    "name": "check_ordered",
+    "path": "graduation_project/model/event2d_io.py",
+    "line": 125,
+    "endLine": 127,
+    "signature": "t_us: np.ndarray",
+    "calls": [
+      "bool",
+      "np.all",
+      "np.asarray",
+      "np.diff"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/gen_golden.py::sha256",
+    "name": "sha256",
+    "path": "graduation_project/model/gen_golden.py",
+    "line": 34,
+    "endLine": 39,
+    "signature": "path: str",
+    "calls": [
+      "f.read",
+      "h.hexdigest",
+      "h.update",
+      "hashlib.sha256",
+      "iter",
+      "open"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/gen_golden.py::write_bin",
+    "name": "write_bin",
+    "path": "graduation_project/model/gen_golden.py",
+    "line": 42,
+    "endLine": 46,
+    "signature": "path: str, arr: np.ndarray",
+    "calls": [
+      "a.tofile",
+      "int",
+      "list",
+      "np.ascontiguousarray",
+      "os.path.getsize",
+      "sha256",
+      "str"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/gen_golden.py::check_demo",
+    "name": "check_demo",
+    "path": "graduation_project/model/gen_golden.py",
+    "line": 50,
+    "endLine": 87,
+    "signature": "verbose: bool=True",
+    "calls": [
+      "(ev8_hwc != ref_evt).sum",
+      "(vox_hwc != ref_vox).sum",
+      "float",
+      "int",
+      "np.fromfile",
+      "np.fromfile(demo_evt, dtype=np.int8).reshape",
+      "np.fromfile(demo_vox, dtype=np.int32).reshape",
+      "np.random.default_rng",
+      "np.sort",
+      "os.path.isfile",
+      "os.path.join",
+      "print",
+      "ref.chw_to_hwc",
+      "ref.events_to_voxel_q12",
+      "ref.quantize_int8",
+      "rng.integers",
+      "rng.uniform",
+      "t[keep].min"
+    ],
+    "description": "与 golden_demo 逐字节比对（复刻其合成数据与浮点权重路径）。"
+  },
+  {
+    "id": "graduation_project/model/gen_golden.py::gen",
+    "name": "gen",
+    "path": "graduation_project/model/gen_golden.py",
+    "line": 91,
+    "endLine": 145,
+    "signature": "out_dir: str, n: int=200000, seed: int=0, T_us: int=10000, mode: str='tie_even', weight_mode: str='q12', ldr_bmp: str | None=None",
+    "calls": [
+      "((x >= 240) & (x < 1040) & (y >= 60) & (y < 660) & (t_us >= t0) & (t_us < t0 + T_us)).sum",
+      "bool",
+      "cv2.imread",
+      "eio.pack_records",
+      "eio.synth_events",
+      "eio.write_records",
+      "f.write",
+      "float",
+      "int",
+      "json.dump",
+      "open",
+      "os.makedirs",
+      "os.path.isfile",
+      "os.path.join",
+      "print",
+      "ref.chw_to_hwc",
+      "ref.events_to_voxel_q12",
+      "ref.ldr_prepare",
+      "ref.quantize_int8",
+      "sha256",
+      "sorted",
+      "t_us.min",
+      "write_bin"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/gen_golden.py::main",
+    "name": "main",
+    "path": "graduation_project/model/gen_golden.py",
+    "line": 148,
+    "endLine": 171,
+    "signature": "",
+    "calls": [
+      "ap.add_argument",
+      "ap.parse_args",
+      "argparse.ArgumentParser",
+      "check_demo",
+      "gen",
+      "m['files'].items",
+      "os.path.join",
+      "print"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/gen_golden_from_events.py::sha256",
+    "name": "sha256",
+    "path": "graduation_project/model/gen_golden_from_events.py",
+    "line": 68,
+    "endLine": 73,
+    "signature": "path: str",
+    "calls": [
+      "f.read",
+      "h.hexdigest",
+      "h.update",
+      "hashlib.sha256",
+      "iter",
+      "open"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/gen_golden_from_events.py::write_bin",
+    "name": "write_bin",
+    "path": "graduation_project/model/gen_golden_from_events.py",
+    "line": 76,
+    "endLine": 84,
+    "signature": "path: str, arr: np.ndarray",
+    "calls": [
+      "a.tofile",
+      "int",
+      "list",
+      "np.ascontiguousarray",
+      "sha256",
+      "str"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/gen_golden_from_events.py::resize3x3_area",
+    "name": "resize3x3_area",
+    "path": "graduation_project/model/gen_golden_from_events.py",
+    "line": 87,
+    "endLine": 102,
+    "signature": "img: np.ndarray",
+    "calls": [
+      "SystemExit",
+      "img.astype",
+      "img.astype(np.uint32).reshape",
+      "img.astype(np.uint32).reshape(h // 3, 3, w // 3, 3, c).sum",
+      "np.clip",
+      "np.clip(out, 0, 255).astype"
+    ],
+    "description": "3×3 面积平均（APS 4K → DVS 坐标系，等价 cv::resize INTER_AREA）。\n\n**必须照抄 RTL 的定点公式**（`rtl/rtl/ldr_path.sv:31`，注释称\"已全域验证 100% 吻合金标\"）：\n\n    out = (Σ9 + 4) * 1821 >> 14\n\n1821/16384 = 0.111145… ≈ 1/9，但**不是** `sum // 9`，也不是 `round(sum/9)`。\n换成任何\"更自然\"的写法都会在边界值上差 1，导致 LDR 逐字节比对失败。"
+  },
+  {
+    "id": "graduation_project/model/gen_golden_from_events.py::kept_count",
+    "name": "kept_count",
+    "path": "graduation_project/model/gen_golden_from_events.py",
+    "line": 105,
+    "endLine": 110,
+    "signature": "x, y, t_us, t0: int, T_us: int",
+    "calls": [
+      "int",
+      "m.sum"
+    ],
+    "description": "存活事件数：ROI 内且落在半开窗口 [t0, t0+T)（与硬件 ACCEPTED 口径一致）。"
+  },
+  {
+    "id": "graduation_project/model/gen_golden_from_events.py::gen_from_events",
+    "name": "gen_from_events",
+    "path": "graduation_project/model/gen_golden_from_events.py",
+    "line": 114,
+    "endLine": 235,
+    "signature": "events_path: str, out_dir: str, t0: int | None=None, T_us: int=10000, mode: str='tie_even', weight_mode: str='q12', ldr_bmp: str | None=None, layout: str='golden', aps_bgr: str | None=None, aps_stride: int=11520, aps_wh=(3840, 2160), resize3x3: bool=False",
+    "calls": [
+      "SystemExit",
+      "bool",
+      "cv2.imread",
+      "eio.read_records",
+      "eio.unpack_records",
+      "eio.write_records",
+      "f.write",
+      "int",
+      "json.dump",
+      "kept_count",
+      "len",
+      "list",
+      "np.fromfile",
+      "open",
+      "os.makedirs",
+      "os.path.basename",
+      "os.path.isfile",
+      "os.path.join",
+      "print",
+      "raw[:need].reshape",
+      "raw[:need].reshape(h, aps_stride)[:, :w * 3].reshape",
+      "ref.chw_to_hwc",
+      "ref.events_to_voxel_q12",
+      "ref.ldr_prepare",
+      "ref.quantize_int8",
+      "resize3x3_area",
+      "sha256",
+      "sorted",
+      "t_us.max",
+      "t_us.min",
+      "write_bin"
+    ],
+    "description": "生成 golden。\n\nlayout:\n  * ``\"golden\"``   —— `voxel_q12_hwc.bin` / `event_int8_hwc.bin` / `ldr_uint8_hwc.bin`\n                      （与 `model/gen_golden.py` 一致，供内部回归）\n  * ``\"delivery\"`` —— `golden_voxel.int32` / `golden_event.int8` / `ldr/frame0_ldr.rgb`\n                      （与 `docs/测试流程_软件侧_20261028.md` 的交付包布局一致）\n\naps_bgr: 4K APS 原始帧（3840×2160 BGR，stride 11520 B/行，共 24,883,200 B）。\n         给这个参数时用它生成 LDR；ldr_bmp 用于 1280×720 的 BMP，两者取其一。"
+  },
+  {
+    "id": "graduation_project/model/gen_golden_from_events.py::self_check",
+    "name": "self_check",
+    "path": "graduation_project/model/gen_golden_from_events.py",
+    "line": 239,
+    "endLine": 278,
+    "signature": "",
+    "calls": [
+      "bool",
+      "eio.pack_records",
+      "eio.synth_events",
+      "eio.write_records",
+      "gen_from_events",
+      "gg.gen",
+      "int",
+      "np.array_equal",
+      "np.fromfile",
+      "os.makedirs",
+      "os.path.join",
+      "print",
+      "t_us.min",
+      "tempfile.TemporaryDirectory"
+    ],
+    "description": "用合成数据跑一遍本脚本，与 gen_golden.py 的产物逐字节比对。\n\n这一步证明「本脚本的算法路径与既有 golden 完全一致」，\n之后换成你们的数据只需相信数据、不用怀疑算法。"
+  },
+  {
+    "id": "graduation_project/model/gen_golden_from_events.py::main",
+    "name": "main",
+    "path": "graduation_project/model/gen_golden_from_events.py",
+    "line": 282,
+    "endLine": 325,
+    "signature": "",
+    "calls": [
+      "ap.add_argument",
+      "ap.error",
+      "ap.parse_args",
+      "argparse.ArgumentParser",
+      "gen_from_events",
+      "m['files'].items",
+      "os.path.join",
+      "print",
+      "self_check"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/preprocess_ref.py::rint_div_half_even",
+    "name": "rint_div_half_even",
+    "path": "graduation_project/model/preprocess_ref.py",
+    "line": 25,
+    "endLine": 34,
+    "signature": "num, den: int",
+    "calls": [
+      "(sign * (q + inc)).astype",
+      "int",
+      "np.abs",
+      "np.asarray",
+      "np.divmod",
+      "np.where"
+    ],
+    "description": "向量化 ``round_half_even(num / den)``，den > 0，输入可为负。"
+  },
+  {
+    "id": "graduation_project/model/preprocess_ref.py::trunc_div",
+    "name": "trunc_div",
+    "path": "graduation_project/model/preprocess_ref.py",
+    "line": 37,
+    "endLine": 41,
+    "signature": "a, b: int",
+    "calls": [
+      "(sign * (np.abs(a) // int(b))).astype",
+      "int",
+      "np.abs",
+      "np.asarray",
+      "np.where"
+    ],
+    "description": "C 语义的向零截断除法（b > 0）。"
+  },
+  {
+    "id": "graduation_project/model/preprocess_ref.py::events_to_voxel_q12",
+    "name": "events_to_voxel_q12",
+    "path": "graduation_project/model/preprocess_ref.py",
+    "line": 45,
+    "endLine": 90,
+    "signature": "x, y, p01, t_us, t0: int, T_us: int, num_bins: int=NUM_BINS, hw=OUT_HW, roi=ROI_DEFAULT, weight_mode: str='q12'",
+    "calls": [
+      "(vox64 < INT32_MIN).any",
+      "(vox64 > INT32_MAX).any",
+      "ValueError",
+      "bool",
+      "float",
+      "int",
+      "np.add.at",
+      "np.asarray",
+      "np.clip",
+      "np.clip(vox64, INT32_MIN, INT32_MAX).astype",
+      "np.floor",
+      "np.floor(tn).astype",
+      "np.int64",
+      "np.rint",
+      "np.rint((tn - bin_l) * Q12).astype",
+      "np.where",
+      "np.zeros",
+      "rint_div_half_even",
+      "t_arr.astype",
+      "x[keep].astype",
+      "y[keep].astype"
+    ],
+    "description": "事件 → Q12 int32 体素（返回 CHW 视图 + 溢出标志）。\n\nweight_mode:\n  * ``\"q12\"``   —— 硬件口径：先把时间位置四舍五入到 Q12 再取节点与权重\n  * ``\"float\"`` —— 复刻 demo/events2voxel.py：``w_r = rint(frac * 4096)``\n两者的数值结果在绝大多数情况下相同（差异只在边界附近，见 docs/测试用例）。"
+  },
+  {
+    "id": "graduation_project/model/preprocess_ref.py::absmax",
+    "name": "absmax",
+    "path": "graduation_project/model/preprocess_ref.py",
+    "line": 94,
+    "endLine": 96,
+    "signature": "vox: np.ndarray",
+    "calls": [
+      "int",
+      "np.abs",
+      "np.abs(vox.astype(np.int64)).max",
+      "vox.astype"
+    ],
+    "description": "全局 absmax（int32 域，与硬件整数扫描一致）。"
+  },
+  {
+    "id": "graduation_project/model/preprocess_ref.py::quantize_int8",
+    "name": "quantize_int8",
+    "path": "graduation_project/model/preprocess_ref.py",
+    "line": 99,
+    "endLine": 117,
+    "signature": "vox: np.ndarray, mode: str='tie_even'",
+    "calls": [
+      "ValueError",
+      "absmax",
+      "np.clip",
+      "np.clip(q, -128, 127).astype",
+      "np.zeros",
+      "rint_div_half_even",
+      "trunc_div",
+      "vox.astype"
+    ],
+    "description": "Q12 int32 体素 → int8 量化码。\n\ntie_even: ``round_half_even(127 * V / M)``  （硬件默认，FLAGS.bit3 = 0）\nlegacy  : ``trunc(127 * V / M + 0.5)`` 向零截断（FLAGS.bit3 = 1，对负值有偏置）"
+  },
+  {
+    "id": "graduation_project/model/preprocess_ref.py::chw_to_hwc",
+    "name": "chw_to_hwc",
+    "path": "graduation_project/model/preprocess_ref.py",
+    "line": 120,
+    "endLine": 121,
+    "signature": "vox: np.ndarray",
+    "calls": [
+      "np.ascontiguousarray",
+      "np.transpose"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/preprocess_ref.py::ldr_prepare",
+    "name": "ldr_prepare",
+    "path": "graduation_project/model/preprocess_ref.py",
+    "line": 125,
+    "endLine": 132,
+    "signature": "rgb_hwc: np.ndarray, roi=ROI_DEFAULT, bgr_in: bool=True",
+    "calls": [
+      "crop.astype",
+      "np.asarray",
+      "np.ascontiguousarray"
+    ],
+    "description": "APS 帧 → LDR 张量（无 gamma，仅中心 ROI 裁剪 + 颜色顺序重排 + uint8）。"
+  },
+  {
+    "id": "graduation_project/model/preprocess_ref.py::preprocess_one_window",
+    "name": "preprocess_one_window",
+    "path": "graduation_project/model/preprocess_ref.py",
+    "line": 136,
+    "endLine": 143,
+    "signature": "records, t0: int, T_us: int, mode: str='tie_even', weight_mode: str='q12'",
+    "calls": [
+      "events_to_voxel_q12",
+      "quantize_int8",
+      "unpack_records"
+    ],
+    "description": "(N,) Event2D 记录 → (voxel CHW int32, event int8 CHW, M, sat)。"
+  },
+  {
+    "id": "graduation_project/model/regression.py::_ev",
+    "name": "_ev",
+    "path": "graduation_project/model/regression.py",
+    "line": 28,
+    "endLine": 30,
+    "signature": "x, y, p01, t_us",
+    "calls": [
+      "np.asarray"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/regression.py::case_empty",
+    "name": "case_empty",
+    "path": "graduation_project/model/regression.py",
+    "line": 33,
+    "endLine": 38,
+    "signature": "",
+    "calls": [
+      "_ev",
+      "ev8.any",
+      "int",
+      "ref.events_to_voxel_q12",
+      "ref.quantize_int8",
+      "vox.any"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/regression.py::case_single",
+    "name": "case_single",
+    "path": "graduation_project/model/regression.py",
+    "line": 41,
+    "endLine": 47,
+    "signature": "",
+    "calls": [
+      "_ev",
+      "int",
+      "np.array_equal",
+      "np.count_nonzero",
+      "np.zeros",
+      "ref.events_to_voxel_q12"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/regression.py::case_u_integer",
+    "name": "case_u_integer",
+    "path": "graduation_project/model/regression.py",
+    "line": 50,
+    "endLine": 55,
+    "signature": "",
+    "calls": [
+      "_ev",
+      "int",
+      "ref.events_to_voxel_q12"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/regression.py::case_u_last_node",
+    "name": "case_u_last_node",
+    "path": "graduation_project/model/regression.py",
+    "line": 58,
+    "endLine": 64,
+    "signature": "",
+    "calls": [
+      "_ev",
+      "int",
+      "ref.events_to_voxel_q12",
+      "vox[:, 40, 60].sum"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/regression.py::case_saturate",
+    "name": "case_saturate",
+    "path": "graduation_project/model/regression.py",
+    "line": 67,
+    "endLine": 77,
+    "signature": "",
+    "calls": [
+      "int",
+      "np.full",
+      "np.ones",
+      "ref.events_to_voxel_q12"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/regression.py::case_accum",
+    "name": "case_accum",
+    "path": "graduation_project/model/regression.py",
+    "line": 80,
+    "endLine": 87,
+    "signature": "",
+    "calls": [
+      "int",
+      "np.full",
+      "np.ones",
+      "ref.events_to_voxel_q12"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/regression.py::case_rounding_switch",
+    "name": "case_rounding_switch",
+    "path": "graduation_project/model/regression.py",
+    "line": 90,
+    "endLine": 99,
+    "signature": "",
+    "calls": [
+      "(a != b).sum",
+      "int",
+      "ref.events_to_voxel_q12",
+      "ref.quantize_int8",
+      "synth_events",
+      "t.min"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/regression.py::case_weight_modes",
+    "name": "case_weight_modes",
+    "path": "graduation_project/model/regression.py",
+    "line": 102,
+    "endLine": 112,
+    "signature": "",
+    "calls": [
+      "(vq != vf).sum",
+      "int",
+      "ref.events_to_voxel_q12",
+      "synth_events",
+      "t.min"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/regression.py::case_design_point_t10",
+    "name": "case_design_point_t10",
+    "path": "graduation_project/model/regression.py",
+    "line": 115,
+    "endLine": 120,
+    "signature": "",
+    "calls": [
+      "_ev",
+      "int",
+      "np.count_nonzero",
+      "ref.events_to_voxel_q12"
+    ],
+    "description": "设计点基线：T 默认 10000 µs（合法 5000 / 10000）下的权重分配。"
+  },
+  {
+    "id": "graduation_project/model/regression.py::main",
+    "name": "main",
+    "path": "graduation_project/model/regression.py",
+    "line": 123,
+    "endLine": 145,
+    "signature": "",
+    "calls": [
+      "bool",
+      "fn",
+      "int",
+      "len",
+      "print"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/window_slicer.py::slice_windows",
+    "name": "slice_windows",
+    "path": "graduation_project/model/window_slicer.py",
+    "line": 32,
+    "endLine": 46,
+    "signature": "t_us, boundaries=None, T_us: int | None=None, t0: int | None=None, n_windows: int | None=None, mode: str='trigger'",
+    "calls": [
+      "ValueError",
+      "eio.slice_by_grid",
+      "eio.slice_by_trigger",
+      "int",
+      "np.asarray"
+    ],
+    "description": "返回 [(start_index, count), ...]（半开区间 [t_start, t_end)）。\n\nmode=\"trigger\": 给定 boundaries（trigger 时刻列表），窗口为相邻两个沿之间\nmode=\"grid\"   : 给定 t0/T_us/n_windows，窗口为 [t0+kT, t0+(k+1)T)"
+  },
+  {
+    "id": "graduation_project/model/window_slicer.py::to_byte_addr",
+    "name": "to_byte_addr",
+    "path": "graduation_project/model/window_slicer.py",
+    "line": 49,
+    "endLine": 51,
+    "signature": "slices, base_addr: int=0",
+    "calls": [
+      "int"
+    ],
+    "description": "[(start,count)] → [(byte_addr, count)]，便于直接写寄存器。"
+  },
+  {
+    "id": "graduation_project/model/window_slicer.py::ip_side_filter",
+    "name": "ip_side_filter",
+    "path": "graduation_project/model/window_slicer.py",
+    "line": 55,
+    "endLine": 67,
+    "signature": "t_us, start_index: int, rec_count: int, t0: int, T_us: int, tail_records: int=0",
+    "calls": [
+      "len",
+      "min",
+      "np.arange",
+      "np.asarray"
+    ],
+    "description": "模拟 IP：顺序读 rec_count(+对齐余量) 条 → 逐条时间戳过滤。\n\n返回被保留的全局索引数组。"
+  },
+  {
+    "id": "graduation_project/model/window_slicer.py::apply_slices",
+    "name": "apply_slices",
+    "path": "graduation_project/model/window_slicer.py",
+    "line": 70,
+    "endLine": 76,
+    "signature": "t_us, slices",
+    "calls": [
+      "len",
+      "min",
+      "np.arange",
+      "np.asarray",
+      "out.append"
+    ],
+    "description": "按 (start,count) 直接取段（不做时间过滤）。"
+  },
+  {
+    "id": "graduation_project/model/window_slicer.py::_mk_events",
+    "name": "_mk_events",
+    "path": "graduation_project/model/window_slicer.py",
+    "line": 80,
+    "endLine": 95,
+    "signature": "n, seed=0, T_us=5000, dup_us=0",
+    "calls": [
+      "int",
+      "len",
+      "min",
+      "np.arange",
+      "np.random.default_rng",
+      "np.sort",
+      "np.sort(rng.integers(0, T_us, n)).astype",
+      "pick.sum",
+      "rng.choice",
+      "rng.integers",
+      "rng.integers(0, 1280, n).astype",
+      "rng.integers(0, 2, n).astype",
+      "rng.integers(0, 720, n).astype",
+      "rng.random"
+    ],
+    "description": "构造测试事件；dup_us>0 时在若干时刻制造同一微秒多事件。"
+  },
+  {
+    "id": "graduation_project/model/window_slicer.py::selftest",
+    "name": "selftest",
+    "path": "graduation_project/model/window_slicer.py",
+    "line": 98,
+    "endLine": 182,
+    "signature": "verbose: bool=True",
+    "calls": [
+      "_mk_events",
+      "covered.sort",
+      "eio.check_ordered",
+      "int",
+      "ip_side_filter",
+      "len",
+      "list",
+      "msgs.append",
+      "np.arange",
+      "np.array",
+      "np.array_equal",
+      "np.concatenate",
+      "np.intersect1d",
+      "np.nonzero",
+      "np.setdiff1d",
+      "np.sort",
+      "print",
+      "range",
+      "slice_windows",
+      "t.copy",
+      "t.min"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/model/window_slicer.py::_main",
+    "name": "_main",
+    "path": "graduation_project/model/window_slicer.py",
+    "line": 185,
+    "endLine": 193,
+    "signature": "",
+    "calls": [
+      "ap.add_argument",
+      "ap.parse_args",
+      "argparse.ArgumentParser",
+      "print",
+      "selftest"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/references/requirements/预处理流程说明/events2voxel.py::events_to_voxel_grid",
+    "name": "events_to_voxel_grid",
+    "path": "graduation_project/references/requirements/预处理流程说明/events2voxel.py",
+    "line": 4,
+    "endLine": 139,
+    "signature": "events, height, width, time_window_us, start_time_us=None, num_bins=5",
+    "calls": [
+      "events_window[:, 0].astype",
+      "events_window[:, 1].astype",
+      "events_window[:, 2].astype",
+      "events_window[:, 3].astype",
+      "len",
+      "np.add.at",
+      "np.all",
+      "np.floor",
+      "np.floor(t_norm).astype",
+      "np.zeros"
+    ],
+    "description": "将事件流转换为按时间线性插值的Voxel Grid。\n\nParameters\n----------\nevents : np.ndarray\n    shape = [N, 4]\n    每一行为：\n        [x, y, t, p]\n\n    x, y : 像素坐标\n    t    : 时间戳，单位 us\n    p    : 极性，可以是 {0, 1} 或 {-1, +1}\n\nheight : int\n    图像高度 H\n\nwidth : int\n    图像宽度 W\n\ntime_window_us : int or float\n    时间窗长度，单位 us\n    例如：\n        50000 -> 50 ms\n        10000 -> 10 ms\n\nstart_time_us : int or float, optional\n    当前窗口起始时间。\n    如果为 None，则使用 events 中第一个事件的时间戳。\n\nnum_bins : int\n    时间通道数，默认 5。\n\nReturns\n-------\nvoxel : np.ndarray\n    shape = [num_bins, H, W]\n    默认即 [5, H, W]"
+  },
+  {
+    "id": "graduation_project/tools/_chk_tmp.py::dump",
+    "name": "dump",
+    "path": "graduation_project/tools/_chk_tmp.py",
+    "line": 2,
+    "endLine": 6,
+    "signature": "p, n",
+    "calls": [
+      "len",
+      "max",
+      "min",
+      "open",
+      "open(p, 'rb').read",
+      "print",
+      "range",
+      "struct.unpack_from"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/add_wr_counters3.py::edit",
+    "name": "edit",
+    "path": "graduation_project/tools/add_wr_counters3.py",
+    "line": 3,
+    "endLine": 20,
+    "signature": "path, rules",
+    "calls": [
+      "'\\n'.join",
+      "L.insert",
+      "L[hit].lstrip",
+      "L[hit].replace",
+      "enumerate",
+      "io.open",
+      "io.open(path, 'w', encoding='utf-8', newline='\\n').write",
+      "io.open(path, encoding='utf-8').read",
+      "io.open(path, encoding='utf-8').read().split",
+      "len",
+      "print"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/bin2hex_mem.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/bin2hex_mem.py",
+    "line": 28,
+    "endLine": 63,
+    "signature": "",
+    "calls": [
+      "'\\n'.join",
+      "ap.add_argument",
+      "ap.parse_args",
+      "argparse.ArgumentParser",
+      "f.read",
+      "f.write",
+      "int.from_bytes",
+      "len",
+      "lines.append",
+      "open",
+      "os.path.getsize",
+      "print",
+      "range"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/check_delivery_event.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/check_delivery_event.py",
+    "line": 21,
+    "endLine": 72,
+    "signature": "",
+    "calls": [
+      "(vhwc.astype(np.float32) / np.float32(M_f)).astype",
+      "SystemExit",
+      "ap.add_argument",
+      "ap.parse_args",
+      "argparse.ArgumentParser",
+      "d.sum",
+      "float",
+      "gold.view",
+      "gold.view(np.int8).reshape",
+      "int",
+      "np.abs",
+      "np.abs(vhwc).max",
+      "np.abs(vq).max",
+      "np.argwhere",
+      "np.clip",
+      "np.clip(np.rint(vhwc / M_f * 127.0), -127, 127).astype",
+      "np.clip(np.rint(vq.astype(np.float64) / float(M_q) * 127.0), -127, 127).astype",
+      "np.clip(np.trunc(x3), -128, 127).astype",
+      "np.float32",
+      "np.float64",
+      "np.fromfile",
+      "np.load",
+      "np.rint",
+      "np.rint(vhwc * 4096.0).astype",
+      "np.transpose",
+      "np.trunc",
+      "os.path.join",
+      "print",
+      "v.max",
+      "v.min",
+      "vhwc.astype",
+      "vq.astype",
+      "xn.astype"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/check_kq_equiv.py::ref_quant",
+    "name": "ref_quant",
+    "path": "graduation_project/tools/check_kq_equiv.py",
+    "line": 33,
+    "endLine": 48,
+    "signature": "V, M, legacy",
+    "calls": [
+      "((two > M) | (two == M) & (q % 2 == 1)).astype",
+      "np.abs",
+      "np.asarray",
+      "np.clip",
+      "np.where"
+    ],
+    "description": "round_half_even(127V/M) / legacy trunc(127V/M + 0.5) 向零 —— 与 RTL 精确路径同口径"
+  },
+  {
+    "id": "graduation_project/tools/check_kq_equiv.py::rtl_quant",
+    "name": "rtl_quant",
+    "path": "graduation_project/tools/check_kq_equiv.py",
+    "line": 51,
+    "endLine": 70,
+    "signature": "V, M, legacy",
+    "calls": [
+      "((r2 > M) | (r2 == M) & (qf % 2 == 1)).astype",
+      "(r2 < M).astype",
+      "(r2 >= M).astype",
+      "corr.astype",
+      "np.abs",
+      "np.asarray",
+      "np.clip",
+      "np.where"
+    ],
+    "description": "quant_core 现实现：K=floor(2^38/M) 倒数乘法 + 一次余数校正 + 精确舍入"
+  },
+  {
+    "id": "graduation_project/tools/check_kq_equiv.py::ref_q12",
+    "name": "ref_q12",
+    "path": "graduation_project/tools/check_kq_equiv.py",
+    "line": 73,
+    "endLine": 79,
+    "signature": "dt, T",
+    "calls": [
+      "((two > T) | (two == T) & (q % 2 == 1)).astype",
+      "np.asarray"
+    ],
+    "description": "round_half_even(dt*16384/T)"
+  },
+  {
+    "id": "graduation_project/tools/check_kq_equiv.py::rtl_q12",
+    "name": "rtl_q12",
+    "path": "graduation_project/tools/check_kq_equiv.py",
+    "line": 82,
+    "endLine": 85,
+    "signature": "dt, T",
+    "calls": [
+      "np.asarray"
+    ],
+    "description": "q12_weight 现实现：K_Q 常量倒数乘法（B=28）"
+  },
+  {
+    "id": "graduation_project/tools/check_kq_equiv.py::_cmp",
+    "name": "_cmp",
+    "path": "graduation_project/tools/check_kq_equiv.py",
+    "line": 89,
+    "endLine": 94,
+    "signature": "V, M, s",
+    "calls": [
+      "d.max",
+      "int",
+      "max",
+      "np.abs",
+      "np.count_nonzero",
+      "ref_quant",
+      "rtl_quant"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/check_kq_equiv.py::check_M",
+    "name": "check_M",
+    "path": "graduation_project/tools/check_kq_equiv.py",
+    "line": 97,
+    "endLine": 116,
+    "signature": "M",
+    "calls": [
+      "_cmp",
+      "min",
+      "np.arange",
+      "np.concatenate",
+      "np.random.default_rng",
+      "np.unique",
+      "np.unique(cand[:, None] + np.arange(-3, 4, dtype=np.int64)[None, :]).ravel",
+      "range",
+      "rng.integers"
+    ],
+    "description": "|V| ≤ 5e7 全枚举；更大的 M 用\"舍入边界候选 + 随机采样\"（穷举 4 G 点没必要）"
+  },
+  {
+    "id": "graduation_project/tools/check_kq_equiv.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/check_kq_equiv.py",
+    "line": 119,
+    "endLine": 151,
+    "signature": "",
+    "calls": [
+      "check_M",
+      "int",
+      "len",
+      "np.abs",
+      "np.abs(V).max",
+      "np.arange",
+      "np.count_nonzero",
+      "np.fromfile",
+      "np.fromfile(int8, dtype=np.int8).astype",
+      "np.fromfile(voxel, dtype=np.int32).astype",
+      "print",
+      "ref_q12",
+      "ref_quant",
+      "rtl_q12",
+      "rtl_quant",
+      "s.get"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/check_real_quant.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/check_real_quant.py",
+    "line": 42,
+    "endLine": 72,
+    "signature": "",
+    "calls": [
+      "(npy / np.float32(M)).transpose",
+      "bool",
+      "int",
+      "max",
+      "np.abs",
+      "np.abs(npy).max",
+      "np.abs(v32).max",
+      "np.array_equal",
+      "np.ascontiguousarray",
+      "np.clip",
+      "np.clip(np.trunc(hwc / EVENT_SCALE + np.float32(0.5)), -128, 127).astype",
+      "np.clip(np.trunc(v32 * 127.0 / M32 + 0.5), -128, 127).astype",
+      "np.count_nonzero",
+      "np.float32",
+      "np.fromfile",
+      "np.load",
+      "np.rint",
+      "np.rint(hwc * np.float32(S)).astype",
+      "np.trunc",
+      "os.path.join",
+      "print",
+      "q.ravel",
+      "range",
+      "ref2.ravel",
+      "str"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/check_resize_4k.py::rule",
+    "name": "rule",
+    "path": "graduation_project/tools/check_resize_4k.py",
+    "line": 8,
+    "endLine": 11,
+    "signature": "r, c",
+    "calls": [
+      "blk.sum"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/check_resize_rounding.py::r_floor",
+    "name": "r_floor",
+    "path": "graduation_project/tools/check_resize_rounding.py",
+    "line": 10,
+    "endLine": 10,
+    "signature": "s",
+    "calls": [],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/check_resize_rounding.py::r_round",
+    "name": "r_round",
+    "path": "graduation_project/tools/check_resize_rounding.py",
+    "line": 11,
+    "endLine": 11,
+    "signature": "s",
+    "calls": [],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/check_resize_rounding.py::r_ceil",
+    "name": "r_ceil",
+    "path": "graduation_project/tools/check_resize_rounding.py",
+    "line": 12,
+    "endLine": 12,
+    "signature": "s",
+    "calls": [],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/check_resize_rounding.py::opencv_2pass",
+    "name": "opencv_2pass",
+    "path": "graduation_project/tools/check_resize_rounding.py",
+    "line": 14,
+    "endLine": 24,
+    "signature": "y, x, ch",
+    "calls": [
+      "hs.append",
+      "range",
+      "sum"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/cmp_slice_vs_full.py::rec",
+    "name": "rec",
+    "path": "graduation_project/tools/cmp_slice_vs_full.py",
+    "line": 6,
+    "endLine": 7,
+    "signature": "b, i",
+    "calls": [
+      "struct.unpack_from"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/doc_sync_v2.py::rd",
+    "name": "rd",
+    "path": "graduation_project/tools/doc_sync_v2.py",
+    "line": 19,
+    "endLine": 20,
+    "signature": "p",
+    "calls": [
+      "io.open",
+      "io.open(os.path.join(ROOT, p), encoding='utf-8').read",
+      "os.path.join"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/doc_sync_v2.py::wr",
+    "name": "wr",
+    "path": "graduation_project/tools/doc_sync_v2.py",
+    "line": 23,
+    "endLine": 24,
+    "signature": "p, s",
+    "calls": [
+      "io.open",
+      "io.open(os.path.join(ROOT, p), 'w', encoding='utf-8').write",
+      "os.path.join"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/doc_sync_v2.py::rep",
+    "name": "rep",
+    "path": "graduation_project/tools/doc_sync_v2.py",
+    "line": 27,
+    "endLine": 37,
+    "signature": "path, pairs",
+    "calls": [
+      "len",
+      "miss.append",
+      "print",
+      "rd",
+      "s.replace",
+      "wr"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/draw_arch.py::box",
+    "name": "box",
+    "path": "graduation_project/tools/draw_arch.py",
+    "line": 14,
+    "endLine": 19,
+    "signature": "x, y, w, h, title, sub='', fc='#e8eaf6', ec='#3949ab', fs=11",
+    "calls": [
+      "FancyBboxPatch",
+      "ax.add_patch",
+      "ax.text"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/draw_arch.py::ddr",
+    "name": "ddr",
+    "path": "graduation_project/tools/draw_arch.py",
+    "line": 21,
+    "endLine": 25,
+    "signature": "x, y, w, h, title, sub",
+    "calls": [
+      "FancyBboxPatch",
+      "ax.add_patch",
+      "ax.text"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/draw_arch.py::arrow",
+    "name": "arrow",
+    "path": "graduation_project/tools/draw_arch.py",
+    "line": 27,
+    "endLine": 32,
+    "signature": "p1, p2, txt='', color='#455a64', style='-|>', rad=0.0, fs=8.4",
+    "calls": [
+      "FancyArrowPatch",
+      "ax.add_patch",
+      "ax.text"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/extract_svg_page.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/extract_svg_page.py",
+    "line": 18,
+    "endLine": 55,
+    "signature": "",
+    "calls": [
+      "'\\n'.join",
+      "len",
+      "max",
+      "open",
+      "open(html_path, 'w', encoding='utf-8').write",
+      "open(src, 'r', encoding='utf-8', errors='ignore').read",
+      "open(svg_path, 'w', encoding='utf-8').write",
+      "os.path.basename",
+      "os.path.join",
+      "print",
+      "re.findall"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_acceptance.py::esc",
+    "name": "esc",
+    "path": "graduation_project/tools/gen_acceptance.py",
+    "line": 241,
+    "endLine": 242,
+    "signature": "s",
+    "calls": [
+      "s.replace",
+      "s.replace('&', '&amp;').replace",
+      "s.replace('&', '&amp;').replace('<', '&lt;').replace"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_acceptance.py::svg_boxes",
+    "name": "svg_boxes",
+    "path": "graduation_project/tools/gen_acceptance.py",
+    "line": 245,
+    "endLine": 255,
+    "signature": "",
+    "calls": [
+      "'\\n'.join",
+      "CLS_COLOR.get",
+      "enumerate",
+      "esc",
+      "out.append"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_acceptance.py::svg_edges",
+    "name": "svg_edges",
+    "path": "graduation_project/tools/gen_acceptance.py",
+    "line": 258,
+    "endLine": 276,
+    "signature": "",
+    "calls": [
+      "'\\n'.join",
+      "esc",
+      "out.append"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_acceptance.py::svg",
+    "name": "svg",
+    "path": "graduation_project/tools/gen_acceptance.py",
+    "line": 279,
+    "endLine": 286,
+    "signature": "",
+    "calls": [
+      "'\\n'.join",
+      "esc",
+      "parts.append",
+      "svg_boxes",
+      "svg_edges"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_acceptance.py::legend_html",
+    "name": "legend_html",
+    "path": "graduation_project/tools/gen_acceptance.py",
+    "line": 289,
+    "endLine": 291,
+    "signature": "",
+    "calls": [
+      "''.join",
+      "esc"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_acceptance.py::tables",
+    "name": "tables",
+    "path": "graduation_project/tools/gen_acceptance.py",
+    "line": 294,
+    "endLine": 322,
+    "signature": "",
+    "calls": [
+      "''.join",
+      "'<tr><td class=\"k\">{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td class=\"{}\">{}</td></tr>'.format",
+      "esc"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_acceptance.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/gen_acceptance.py",
+    "line": 325,
+    "endLine": 364,
+    "signature": "",
+    "calls": [
+      "''.join",
+      "esc",
+      "f.write",
+      "legend_html",
+      "len",
+      "open",
+      "os.makedirs",
+      "os.path.dirname",
+      "print",
+      "svg",
+      "tables"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_ai_dev_ppt.py::new_slide",
+    "name": "new_slide",
+    "path": "graduation_project/tools/gen_ai_dev_ppt.py",
+    "line": 21,
+    "endLine": 27,
+    "signature": "",
+    "calls": [
+      "bg.fill.solid",
+      "bg.line.fill.background",
+      "prs.slides.add_slide",
+      "s.shapes.add_shape"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_ai_dev_ppt.py::txt",
+    "name": "txt",
+    "path": "graduation_project/tools/gen_ai_dev_ppt.py",
+    "line": 30,
+    "endLine": 44,
+    "signature": "s, l, t, w, h, text, size=18, color=FG, bold=False, align=PP_ALIGN.LEFT, line_spacing=1.25",
+    "calls": [
+      "Inches",
+      "Pt",
+      "enumerate",
+      "p.add_run",
+      "s.shapes.add_textbox",
+      "text.split",
+      "tf.add_paragraph"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_ai_dev_ppt.py::title_bar",
+    "name": "title_bar",
+    "path": "graduation_project/tools/gen_ai_dev_ppt.py",
+    "line": 47,
+    "endLine": 56,
+    "signature": "s, title, sub=''",
+    "calls": [
+      "Inches",
+      "acc.fill.solid",
+      "acc.line.fill.background",
+      "bar.fill.solid",
+      "bar.line.fill.background",
+      "s.shapes.add_shape",
+      "txt"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_ai_dev_ppt.py::bullets",
+    "name": "bullets",
+    "path": "graduation_project/tools/gen_ai_dev_ppt.py",
+    "line": 59,
+    "endLine": 68,
+    "signature": "s, l, t, w, items, size=15, gap=0.52",
+    "calls": [
+      "txt"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_ai_dev_ppt.py::cards",
+    "name": "cards",
+    "path": "graduation_project/tools/gen_ai_dev_ppt.py",
+    "line": 71,
+    "endLine": 87,
+    "signature": "s, items, top=1.7, height=4.6, cols=0",
+    "calls": [
+      "Inches",
+      "Pt",
+      "card.fill.solid",
+      "divmod",
+      "enumerate",
+      "len",
+      "s.shapes.add_shape",
+      "txt"
+    ],
+    "description": "items: [(标题, 内容, 颜色)]"
+  },
+  {
+    "id": "graduation_project/tools/gen_if_map.py::parse_ports",
+    "name": "parse_ports",
+    "path": "graduation_project/tools/gen_if_map.py",
+    "line": 97,
+    "endLine": 111,
+    "signature": "path",
+    "calls": [
+      "m.group",
+      "m.group(1).splitlines",
+      "mm.group",
+      "open",
+      "open(path, encoding='utf-8', errors='replace').read",
+      "out.append",
+      "re.findall",
+      "re.match",
+      "re.search",
+      "re.sub",
+      "rest.split"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_if_map.py::group_of",
+    "name": "group_of",
+    "path": "graduation_project/tools/gen_if_map.py",
+    "line": 114,
+    "endLine": 118,
+    "signature": "name",
+    "calls": [
+      "re.search"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_if_map.py::build",
+    "name": "build",
+    "path": "graduation_project/tools/gen_if_map.py",
+    "line": 121,
+    "endLine": 150,
+    "signature": "",
+    "calls": [
+      "''.join",
+      "'、'.join",
+      "REL_OVERRIDE.get",
+      "ROLE.get",
+      "buckets.items",
+      "buckets.setdefault",
+      "buckets.setdefault(g, []).append",
+      "cards.append",
+      "group_of",
+      "html.escape",
+      "len",
+      "os.path.exists",
+      "os.path.join",
+      "parse_ports",
+      "rows.append",
+      "sorted"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_if_map.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/gen_if_map.py",
+    "line": 181,
+    "endLine": 196,
+    "signature": "",
+    "calls": [
+      "''.join",
+      "build",
+      "f.write",
+      "len",
+      "open",
+      "os.makedirs",
+      "os.path.dirname",
+      "print"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_if_spec.py::_strip_block_comments",
+    "name": "_strip_block_comments",
+    "path": "graduation_project/tools/gen_if_spec.py",
+    "line": 43,
+    "endLine": 44,
+    "signature": "txt: str",
+    "calls": [
+      "re.sub"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_if_spec.py::parse_ports",
+    "name": "parse_ports",
+    "path": "graduation_project/tools/gen_if_spec.py",
+    "line": 47,
+    "endLine": 66,
+    "signature": "path: str",
+    "calls": [
+      "_strip_block_comments",
+      "m.group",
+      "m.group(1).splitlines",
+      "mm.group",
+      "note.strip",
+      "open",
+      "open(path, encoding='utf-8', errors='replace').read",
+      "ports.append",
+      "re.findall",
+      "re.match",
+      "re.search",
+      "rest.split",
+      "width.group"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_if_spec.py::parse_instances",
+    "name": "parse_instances",
+    "path": "graduation_project/tools/gen_if_spec.py",
+    "line": 69,
+    "endLine": 73,
+    "signature": "path: str",
+    "calls": [
+      "_strip_block_comments",
+      "open",
+      "open(path, encoding='utf-8', errors='replace').read",
+      "re.findall"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_if_spec.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/gen_if_spec.py",
+    "line": 76,
+    "endLine": 141,
+    "signature": "",
+    "calls": [
+      "'\\n'.join",
+      "'、'.join",
+      "DIROF.get",
+      "ROLE.get",
+      "f.write",
+      "len",
+      "lines.append",
+      "meta.values",
+      "open",
+      "open(p, encoding='utf-8', errors='replace').readlines",
+      "os.path.exists",
+      "os.path.join",
+      "parse_instances",
+      "parse_ports",
+      "print",
+      "sum"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_perf_page.py::parse_vcd",
+    "name": "parse_vcd",
+    "path": "graduation_project/tools/gen_perf_page.py",
+    "line": 35,
+    "endLine": 107,
+    "signature": "path, wanted, t0, t1",
+    "calls": [
+      "'.'.join",
+      "SCOPE_RE.match",
+      "TIME_RE.match",
+      "TOK_RE.findall",
+      "VAR_RE.match",
+      "int",
+      "len",
+      "line.startswith",
+      "m.group",
+      "open",
+      "paths.get",
+      "raw.lower",
+      "res[k]['s'].append",
+      "res[pick[vid]]['s'].append",
+      "sel.get",
+      "sel.items",
+      "stack.append",
+      "stack.pop",
+      "state.get"
+    ],
+    "description": "抽取 wanted 里的信号（同名取「路径最浅」的那个），返回 {name: {w, path, s:[(t, v)]}}。\n\n样本约定：若窗口内有变化，首个样本是 (t0, 变化前的值)；无变化则 [(t0, 值)]；值未知为 None。"
+  },
+  {
+    "id": "graduation_project/tools/gen_perf_page.py::xmap",
+    "name": "xmap",
+    "path": "graduation_project/tools/gen_perf_page.py",
+    "line": 120,
+    "endLine": 121,
+    "signature": "t, t0, t1, x0, w",
+    "calls": [
+      "float"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_perf_page.py::hexlabel",
+    "name": "hexlabel",
+    "path": "graduation_project/tools/gen_perf_page.py",
+    "line": 124,
+    "endLine": 128,
+    "signature": "v, width",
+    "calls": [
+      "format",
+      "len"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_perf_page.py::render_wave",
+    "name": "render_wave",
+    "path": "graduation_project/tools/gen_perf_page.py",
+    "line": 131,
+    "endLine": 201,
+    "signature": "title, sub, sig, t0, t1, x0=252, w=1230, name_w=240, ann=None",
+    "calls": [
+      "' '.join",
+      "'\\n'.join",
+      "GROUPS_CLR.get",
+      "enumerate",
+      "float",
+      "g.replace",
+      "grid.append",
+      "hexlabel",
+      "int",
+      "max",
+      "path.append",
+      "range",
+      "res_all.get",
+      "rows.append",
+      "segs.append",
+      "str",
+      "xmap",
+      "yy"
+    ],
+    "description": "sig: [(组名, 信号名, 通道类型 'bit'|'bus'), ...]；ann: [(t_ps, 文本), ...]"
+  },
+  {
+    "id": "graduation_project/tools/gen_perf_page.py::load_window",
+    "name": "load_window",
+    "path": "graduation_project/tools/gen_perf_page.py",
+    "line": 207,
+    "endLine": 214,
+    "signature": "vcd, wanted, t0_us, t1_us",
+    "calls": [
+      "int",
+      "len",
+      "os.path.join",
+      "parse_vcd",
+      "print",
+      "res_all.values",
+      "set",
+      "sum"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_perf_page.py::ms",
+    "name": "ms",
+    "path": "graduation_project/tools/gen_perf_page.py",
+    "line": 227,
+    "endLine": 228,
+    "signature": "c",
+    "calls": [],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_perf_page.py::gantt_svg",
+    "name": "gantt_svg",
+    "path": "graduation_project/tools/gen_perf_page.py",
+    "line": 231,
+    "endLine": 259,
+    "signature": "",
+    "calls": [
+      "'\\n'.join",
+      "float",
+      "ms",
+      "range",
+      "rows.append"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_perf_page.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/gen_perf_page.py",
+    "line": 301,
+    "endLine": 413,
+    "signature": "",
+    "calls": [
+      "f.write",
+      "gantt_svg",
+      "int",
+      "len",
+      "load_window",
+      "ms",
+      "open",
+      "os.makedirs",
+      "os.path.dirname",
+      "print",
+      "render_wave"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_q12_golden.py::load_events",
+    "name": "load_events",
+    "path": "graduation_project/tools/gen_q12_golden.py",
+    "line": 15,
+    "endLine": 23,
+    "signature": "path",
+    "calls": [
+      "a[:, 0].astype",
+      "a[:, 1].astype",
+      "a[:, 2].astype",
+      "a[:, 3].astype",
+      "a[:, 4].astype",
+      "a[:, 8:].copy",
+      "a[:, 8:].copy().view",
+      "a[:, 8:].copy().view(np.uint64).ravel",
+      "a[:, 8:].copy().view(np.uint64).ravel().astype",
+      "len",
+      "np.frombuffer",
+      "np.frombuffer(raw, dtype=np.uint8).reshape",
+      "open",
+      "open(path, 'rb').read"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_q12_golden.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/gen_q12_golden.py",
+    "line": 26,
+    "endLine": 83,
+    "signature": "",
+    "calls": [
+      "(i8 != 0).sum",
+      "(t - a.t0).astype",
+      "(u & 4095).astype",
+      "(u >> 12).astype",
+      "(vox != 0).sum",
+      "a.roi.split",
+      "ap.add_argument",
+      "ap.parse_args",
+      "argparse.ArgumentParser",
+      "i8.tofile",
+      "int",
+      "len",
+      "load_events",
+      "np.abs",
+      "np.abs(vox.astype(np.int64)).max",
+      "np.add.at",
+      "np.clip",
+      "np.clip(q, -128, 127).astype",
+      "np.clip(vox, -2 ** 31, 2 ** 31 - 1).astype",
+      "np.clip(vox, -2 ** 31, 2 ** 31 - 1).astype(np.int32).reshape",
+      "np.divmod",
+      "np.where",
+      "np.where(p != 0, 1, -1).astype",
+      "np.zeros",
+      "os.makedirs",
+      "os.path.basename",
+      "os.path.getsize",
+      "os.path.join",
+      "print",
+      "vox.astype",
+      "vox.tofile"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_real_quant_case.py::locate_package",
+    "name": "locate_package",
+    "path": "graduation_project/tools/gen_real_quant_case.py",
+    "line": 33,
+    "endLine": 39,
+    "signature": "",
+    "calls": [
+      "SystemExit",
+      "glob.glob",
+      "hits[0].replace",
+      "os.path.dirname",
+      "os.path.join",
+      "p.rfind"
+    ],
+    "description": "用通配符定位交付包，避免源码出现非 ASCII 目录名。"
+  },
+  {
+    "id": "graduation_project/tools/gen_real_quant_case.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/gen_real_quant_case.py",
+    "line": 42,
+    "endLine": 107,
+    "signature": "",
+    "calls": [
+      "(npy / np.float32(M)).transpose",
+      "M32.bit_length",
+      "all",
+      "float",
+      "int",
+      "int(M32).bit_length",
+      "json.dump",
+      "locate_package",
+      "np.abs",
+      "np.abs(npy).max",
+      "np.abs(v32).max",
+      "np.ascontiguousarray",
+      "np.clip",
+      "np.clip(q, -128, 127).astype",
+      "np.count_nonzero",
+      "np.float32",
+      "np.fromfile",
+      "np.load",
+      "np.rint",
+      "np.rint(hwc_norm * np.float32(S)).astype",
+      "np.trunc",
+      "np.trunc((num * 2 + M32) / (2 * M32)).astype",
+      "open",
+      "os.makedirs",
+      "os.path.basename",
+      "os.path.join",
+      "print",
+      "q.ravel",
+      "range",
+      "rows.append",
+      "shutil.copyfile",
+      "v32.astype",
+      "v32.tofile"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_retro_ppt.py::slide",
+    "name": "slide",
+    "path": "graduation_project/tools/gen_retro_ppt.py",
+    "line": 21,
+    "endLine": 26,
+    "signature": "",
+    "calls": [
+      "bg.fill.solid",
+      "bg.line.fill.background",
+      "prs.slides.add_slide",
+      "s.shapes.add_shape"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_retro_ppt.py::txt",
+    "name": "txt",
+    "path": "graduation_project/tools/gen_retro_ppt.py",
+    "line": 29,
+    "endLine": 40,
+    "signature": "s, l, t, w, h, text, size=16, color=FG, bold=False, align=PP_ALIGN.LEFT, ls=1.3",
+    "calls": [
+      "Inches",
+      "Pt",
+      "enumerate",
+      "p.add_run",
+      "s.shapes.add_textbox",
+      "text.split",
+      "tf.add_paragraph"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_retro_ppt.py::head",
+    "name": "head",
+    "path": "graduation_project/tools/gen_retro_ppt.py",
+    "line": 43,
+    "endLine": 57,
+    "signature": "s, title, sub='', tag=''",
+    "calls": [
+      "Inches",
+      "Pt",
+      "a.fill.solid",
+      "a.line.fill.background",
+      "b.fill.solid",
+      "bar.fill.solid",
+      "bar.line.fill.background",
+      "s.shapes.add_shape",
+      "txt"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_retro_ppt.py::card",
+    "name": "card",
+    "path": "graduation_project/tools/gen_retro_ppt.py",
+    "line": 60,
+    "endLine": 65,
+    "signature": "s, l, t, w, h, title, body, col=ACC, tsize=15, bsize=12.5, ls=1.32",
+    "calls": [
+      "Inches",
+      "Pt",
+      "c.fill.solid",
+      "s.shapes.add_shape",
+      "txt"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_retro_ppt.py::grid",
+    "name": "grid",
+    "path": "graduation_project/tools/gen_retro_ppt.py",
+    "line": 68,
+    "endLine": 73,
+    "signature": "s, items, top=1.65, height=2.4, cols=3, gap=0.22, tsize=15, bsize=12.5, ls=1.32",
+    "calls": [
+      "card",
+      "divmod",
+      "enumerate"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_retro_ppt.py::bullets",
+    "name": "bullets",
+    "path": "graduation_project/tools/gen_retro_ppt.py",
+    "line": 76,
+    "endLine": 81,
+    "signature": "s, l, t, w, items, size=13.5, gap=0.9",
+    "calls": [
+      "txt"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_retro_ppt.py::table",
+    "name": "table",
+    "path": "graduation_project/tools/gen_retro_ppt.py",
+    "line": 84,
+    "endLine": 97,
+    "signature": "s, rows, top=1.6, rh=0.5, widths=(4.6, 3.6, 4.2)",
+    "calls": [
+      "Inches",
+      "b.fill.solid",
+      "b.line.fill.background",
+      "enumerate",
+      "s.shapes.add_shape",
+      "txt"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_vectors.py::weight_vectors",
+    "name": "weight_vectors",
+    "path": "graduation_project/tools/gen_vectors.py",
+    "line": 25,
+    "endLine": 34,
+    "signature": "n_rand: int=2000, seed: int=1",
+    "calls": [
+      "int",
+      "lines.append",
+      "list",
+      "np.int64",
+      "np.random.default_rng",
+      "range",
+      "ref.rint_div_half_even",
+      "rng.integers"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_vectors.py::quant_vectors",
+    "name": "quant_vectors",
+    "path": "graduation_project/tools/gen_vectors.py",
+    "line": 37,
+    "endLine": 53,
+    "signature": "n_rand: int=3000, seed: int=2",
+    "calls": [
+      "enumerate",
+      "int",
+      "len",
+      "lines.append",
+      "max",
+      "min",
+      "np.int64",
+      "np.random.default_rng",
+      "ref.rint_div_half_even",
+      "ref.trunc_div",
+      "rng.integers"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_vectors.py::sat_vectors",
+    "name": "sat_vectors",
+    "path": "graduation_project/tools/gen_vectors.py",
+    "line": 56,
+    "endLine": 75,
+    "signature": "n_rand: int=2000, seed: int=3",
+    "calls": [
+      "int",
+      "lines.append",
+      "list",
+      "np.random.default_rng",
+      "rng.integers",
+      "zip"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/gen_vectors.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/gen_vectors.py",
+    "line": 78,
+    "endLine": 87,
+    "signature": "",
+    "calls": [
+      "'\\n'.join",
+      "f.write",
+      "len",
+      "open",
+      "os.makedirs",
+      "os.path.join",
+      "os.path.relpath",
+      "print",
+      "quant_vectors",
+      "sat_vectors",
+      "weight_vectors"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/hk_make_case.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/hk_make_case.py",
+    "line": 16,
+    "endLine": 63,
+    "signature": "",
+    "calls": [
+      "(img * 255.0 + 0.5).astype",
+      "ap.add_argument",
+      "ap.parse_args",
+      "argparse.ArgumentParser",
+      "canvas.tofile",
+      "csv.DictReader",
+      "int",
+      "len",
+      "mpimg.imread",
+      "np.array",
+      "np.ascontiguousarray",
+      "np.ascontiguousarray(roi).tofile",
+      "np.ones",
+      "np.zeros",
+      "open",
+      "open(os.path.join(a.out, 'meta.txt'), 'w', encoding='utf-8').write",
+      "os.makedirs",
+      "os.path.basename",
+      "os.path.getsize",
+      "os.path.join",
+      "print",
+      "ps.append",
+      "rec.tofile",
+      "t.min",
+      "t.view",
+      "t.view(np.uint8).reshape",
+      "ts.append",
+      "xs.append",
+      "ys.append"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/hk_make_case_4k.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/hk_make_case_4k.py",
+    "line": 14,
+    "endLine": 54,
+    "signature": "",
+    "calls": [
+      "(img * 255.0 + 0.5).astype",
+      "ap.add_argument",
+      "ap.parse_args",
+      "argparse.ArgumentParser",
+      "canvas.tofile",
+      "csv.DictReader",
+      "int",
+      "len",
+      "mpimg.imread",
+      "np.array",
+      "np.ascontiguousarray",
+      "np.ascontiguousarray(golden).tofile",
+      "np.ones",
+      "np.repeat",
+      "np.zeros",
+      "open",
+      "open(os.path.join(a.out, 'meta.txt'), 'w', encoding='utf-8').write",
+      "os.makedirs",
+      "os.path.join",
+      "print",
+      "ps.append",
+      "rec.tofile",
+      "t.min",
+      "t.view",
+      "t.view(np.uint8).reshape",
+      "ts.append",
+      "xs.append",
+      "ys.append"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/make_aps_frame.py::read_bmp_bgr",
+    "name": "read_bmp_bgr",
+    "path": "graduation_project/tools/make_aps_frame.py",
+    "line": 26,
+    "endLine": 43,
+    "signature": "path: str",
+    "calls": [
+      "ValueError",
+      "abs",
+      "arr.reshape",
+      "arr.reshape(abs(h), row_bytes)[:, :w * 3].reshape",
+      "f.read",
+      "np.frombuffer",
+      "open",
+      "struct.unpack_from"
+    ],
+    "description": "极简 24bit BMP 读取（不依赖 OpenCV）：返回 (h, w, 3) BGR、top-down。"
+  },
+  {
+    "id": "graduation_project/tools/make_aps_frame.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/make_aps_frame.py",
+    "line": 46,
+    "endLine": 71,
+    "signature": "",
+    "calls": [
+      "ValueError",
+      "ap.add_argument",
+      "ap.parse_args",
+      "argparse.ArgumentParser",
+      "frame.tofile",
+      "np.zeros",
+      "os.makedirs",
+      "os.path.getsize",
+      "os.path.join",
+      "print",
+      "read_bmp_bgr",
+      "shutil.copyfile"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/make_print_html.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/make_print_html.py",
+    "line": 45,
+    "endLine": 63,
+    "signature": "",
+    "calls": [
+      "html.replace",
+      "len",
+      "open",
+      "open(out, 'w', encoding='utf-8').write",
+      "open(p, 'r', encoding='utf-8', errors='ignore').read",
+      "os.path.basename",
+      "os.path.dirname",
+      "os.path.exists",
+      "os.path.isabs",
+      "os.path.join",
+      "os.path.splitext",
+      "print"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/patch_app_pl_scratch.py::edit",
+    "name": "edit",
+    "path": "graduation_project/tools/patch_app_pl_scratch.py",
+    "line": 24,
+    "endLine": 32,
+    "signature": "path, fn",
+    "calls": [
+      "f.read",
+      "f.write",
+      "fn",
+      "io.open",
+      "path.split",
+      "print"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/patch_app_pl_scratch.py::fix_header",
+    "name": "fix_header",
+    "path": "graduation_project/tools/patch_app_pl_scratch.py",
+    "line": 38,
+    "endLine": 56,
+    "signature": "s",
+    "calls": [
+      "s.replace"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/patch_app_pl_scratch.py::fix_main",
+    "name": "fix_main",
+    "path": "graduation_project/tools/patch_app_pl_scratch.py",
+    "line": 62,
+    "endLine": 132,
+    "signature": "s",
+    "calls": [
+      "s.find",
+      "s.replace"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/patch_app_scratch_pl_mode_a.py::edit",
+    "name": "edit",
+    "path": "graduation_project/tools/patch_app_scratch_pl_mode_a.py",
+    "line": 25,
+    "endLine": 33,
+    "signature": "path, fn",
+    "calls": [
+      "f.read",
+      "f.write",
+      "fn",
+      "io.open",
+      "path.split",
+      "print"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/patch_app_scratch_pl_mode_a.py::fix_header",
+    "name": "fix_header",
+    "path": "graduation_project/tools/patch_app_scratch_pl_mode_a.py",
+    "line": 39,
+    "endLine": 55,
+    "signature": "s",
+    "calls": [
+      "s.replace"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/patch_app_scratch_pl_mode_a.py::fix_main",
+    "name": "fix_main",
+    "path": "graduation_project/tools/patch_app_scratch_pl_mode_a.py",
+    "line": 58,
+    "endLine": 72,
+    "signature": "s",
+    "calls": [
+      "s.replace"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/patch_app_scratch_pl_mode_a.py::fix_net",
+    "name": "fix_net",
+    "path": "graduation_project/tools/patch_app_scratch_pl_mode_a.py",
+    "line": 75,
+    "endLine": 90,
+    "signature": "s",
+    "calls": [
+      "s.replace"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/patch_aps_throttle.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/patch_aps_throttle.py",
+    "line": 60,
+    "endLine": 73,
+    "signature": "",
+    "calls": [
+      "f.read",
+      "f.write",
+      "io.open",
+      "len",
+      "old.strip",
+      "old.strip().splitlines",
+      "print",
+      "s.replace"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/patch_ui_addr_unit.py::rw",
+    "name": "rw",
+    "path": "graduation_project/tools/patch_ui_addr_unit.py",
+    "line": 23,
+    "endLine": 32,
+    "signature": "path, fn",
+    "calls": [
+      "f.read",
+      "f.write",
+      "fn",
+      "io.open",
+      "print"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/patch_ui_addr_unit.py::fix_engine",
+    "name": "fix_engine",
+    "path": "graduation_project/tools/patch_ui_addr_unit.py",
+    "line": 36,
+    "endLine": 58,
+    "signature": "s",
+    "calls": [
+      "s.replace"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/patch_ui_addr_unit.py::fix_model",
+    "name": "fix_model",
+    "path": "graduation_project/tools/patch_ui_addr_unit.py",
+    "line": 62,
+    "endLine": 95,
+    "signature": "s",
+    "calls": [
+      "s.count",
+      "s.replace"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/patch_ui_addr_unit.py::fix_xdc",
+    "name": "fix_xdc",
+    "path": "graduation_project/tools/patch_ui_addr_unit.py",
+    "line": 99,
+    "endLine": 103,
+    "signature": "s",
+    "calls": [
+      "s.count",
+      "s.replace"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/pdf2png.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/pdf2png.py",
+    "line": 20,
+    "endLine": 38,
+    "signature": "",
+    "calls": [
+      "doc.close",
+      "enumerate",
+      "fitz.open",
+      "glob.glob",
+      "len",
+      "os.path.basename",
+      "os.path.getsize",
+      "os.path.join",
+      "outs.append",
+      "page.get_pixmap",
+      "pix.save",
+      "print",
+      "sorted"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/preflight_mig.py::ok",
+    "name": "ok",
+    "path": "graduation_project/tools/preflight_mig.py",
+    "line": 32,
+    "endLine": 34,
+    "signature": "msg",
+    "calls": [
+      "passes.append",
+      "print"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/preflight_mig.py::bad",
+    "name": "bad",
+    "path": "graduation_project/tools/preflight_mig.py",
+    "line": 37,
+    "endLine": 39,
+    "signature": "msg",
+    "calls": [
+      "fails.append",
+      "print"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/preflight_mig.py::read",
+    "name": "read",
+    "path": "graduation_project/tools/preflight_mig.py",
+    "line": 42,
+    "endLine": 44,
+    "signature": "p",
+    "calls": [
+      "f.read",
+      "io.open"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/preflight_mig.py::parse_pins",
+    "name": "parse_pins",
+    "path": "graduation_project/tools/preflight_mig.py",
+    "line": 47,
+    "endLine": 58,
+    "signature": "text",
+    "calls": [
+      "idxm.group",
+      "m.group",
+      "m.group(2).strip",
+      "raw.strip",
+      "raw.strip().strip",
+      "raw.strip().strip('\"').strip",
+      "raw.strip().strip('\"').strip('{}').strip",
+      "re.finditer",
+      "re.search",
+      "re.sub"
+    ],
+    "description": "返回 {(base,idx): pin}；兼容 get_ports \"x[0]\" 与 get_ports {x[0]} 两种写法"
+  },
+  {
+    "id": "graduation_project/tools/preflight_mig.py::ddr_only",
+    "name": "ddr_only",
+    "path": "graduation_project/tools/preflight_mig.py",
+    "line": 64,
+    "endLine": 74,
+    "signature": "d",
+    "calls": [
+      "base.startswith",
+      "d.items"
+    ],
+    "description": "只比对 DDR4 数据/地址/控制引脚（实板工程另含 LED、以及 sys_clk 走 system.xdc）\nDM 归一化：官方 xdc 用 c0_ddr4_dm_n，MIG 2.2 native 用 c0_ddr4_dm_dbi_n，同脚"
+  },
+  {
+    "id": "graduation_project/tools/run_matrix.py::vlog",
+    "name": "vlog",
+    "path": "graduation_project/tools/run_matrix.py",
+    "line": 30,
+    "endLine": 46,
+    "signature": "defines",
+    "calls": [
+      "' '.join",
+      "', '.join",
+      "(r.stdout + r.stderr).splitlines",
+      "l.strip",
+      "print",
+      "subprocess.run"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_matrix.py::vsim",
+    "name": "vsim",
+    "path": "graduation_project/tools/run_matrix.py",
+    "line": 49,
+    "endLine": 52,
+    "signature": "do, plus, log",
+    "calls": [
+      "open",
+      "open(os.path.join(MSIM, log), encoding='utf-8', errors='ignore').read",
+      "os.path.join",
+      "subprocess.run"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_matrix.py::stat",
+    "name": "stat",
+    "path": "graduation_project/tools/run_matrix.py",
+    "line": 55,
+    "endLine": 57,
+    "signature": "t, key, pat",
+    "calls": [
+      "m.group",
+      "re.search"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_matrix.py::three",
+    "name": "three",
+    "path": "graduation_project/tools/run_matrix.py",
+    "line": 60,
+    "endLine": 65,
+    "signature": "t",
+    "calls": [
+      "m.group",
+      "out.append",
+      "re.search"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_matrix.py::stage_A",
+    "name": "stage_A",
+    "path": "graduation_project/tools/run_matrix.py",
+    "line": 68,
+    "endLine": 89,
+    "signature": "",
+    "calls": [
+      "cyc.group",
+      "int",
+      "len",
+      "print",
+      "re.findall",
+      "re.search",
+      "stat",
+      "vlog",
+      "vsim"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_matrix.py::stage_real",
+    "name": "stage_real",
+    "path": "graduation_project/tools/run_matrix.py",
+    "line": 92,
+    "endLine": 112,
+    "signature": "seek",
+    "calls": [
+      "int",
+      "pcs.group",
+      "print",
+      "re.search",
+      "re.search('evt=(\\\\d+)', pcs.group(0)).group",
+      "re.search('total=(\\\\d+)', pcs.group(0)).group",
+      "stat",
+      "three",
+      "vlog",
+      "vsim"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_matrix.py::stage_D",
+    "name": "stage_D",
+    "path": "graduation_project/tools/run_matrix.py",
+    "line": 115,
+    "endLine": 142,
+    "signature": "",
+    "calls": [
+      "int",
+      "len",
+      "m.group",
+      "print",
+      "re.findall",
+      "re.search",
+      "subprocess.run",
+      "vsim"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_matrix.py::stage_F",
+    "name": "stage_F",
+    "path": "graduation_project/tools/run_matrix.py",
+    "line": 145,
+    "endLine": 162,
+    "signature": "",
+    "calls": [
+      "int",
+      "len",
+      "m.group",
+      "print",
+      "re.findall",
+      "re.search",
+      "stat",
+      "tot.group",
+      "vlog",
+      "vsim"
+    ],
+    "description": "F 档（★WP1）：清零开启的端到端 —— IP 自己清 scratch，结果必须与基线逐字节一致"
+  },
+  {
+    "id": "graduation_project/tools/run_matrix.py::stage_N",
+    "name": "stage_N",
+    "path": "graduation_project/tools/run_matrix.py",
+    "line": 166,
+    "endLine": 241,
+    "signature": "",
+    "calls": [
+      "(r.stdout + r.stderr).splitlines",
+      "_compile",
+      "_run",
+      "bad[0].strip",
+      "int",
+      "len",
+      "m.group",
+      "open",
+      "open(os.path.join(MSIM, log), encoding='utf-8', errors='ignore').read",
+      "os.path.join",
+      "print",
+      "re.findall",
+      "re.search",
+      "stat",
+      "subprocess.run",
+      "vsim"
+    ],
+    "description": "N 档（native，USE_NATIVE_PL=1）—— ui 通路专项。\n\n★背景：A/B/C/D/E/F 全部编译时不带 NATIVE_SIM ⇒ SCRATCH_NATIVE=0\n  ⇒ USE_NATIVE_PL=0 ⇒ **纯 AXI 路径**，完全不执行 ui_rd_*/ui_wr_*/异步桥/MIG 模型。\n  native 专属通路（SC/SCAN/CLEAR 走 mig local bus）只有本档覆盖。\n\n用例：\n  N1 tb_mux_ui_sc    —— mux 的 ui 读出入口（SC 单笔，参数里自带 USE_NATIVE_PL=1）\n  N2 tb_mux_ui_clear —— CLEAR 走 native 写机（4KB 全零 + 不越界）\n  N3 tb_efhi_preprocess +define+NATIVE_SIM —— 整机集成"
+  },
+  {
+    "id": "graduation_project/tools/run_matrix.py::stage_E",
+    "name": "stage_E",
+    "path": "graduation_project/tools/run_matrix.py",
+    "line": 244,
+    "endLine": 259,
+    "signature": "",
+    "calls": [
+      "int",
+      "m.group",
+      "open",
+      "open(os.path.join(MSIM, 'mx_E.log'), encoding='utf-8', errors='ignore').read",
+      "os.path.join",
+      "print",
+      "re.search",
+      "subprocess.run"
+    ],
+    "description": "E 档：合规 AXI4 从机独立自测（不接 DUT）"
+  },
+  {
+    "id": "graduation_project/tools/run_matrix.py::stage_S",
+    "name": "stage_S",
+    "path": "graduation_project/tools/run_matrix.py",
+    "line": 262,
+    "endLine": 302,
+    "signature": "",
+    "calls": [
+      "len",
+      "print",
+      "re.findall",
+      "stat",
+      "str",
+      "vlog",
+      "vsim"
+    ],
+    "description": "S 档：随机反压/延迟组合下的功能压力（结果必须与反压无关）"
+  },
+  {
+    "id": "graduation_project/tools/run_matrix.py::_compile",
+    "name": "_compile",
+    "path": "graduation_project/tools/run_matrix.py",
+    "line": 181,
+    "endLine": 188,
+    "signature": "files",
+    "calls": [
+      "(r.stdout + r.stderr).splitlines",
+      "bad[0].strip",
+      "print",
+      "subprocess.run"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_matrix.py::_run",
+    "name": "_run",
+    "path": "graduation_project/tools/run_matrix.py",
+    "line": 190,
+    "endLine": 193,
+    "signature": "tb, plus, log",
+    "calls": [
+      "open",
+      "open(os.path.join(MSIM, log), encoding='utf-8', errors='ignore').read",
+      "os.path.join",
+      "subprocess.run"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_real_fullframe.py::st",
+    "name": "st",
+    "path": "graduation_project/tools/run_real_fullframe.py",
+    "line": 25,
+    "endLine": 27,
+    "signature": "p",
+    "calls": [
+      "m.group",
+      "re.search"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_real_noseek.py::st",
+    "name": "st",
+    "path": "graduation_project/tools/run_real_noseek.py",
+    "line": 20,
+    "endLine": 22,
+    "signature": "p",
+    "calls": [
+      "m.group",
+      "re.search"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_real_seek.py::st",
+    "name": "st",
+    "path": "graduation_project/tools/run_real_seek.py",
+    "line": 13,
+    "endLine": 15,
+    "signature": "p",
+    "calls": [
+      "m.group",
+      "re.search"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_real_seek_rest.py::st",
+    "name": "st",
+    "path": "graduation_project/tools/run_real_seek_rest.py",
+    "line": 21,
+    "endLine": 23,
+    "signature": "p",
+    "calls": [
+      "m.group",
+      "re.search"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_real_suite_4k.py::prep",
+    "name": "prep",
+    "path": "graduation_project/tools/run_real_suite_4k.py",
+    "line": 6,
+    "endLine": 25,
+    "signature": "win",
+    "calls": [
+      "f.read",
+      "f.write",
+      "glob.glob",
+      "len",
+      "np.ascontiguousarray",
+      "np.frombuffer",
+      "np.frombuffer(open(res, 'rb').read(), dtype=np.uint8).reshape",
+      "open",
+      "open(res, 'rb').read",
+      "os.path.basename",
+      "os.path.exists",
+      "os.path.join",
+      "print",
+      "re.sub",
+      "roi.tobytes"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_real_suite_4k.py::run",
+    "name": "run",
+    "path": "graduation_project/tools/run_real_suite_4k.py",
+    "line": 27,
+    "endLine": 43,
+    "signature": "win, frame",
+    "calls": [
+      "acc.group",
+      "cyc.group",
+      "int",
+      "m.group",
+      "m.group(1).strip",
+      "open",
+      "open(log, encoding='utf-8', errors='ignore').read",
+      "os.path.join",
+      "print",
+      "re.findall",
+      "re.search",
+      "st",
+      "subprocess.run"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_real_suite_4k.py::st",
+    "name": "st",
+    "path": "graduation_project/tools/run_real_suite_4k.py",
+    "line": 38,
+    "endLine": 41,
+    "signature": "m",
+    "calls": [
+      "m.group",
+      "m.group(1).strip"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_real_suite_4k_all.py::run",
+    "name": "run",
+    "path": "graduation_project/tools/run_real_suite_4k_all.py",
+    "line": 5,
+    "endLine": 19,
+    "signature": "win",
+    "calls": [
+      "EXP.get",
+      "acc.group",
+      "cyc.group",
+      "int",
+      "m.group",
+      "open",
+      "open(log, encoding='utf-8', errors='ignore').read",
+      "os.path.join",
+      "print",
+      "re.search",
+      "st",
+      "subprocess.run",
+      "win.startswith"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_real_suite_4k_all.py::st",
+    "name": "st",
+    "path": "graduation_project/tools/run_real_suite_4k_all.py",
+    "line": 12,
+    "endLine": 14,
+    "signature": "p",
+    "calls": [
+      "m.group",
+      "re.search"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/run_real_w6.py::st",
+    "name": "st",
+    "path": "graduation_project/tools/run_real_w6.py",
+    "line": 14,
+    "endLine": 16,
+    "signature": "p",
+    "calls": [
+      "m.group",
+      "re.search"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/set_noncache.py::patch",
+    "name": "patch",
+    "path": "graduation_project/tools/set_noncache.py",
+    "line": 20,
+    "endLine": 33,
+    "signature": "path",
+    "calls": [
+      "io.open",
+      "io.open(path, 'w', encoding='utf-8', newline='\\n').write",
+      "io.open(path, encoding='utf-8').read",
+      "print",
+      "s.find",
+      "s.replace"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/step2_ack.py::rw",
+    "name": "rw",
+    "path": "graduation_project/tools/step2_ack.py",
+    "line": 3,
+    "endLine": 6,
+    "signature": "p, fn",
+    "calls": [
+      "fn",
+      "io.open",
+      "io.open(p, 'w', encoding='utf-8', newline='\\n').write",
+      "io.open(p, encoding='utf-8', errors='ignore').read"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/step2_ack.py::mux",
+    "name": "mux",
+    "path": "graduation_project/tools/step2_ack.py",
+    "line": 9,
+    "endLine": 19,
+    "signature": "s",
+    "calls": [
+      "s.replace"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/step2_ack.py::absq",
+    "name": "absq",
+    "path": "graduation_project/tools/step2_ack.py",
+    "line": 22,
+    "endLine": 31,
+    "signature": "s",
+    "calls": [
+      "s.replace"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/step2_ack.py::top",
+    "name": "top",
+    "path": "graduation_project/tools/step2_ack.py",
+    "line": 34,
+    "endLine": 45,
+    "signature": "s",
+    "calls": [
+      "s.replace"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/step2_ack.py::muxser",
+    "name": "muxser",
+    "path": "graduation_project/tools/step2_ack.py",
+    "line": 48,
+    "endLine": 58,
+    "signature": "s",
+    "calls": [
+      "print",
+      "s.replace"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/trim_png.py::main",
+    "name": "main",
+    "path": "graduation_project/tools/trim_png.py",
+    "line": 12,
+    "endLine": 38,
+    "signature": "",
+    "calls": [
+      "Image.new",
+      "Image.open",
+      "Image.open(src).convert",
+      "ImageChops.difference",
+      "ImageChops.difference(im, bgim).convert",
+      "ImageChops.difference(im, bgim).convert('L').point",
+      "diff.getbbox",
+      "im.crop",
+      "im.getpixel",
+      "im.save",
+      "int",
+      "len",
+      "max",
+      "min",
+      "print",
+      "set",
+      "sys.argv.index",
+      "sys.argv[2].startswith"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/update_v2_figures.py::patch",
+    "name": "patch",
+    "path": "graduation_project/tools/update_v2_figures.py",
+    "line": 3,
+    "endLine": 11,
+    "signature": "rel, subs",
+    "calls": [
+      "io.open",
+      "io.open(p, 'w', encoding='utf-8').write",
+      "io.open(p, encoding='utf-8').read",
+      "os.path.join",
+      "print",
+      "s.count",
+      "s.replace"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/update_v2_figures2.py::rd",
+    "name": "rd",
+    "path": "graduation_project/tools/update_v2_figures2.py",
+    "line": 3,
+    "endLine": 3,
+    "signature": "p",
+    "calls": [
+      "io.open",
+      "io.open(os.path.join(ROOT, p), encoding='utf-8').read",
+      "os.path.join"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/update_v2_figures2.py::wr",
+    "name": "wr",
+    "path": "graduation_project/tools/update_v2_figures2.py",
+    "line": 4,
+    "endLine": 4,
+    "signature": "p, s",
+    "calls": [
+      "io.open",
+      "io.open(os.path.join(ROOT, p), 'w', encoding='utf-8').write",
+      "os.path.join"
+    ],
+    "description": ""
+  },
+  {
+    "id": "graduation_project/tools/voxel_ref.py::rint_half_even_div",
+    "name": "rint_half_even_div",
+    "path": "graduation_project/tools/voxel_ref.py",
+    "line": 11,
+    "endLine": 17,
+    "signature": "a, b",
+    "calls": [
+      "add.astype"
+    ],
+    "description": "round_half_even(a/b)，a、b 为 int64 数组"
+  },
+  {
+    "id": "graduation_project/tools/voxel_ref.py::voxel_ref",
+    "name": "voxel_ref",
+    "path": "graduation_project/tools/voxel_ref.py",
+    "line": 20,
+    "endLine": 34,
+    "signature": "x, y, p01, t, t0, T_us",
+    "calls": [
+      "(u & Q12 - 1).astype",
+      "(u >> 12).astype",
+      "np.add.at",
+      "np.int64",
+      "np.where",
+      "np.where(p01 != 0, 1, -1).astype",
+      "np.zeros",
+      "rint_half_even_div",
+      "t.astype"
+    ],
+    "description": "x,y 已是 ROI 归一化坐标（0..799 / 0..599）"
+  },
+  {
+    "id": "graduation_project/tools/voxel_ref.py::load",
+    "name": "load",
+    "path": "graduation_project/tools/voxel_ref.py",
+    "line": 37,
+    "endLine": 41,
+    "signature": "path, n, t0, t1, x0=240, y0=60, W=800, H=600",
+    "calls": [
+      "int",
+      "m.sum",
+      "read_records",
+      "unpack_records",
+      "voxel_ref",
+      "x[m].astype",
+      "y[m].astype"
+    ],
+    "description": ""
+  }
+]

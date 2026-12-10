@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/add_b2000_case.py",
+  "text": "# A 档增加一个极端档：+DDR_B_LAT=2000（真板实测最坏写响应 2047 拍）\nimport io\n\nP = 'tools/run_matrix.py'\ns = io.open(P, encoding='utf-8').read()\n\nold = '(\"R1B31\", \"+DDR_R_LAT=1 +DDR_B_LAT=31 +DDR_W_PIPE\")]'\nnew = ('(\"R1B31\", \"+DDR_R_LAT=1 +DDR_B_LAT=31 +DDR_W_PIPE\"),\\n'\n       '                     (\"B2000\", \"+DDR_B_LAT=2000 +DDR_W_PIPE\")]')\n\nif old not in s:\n    print('MISS anchor')\nelse:\n    s = s.replace(old, new)\n    io.open(P, 'w', encoding='utf-8', newline='').write(s)\n    print('B2000 case added')\n",
+  "sha256": "1a9323c5e2273afc7b2dfc479572813513a32a18b251f11deafd5d1bd29f702b"
+}

@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_fix_order2.py",
+  "text": "import io\np=\"rtl/tb/tb_ui_conc.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\ns=s.replace(\"  assign axi_arready = ~ar_busy_w;\\n\",\"\")\ns=s.replace(\"  wire  ar_busy_w = r_wait | r_busy;\",\n            \"  wire  ar_busy_w = r_wait | r_busy;\\n  assign axi_arready = ~ar_busy_w;\")\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"moved\")\n",
+  "sha256": "674a4623bb37facc19060200bdc7b4d4e307554b76b2fda2772cb0be1a0dba37"
+}

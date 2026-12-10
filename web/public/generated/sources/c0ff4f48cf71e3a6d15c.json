@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_add_dbg5.py",
+  "text": "import io,re\n# top: mux ? scan_rd_ready?scan ????????? valid\np=\"rtl/rtl/efhi_preprocess_top.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\ns=s.replace(\"if (scan_rd_valid && scan_rd_ready) scan_beat_cnt\",\"if (scan_rd_valid) scan_beat_cnt\")\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"top scan_ready fixed:\", \"scan_rd_ready\" not in s)\n\n# ctrl_regs: ????????\nq=\"rtl/rtl/ctrl_regs_axi_lite.sv\"\nc=io.open(q,encoding=\"utf-8\").read()\nif \"input  logic [31:0] dbg_pop_cnt\" not in c:\n    c=re.sub(r\"(input\\s+logic\\s+\\[31:0\\]\\s+dbg_ui_snap\\s*,[^\\n]*\\n)\",\n             r\"\\1  input  logic [31:0] dbg_pop_cnt,      // 0x130 ??????\\n\"\n             r\"  input  logic [31:0] dbg_void_cnt,     // 0x134 ?????? scan?????\\n\"\n             r\"  input  logic [31:0] dbg_scan_beats,   // 0x138 scan ????\\n\", c, count=1)\n    io.open(q,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(c)\nprint(\"ctrl ports:\", \"input  logic [31:0] dbg_pop_cnt\" in c)\n",
+  "sha256": "e32d950d3076154f69a7b8ace4e9ed788ec6c267ff7ab797bf1bb4254b5b5d08"
+}

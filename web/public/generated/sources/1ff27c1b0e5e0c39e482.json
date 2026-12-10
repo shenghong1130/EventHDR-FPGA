@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_patch_tb4.py",
+  "text": "import io\np=\"rtl/tb/tb_ui_path.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\ns=s.replace(\"if (br_rd_valid; br_rd_ready)\",\"if (br_rd_valid & br_rd_ready)\")\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"fixed\")\n",
+  "sha256": "228d821c289041c4ab64421a1fb98a1cf08074ab7c0b81ffeb96e7636086e8b3"
+}

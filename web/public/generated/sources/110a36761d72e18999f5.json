@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_fix_endmod.py",
+  "text": "import io\np=\"rtl/tb/tb_ui_conc.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\nif not s.rstrip().endswith(\"endmodule\"):\n    s=s.rstrip()+\"\\nendmodule\\n\"\n    io.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"endmodule ok:\", s.strip().endswith(\"endmodule\"))\n",
+  "sha256": "02a5b7a96a1f9bed352cede534f00bdd63f2c886b87ebfd8ae17546b80581d1d"
+}

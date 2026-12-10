@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_gen_mwr.py",
+  "text": "import struct\nd = open(\"out_golden/evt_small_512.bin\",\"rb\").read()\nassert len(d) == 8192, len(d)\nlines = []\nbase = 0x01000000\nfor i in range(0, len(d), 4):\n    w = struct.unpack_from(\"<I\", d, i)[0]\n    lines.append(\"mwr -force 0x%08X 0x%08X\" % (base + i, w))\nopen(\"fpga/jtag/_load_evt.tcl\",\"w\").write(\"\\n\".join(lines) + \"\\n\")\nprint(\"wrote\", len(lines), \"mwr lines\")\n",
+  "sha256": "f7d21f4057fddfc7a12d4728330b10c63e49303eff8388a12800c4dafc0e66ce"
+}

@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/make_4k_rows_fixture.py",
+  "text": "import os, numpy as np\nD = r\"D:\\1.Project\\3DGS\\DVS_camera\\data\\frame\"\nSTRIDE, RX, RY = 11520, 240, 60\nAH = 75                       # 覆盖到失败行 r=74（⇒ 输入行 180..404）\nr_in0, r_in1 = 3*RY, 3*(RY+AH)          # 180 .. 405\nsize = r_in1*STRIDE                      # 4,665,600 B\nbuf = bytearray(size)                    # 前段为 0（TB 只读 180..404 行 ✓）\nsrc = np.frombuffer(open(os.path.join(D,\"aps_frame.raw\"),\"rb\").read(), dtype=np.uint8).reshape(2160,3840,3)\nraw = np.ascontiguousarray(src[r_in0:r_in1]).tobytes()\nbuf[r_in0*STRIDE : r_in1*STRIDE] = raw\nout = os.path.join(\"msim\",\"sim4k\",\"aps_rows_0000.bin\")\nopen(out,\"wb\").write(bytes(buf))\nprint(\"  fixture:\", out, len(buf), \"B  (行\", r_in0, \"..\", r_in1-1, \")\")\nprint(\"  失败像素对应的输入行: r=74 -> 402..404 ✓ 已含 ✓\")\n",
+  "sha256": "3d21fdf251acc4f5793d6bea3c10d84c6748dbd0511cca283b29c9f3c244e238"
+}

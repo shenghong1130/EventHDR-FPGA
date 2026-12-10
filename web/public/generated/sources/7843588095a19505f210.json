@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/peek_golden.py",
+  "text": "import io, os, glob\n\n# 找金标\ncands = []\nfor root in [r'd:\\1.Project\\3DGS\\DVS_camera']:\n    for p in glob.glob(os.path.join(root, '**', 'out_golden_real', 'frame_w0', 'event_int8_hwc.bin'), recursive=True):\n        cands.append(p)\nprint('golden candidates:', cands[:3])\n\nif cands:\n    b = open(cands[0], 'rb').read()\n    print('size =', len(b))\n    s = 380325\n    print('golden[%d..%d] =' % (s, s + 15), ' '.join('%02X' % x for x in b[s:s+16]))\n    print('golden[%d..%d] =' % (s - 8, s - 1), ' '.join('%02X' % x for x in b[s-8:s]))\n    nz = sum(1 for x in b if x)\n    n3f = sum(1 for x in b if x == 0x3F)\n    print('non-zero bytes =', nz, ' 0x3F count =', n3f)\n    # 差异处附近有多少连续 0x3F\n    i = s\n    while i > 0 and b[i-1] == 0x3F:\n        i -= 1\n    j = s\n    while j < len(b) and b[j] == 0x3F:\n        j += 1\n    print('continuous 0x3F run around diff: [%d..%d) len=%d' % (i, j, j - i))\n    print('diff offset within run =', s - i)\n",
+  "sha256": "35f3454f9d8017d2146f7375b5d9198a2fc2424db6d9db2c92663d77c11d874b"
+}

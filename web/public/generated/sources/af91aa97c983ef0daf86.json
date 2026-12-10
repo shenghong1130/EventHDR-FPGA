@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/add_arcc_print.py",
+  "text": "import io\n\nP = 'rtl/tb/tb_efhi_preprocess.sv'\ns = io.open(P, encoding='utf-8').read()\nif 'ARCC:' in s:\n    print('already present')\n    raise SystemExit\n\n# 找到 ARC8 的 $display 起始行，在它前面插入 ARCC 打印\nanchor = '        $display(\"[tb] ARC8:'\ni = s.find(anchor)\nassert i > 0, 'ARC8 anchor'\nins = ('        $display(\"[tb] ARCC: end_over=%0d beats=%0d (start-in-range, end past scratch)\",\\n'\n       '                 tb_end_over, tb_end_over_bt);\\n')\ns = s[:i] + ins + s[i:]\nio.open(P, 'w', encoding='utf-8', newline='\\n').write(s)\nprint('ARCC print inserted')\n",
+  "sha256": "9f072600e745c659c1aab8139d4dac907118967193e7d754138b1e193f58a8a4"
+}

@@ -1,0 +1,172 @@
+[
+  {
+    "dataset": "graduation_project/test_data/out_golden_real/frame1_w0",
+    "mismatches": [
+      {
+        "name": "events_event2d.bin",
+        "expectedBytes": 1577280,
+        "actualBytes": 10514464,
+        "sizeMatch": false,
+        "sha256Match": false
+      },
+      {
+        "name": "aps_frame_frame1.bin",
+        "expectedBytes": 2764800,
+        "actualBytes": null,
+        "sizeMatch": false,
+        "sha256Match": null
+      },
+      {
+        "name": "ldr_golden_frame1.bin",
+        "expectedBytes": 1440000,
+        "actualBytes": null,
+        "sizeMatch": false,
+        "sha256Match": null
+      }
+    ]
+  },
+  {
+    "dataset": "graduation_project/test_data/out_golden_real/frame1_w3",
+    "mismatches": [
+      {
+        "name": "events_event2d.bin",
+        "expectedBytes": 1577408,
+        "actualBytes": 10514464,
+        "sizeMatch": false,
+        "sha256Match": false
+      },
+      {
+        "name": "aps_frame_frame1.bin",
+        "expectedBytes": 2764800,
+        "actualBytes": null,
+        "sizeMatch": false,
+        "sha256Match": null
+      },
+      {
+        "name": "ldr_golden_frame1.bin",
+        "expectedBytes": 1440000,
+        "actualBytes": null,
+        "sizeMatch": false,
+        "sha256Match": null
+      }
+    ]
+  },
+  {
+    "dataset": "graduation_project/test_data/out_golden_real/frame1_w6",
+    "mismatches": [
+      {
+        "name": "events_event2d.bin",
+        "expectedBytes": 1098736,
+        "actualBytes": 10514464,
+        "sizeMatch": false,
+        "sha256Match": false
+      },
+      {
+        "name": "aps_frame_frame1.bin",
+        "expectedBytes": 2764800,
+        "actualBytes": null,
+        "sizeMatch": false,
+        "sha256Match": null
+      },
+      {
+        "name": "ldr_golden_frame1.bin",
+        "expectedBytes": 1440000,
+        "actualBytes": null,
+        "sizeMatch": false,
+        "sha256Match": null
+      }
+    ]
+  },
+  {
+    "dataset": "graduation_project/test_data/out_golden_real/frame_w0",
+    "mismatches": [
+      {
+        "name": "events_event2d.bin",
+        "expectedBytes": 1560128,
+        "actualBytes": 10396224,
+        "sizeMatch": false,
+        "sha256Match": false
+      },
+      {
+        "name": "aps_frame_frame.bin",
+        "expectedBytes": 2764800,
+        "actualBytes": null,
+        "sizeMatch": false,
+        "sha256Match": null
+      },
+      {
+        "name": "ldr_golden_frame.bin",
+        "expectedBytes": 1440000,
+        "actualBytes": null,
+        "sizeMatch": false,
+        "sha256Match": null
+      }
+    ]
+  },
+  {
+    "dataset": "graduation_project/test_data/out_golden_real/frame_w1",
+    "mismatches": [
+      {
+        "name": "events_event2d.bin",
+        "expectedBytes": 1560512,
+        "actualBytes": 10396224,
+        "sizeMatch": false,
+        "sha256Match": false
+      },
+      {
+        "name": "voxel_q12_hwc.bin",
+        "expectedBytes": 9600000,
+        "actualBytes": 9600000,
+        "sizeMatch": true,
+        "sha256Match": false
+      },
+      {
+        "name": "event_int8_hwc.bin",
+        "expectedBytes": 2400000,
+        "actualBytes": 2400000,
+        "sizeMatch": true,
+        "sha256Match": false
+      },
+      {
+        "name": "aps_frame_frame.bin",
+        "expectedBytes": 2764800,
+        "actualBytes": null,
+        "sizeMatch": false,
+        "sha256Match": null
+      },
+      {
+        "name": "ldr_golden_frame.bin",
+        "expectedBytes": 1440000,
+        "actualBytes": null,
+        "sizeMatch": false,
+        "sha256Match": null
+      }
+    ]
+  },
+  {
+    "dataset": "graduation_project/test_data/out_golden_real/frame_w6",
+    "mismatches": [
+      {
+        "name": "events_event2d.bin",
+        "expectedBytes": 1086512,
+        "actualBytes": 10396224,
+        "sizeMatch": false,
+        "sha256Match": false
+      },
+      {
+        "name": "aps_frame_frame.bin",
+        "expectedBytes": 2764800,
+        "actualBytes": null,
+        "sizeMatch": false,
+        "sha256Match": null
+      },
+      {
+        "name": "ldr_golden_frame.bin",
+        "expectedBytes": 1440000,
+        "actualBytes": null,
+        "sizeMatch": false,
+        "sha256Match": null
+      }
+    ]
+  }
+]

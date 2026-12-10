@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_mk_appflow3.py",
+  "text": "import io,re\np=\"fpga/jtag/board_B_appflow.tcl\"\ns=io.open(p,encoding=\"utf-8\").read()\nlines=[l for l in s.split(\"\\n\") if \"g < 0} { break }\" not in l and \"set g 0\" not in l]\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(\"\\n\".join(lines))\nprint(\"removed dummy wait lines\")\n",
+  "sha256": "682d227330c8fbee049faf97dc45c7805402598305c8c07b21695d2f59bbab0e"
+}

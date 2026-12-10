@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_patch_tcl3.py",
+  "text": "import io\np = \"fpga/jtag/board_B_case.tcl\"\ns = io.open(p, encoding=\"utf-8\").read()\ns = s.replace('''rd DBG_EVT_FLAGS   0xA0000230''', '''rd DBG_EVT_FLAGS   0xA0000230\nputs \"=== \\\\u00a7170 UI \\\\u8bfb\\\\u901a\\\\u9053\\\\u8bca\\\\u65ad ===\"\nrd UI_RD_ASKED     0xA0000240\nrd UI_RD_SEEN      0xA0000250\nrd UI_RD_SNAP      0xA0000260''')\nio.open(p, \"w\", encoding=\"utf-8\", newline=\"\\n\").write(s)\nprint(\"patched board_B_case.tcl\")\n",
+  "sha256": "7f0eef892036828613fb67270b7f814accd091c126c7b30ad1e626e403a87ec8"
+}

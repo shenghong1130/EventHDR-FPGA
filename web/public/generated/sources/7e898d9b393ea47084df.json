@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_patch_tcl2.py",
+  "text": "import io\np = \"fpga/jtag/board_test_dbg.tcl\"\ns = io.open(p, encoding=\"utf-8\").read()\ns = s.replace('mwr -force 0xA000010C 65536        ;# CLEAR_LEN 64KB',\n              'mwr -force 0xA000010C 0            ;# CLEAR_LEN = 0 => ?? 9.6 MB??????????????')\nio.open(p, \"w\", encoding=\"utf-8\", newline=\"\\n\").write(s)\nprint(\"patched CLEAR_LEN -> 0\")\n",
+  "sha256": "f27b36de6e5dc637768e247456cbd2f7d3ccc0e4ecac317737b882f48974e4cb"
+}

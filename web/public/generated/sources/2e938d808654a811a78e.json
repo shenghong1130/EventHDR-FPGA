@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/scripts/diag_timing.tcl",
+  "text": "# 分析 phys_opt 后的时序：时钟域、WNS 归属、关键路径\nset ROOT [file normalize [file join [file dirname [info script]] ..]]\nset DCP [file join $ROOT fpga vivado_proj_t22 efhi_axu15eg.runs impl_1 efhi_axu15eg_top_physopt.dcp]\nopen_checkpoint $DCP\nputs \"===== report_clocks =====\"\nreport_clocks -file [file join $ROOT msim clocks.rpt]\nset fh [open [file join $ROOT msim clocks.rpt] r]\nputs [read $fh]\nclose $fh\nputs \"===== timing summary (per clock) =====\"\nreport_timing_summary -max_paths 1 -file [file join $ROOT msim ts.rpt]\nset fh2 [open [file join $ROOT msim ts.rpt] r]\nputs [read $fh2]\nclose $fh2\nputs \"===== worst 15 paths =====\"\nreport_timing -max_paths 15 -sort_by group -input_pins -file [file join $ROOT msim paths.rpt]\nset fh3 [open [file join $ROOT msim paths.rpt] r]\nputs [read $fh3]\nclose $fh3\nclose_design\n",
+  "sha256": "69832087aff5a1bede96be38921ab2c5d05fa1ac1b47d8f42efd185625fbdb66"
+}

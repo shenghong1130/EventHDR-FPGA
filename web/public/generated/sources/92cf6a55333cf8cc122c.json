@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/add_wrc_print.py",
+  "text": "import io\n\nP = 'rtl/tb/tb_efhi_preprocess.sv'\nL = io.open(P, encoding='utf-8').read().split('\\n')\nif any('WRC:' in l for l in L):\n    print('already present')\nelse:\n    idx = None\n    for i, l in enumerate(L):\n        if 'dbg4_state >> 20' in l:\n            idx = i\n            break\n    assert idx is not None, 'anchor not found'\n    ins = [\n        '        // ★ 结案判据：量化器实际写笔数 / 其中数据全 0 的笔数（仿真应 75000 / 0）',\n        '        $display(\"[tb] WRC: wr_n=%0d wr_zero=%0d\",',\n        '                 dut.u_absmax_quant.dbg_wr_n, dut.u_absmax_quant.dbg_wr_zero);',\n    ]\n    L[idx + 1:idx + 1] = ins\n    io.open(P, 'w', encoding='utf-8', newline='\\n').write('\\n'.join(L))\n    print('WRC print inserted after line', idx + 1)\n",
+  "sha256": "3f59cab2e33e7e048c8aac5aa9643b2b5d9cd40b652a7ef58b06c506759148e4"
+}

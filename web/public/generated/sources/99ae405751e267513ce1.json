@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_chk_tmp.py",
+  "text": "import struct, sys\ndef dump(p, n):\n    d=open(p,\"rb\").read(n*16)\n    rs=[struct.unpack_from(\"<HHB3xQ\", d, i*16) for i in range(len(d)//16)]\n    ts=[r[3] for r in rs]\n    print(p, \"n=\",len(rs), \"t=[\",min(ts),max(ts),\"] first3=\",[ (r[0],r[1],r[3]) for r in rs[:3]])\ndump(\"out_golden/events_event2d.bin\", 2000)\ndump(\"out_golden_real/frame_w0/events_event2d.bin\", 2000)\ndump(\"out_golden/evt_small_512.bin\", 512)\n",
+  "sha256": "9aeb50d6698246c5fc073e44acc5041b154a17a84e4ba4d2a30b744ac49e390e"
+}

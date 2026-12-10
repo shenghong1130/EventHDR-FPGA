@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/chk_evt_monotonic.py",
+  "text": "\"\"\"检查事件 bin 前 N 条记录的时间戳单调性（用于定位 ERROR_CODE=4）。\n\n记录布局（小端）：x@0 u16, y@2 u16, p@4 u8, pad@5-7, t@8 u64\n用法： python tools/chk_evt_monotonic.py out_golden/events_event2d.bin 500\n\"\"\"\nimport struct\nimport sys\n\npath = sys.argv[1] if len(sys.argv) > 1 else \"out_golden/events_event2d.bin\"\nn = int(sys.argv[2]) if len(sys.argv) > 2 else 500\n\nwith open(path, \"rb\") as f:\n    data = f.read(n * 16)\n\nprev = -1\nbad = []\nrecs = []\nfor i in range(len(data) // 16):\n    x, y, p, t = struct.unpack_from(\"<HHB3xQ\", data, i * 16)\n    recs.append((i, x, y, p, t))\n    if t < prev:\n        bad.append((i, prev, t, x, y))\n    prev = t\n\nprint(f\"file={path} 检查前 {len(recs)} 条\")\nprint(f\"非单调（t 下降）个数 = {len(bad)}\")\nfor b in bad[:8]:\n    print(f\"  idx={b[0]} t_prev={b[1]} t={b[2]} x={b[3]} y={b[4]}\")\nprint(\"records 124..134:\")\nfor r in recs[124:135]:\n    print(f\"  idx={r[0]} x={r[1]} y={r[2]} p={r[3]} t={r[4]}\")\n",
+  "sha256": "f9d53a227e9ee4b4a278e72a1011f16b2b4f93dd99c4312f71b83a39c7d212a7"
+}

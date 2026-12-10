@@ -1,0 +1,572 @@
+[
+  {
+    "name": "REG_ID",
+    "offset": "0x000",
+    "description": "详见读写解码源码",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 61,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 267
+  },
+  {
+    "name": "REG_VERSION",
+    "offset": "0x004",
+    "description": "详见读写解码源码",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 62,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 268
+  },
+  {
+    "name": "REG_CTRL",
+    "offset": "0x008",
+    "description": "bit0 START(自清 1拍), bit1 ABORT(1拍), bit2 IRQ_EN, bit3 SOFT_RESET(自清, 回读恒0)",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 63,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 188
+  },
+  {
+    "name": "REG_WINDOW_ID",
+    "offset": "0x00C",
+    "description": "详见读写解码源码",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 64,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 195
+  },
+  {
+    "name": "REG_WINDOW_END_LO",
+    "offset": "0x010",
+    "description": "详见读写解码源码",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 65,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 196
+  },
+  {
+    "name": "REG_WINDOW_END_HI",
+    "offset": "0x014",
+    "description": "详见读写解码源码",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 66,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 197
+  },
+  {
+    "name": "REG_WINDOW_US",
+    "offset": "0x018",
+    "description": "合法值 5000 / 10000（µs）；其他值拒绝写入并置 ERROR_CODE=5",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 67,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 198
+  },
+  {
+    "name": "REG_DROP_ROI",
+    "offset": "0x01C",
+    "description": "窗内但 ROI 越界丢弃数（DROPPED 的子集，统计用）",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 68,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 278
+  },
+  {
+    "name": "REG_FLAGS",
+    "offset": "0x024",
+    "description": "bit1 LDR_ENABLE, bit2 RESIZE3X3, bit3 LEGACY_ROUND, bit4 EVT_BIG_ENDIAN,",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 69,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 199
+  },
+  {
+    "name": "REG_ABSMAX",
+    "offset": "0x028",
+    "description": "详见读写解码源码",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 71,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 275
+  },
+  {
+    "name": "REG_ACCEPTED",
+    "offset": "0x02C",
+    "description": "详见读写解码源码",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 72,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 276
+  },
+  {
+    "name": "REG_DROPPED",
+    "offset": "0x030",
+    "description": "详见读写解码源码",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 73,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 277
+  },
+  {
+    "name": "REG_ERROR_CODE",
+    "offset": "0x034",
+    "description": "详见读写解码源码",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 74,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 279
+  },
+  {
+    "name": "REG_STATUS",
+    "offset": "0x038",
+    "description": "bit0 BUSY, bit1 EVENT_DONE, bit2 LDR_DONE, bit3 PAIR_READY,",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 75,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 280
+  },
+  {
+    "name": "REG_IRQ_STATUS",
+    "offset": "0x03C",
+    "description": "W1C",
+    "access": "W1C",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 79,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 194
+  },
+  {
+    "name": "REG_COMPLETED_WINDOW",
+    "offset": "0x040",
+    "description": "详见读写解码源码",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 80,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 314
+  },
+  {
+    "name": "REG_EVENT_OUT_BYTES",
+    "offset": "0x044",
+    "description": "详见读写解码源码",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 81,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 315
+  },
+  {
+    "name": "REG_LDR_OUT_BYTES",
+    "offset": "0x04C",
+    "description": "详见读写解码源码",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 82,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 316
+  },
+  {
+    "name": "REG_WATCHDOG_CYCLES",
+    "offset": "0x054",
+    "description": "详见读写解码源码",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 83,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 220
+  },
+  {
+    "name": "REG_EVENT_OUT_ADDR_LO",
+    "offset": "0x068",
+    "description": "详见读写解码源码",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 85,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 204
+  },
+  {
+    "name": "REG_EVENT_OUT_ADDR_HI",
+    "offset": "0x06C",
+    "description": "详见读写解码源码",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 86,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 205
+  },
+  {
+    "name": "REG_LDR_OUT_ADDR_LO",
+    "offset": "0x070",
+    "description": "详见读写解码源码",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 87,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 206
+  },
+  {
+    "name": "REG_LDR_OUT_ADDR_HI",
+    "offset": "0x074",
+    "description": "详见读写解码源码",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 88,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 207
+  },
+  {
+    "name": "REG_EVT_ADDR_LO",
+    "offset": "0x078",
+    "description": "本窗事件记录起始字节地址（PS 写时对齐得到）",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 89,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 200
+  },
+  {
+    "name": "REG_EVT_ADDR_HI",
+    "offset": "0x07C",
+    "description": "详见读写解码源码",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 90,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 201
+  },
+  {
+    "name": "REG_REC_COUNT",
+    "offset": "0x080",
+    "description": "本窗记录数",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 91,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 202
+  },
+  {
+    "name": "REG_SKEW_US",
+    "offset": "0x084",
+    "description": "v2：地址空置（解码已删 ✓，写被忽略 ✓）；宏保留供 TB/兼容引用 ✓",
+    "access": "保留/写忽略",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 92,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": null
+  },
+  {
+    "name": "REG_SCRATCH_A_LO",
+    "offset": "0x088",
+    "description": "详见读写解码源码",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 93,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 208
+  },
+  {
+    "name": "REG_SCRATCH_A_HI",
+    "offset": "0x08C",
+    "description": "详见读写解码源码",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 94,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 209
+  },
+  {
+    "name": "REG_SCRATCH_B_LO",
+    "offset": "0x090",
+    "description": "详见读写解码源码",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 95,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 210
+  },
+  {
+    "name": "REG_SCRATCH_B_HI",
+    "offset": "0x094",
+    "description": "详见读写解码源码",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 96,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 211
+  },
+  {
+    "name": "REG_APS_ADDR_LO",
+    "offset": "0x098",
+    "description": "详见读写解码源码",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 97,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 212
+  },
+  {
+    "name": "REG_APS_ADDR_HI",
+    "offset": "0x09C",
+    "description": "详见读写解码源码",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 98,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 213
+  },
+  {
+    "name": "REG_APS_STRIDE",
+    "offset": "0x0A0",
+    "description": "详见读写解码源码",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 99,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 214
+  },
+  {
+    "name": "REG_ROI_XY",
+    "offset": "0x0A4",
+    "description": "{y0[15:0], x0[15:0]}",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 100,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 215
+  },
+  {
+    "name": "REG_NUM_ENGINES",
+    "offset": "0x0A8",
+    "description": "详见读写解码源码",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 101,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 219
+  },
+  {
+    "name": "REG_HOT_EN",
+    "offset": "0x0D0",
+    "description": "[0]=使能热点剔除，[7:4]=有效坏点数(1..4)",
+    "access": "WO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 102,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 224
+  },
+  {
+    "name": "REG_HOT0",
+    "offset": "0x0D4",
+    "description": "{y[15:0], x[15:0]} ROI 归一化坐标",
+    "access": "WO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 103,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 228
+  },
+  {
+    "name": "REG_HOT1",
+    "offset": "0x0D8",
+    "description": "详见读写解码源码",
+    "access": "WO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 104,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 229
+  },
+  {
+    "name": "REG_HOT2",
+    "offset": "0x0DC",
+    "description": "详见读写解码源码",
+    "access": "WO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 105,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 230
+  },
+  {
+    "name": "REG_HOT3",
+    "offset": "0x0E0",
+    "description": "详见读写解码源码",
+    "access": "WO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 106,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 231
+  },
+  {
+    "name": "REG_HOT_DROP",
+    "offset": "0x0E4",
+    "description": "只读：被剔除的热点事件数",
+    "access": "保留/写忽略",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 107,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": null
+  },
+  {
+    "name": "REG_DBG_T0_LO",
+    "offset": "0x200",
+    "description": "RO：t0q[31:0]",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 117,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 297
+  },
+  {
+    "name": "REG_DBG_T0_HI",
+    "offset": "0x204",
+    "description": "RO：t0q[63:32]",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 118,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 298
+  },
+  {
+    "name": "REG_DBG_T1_LO",
+    "offset": "0x208",
+    "description": "RO：t1q[31:0]",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 119,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 299
+  },
+  {
+    "name": "REG_DBG_T1_HI",
+    "offset": "0x20C",
+    "description": "RO：t1q[63:32]",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 120,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 300
+  },
+  {
+    "name": "REG_DBG_FIRST_T",
+    "offset": "0x210",
+    "description": "RO：首条记录时间戳 cur_t[31:0]",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 121,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 301
+  },
+  {
+    "name": "REG_DBG_FIRST_XY",
+    "offset": "0x220",
+    "description": "RO：{y[15:0], x[15:0]}（原始坐标，未减 ROI）",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 122,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 302
+  },
+  {
+    "name": "REG_DBG_EVT_FLAGS",
+    "offset": "0x230",
+    "description": "RO：{seen,order_err,hot_hit,accept,in_roi,in_win,beat_buf_v,rsvd}",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 123,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 303
+  },
+  {
+    "name": "REG_EXP_END_LO",
+    "offset": "0x0E8",
+    "description": "曝光结束（µs）低 32 位",
+    "access": "WO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 124,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 221
+  },
+  {
+    "name": "REG_EXP_END_HI",
+    "offset": "0x0EC",
+    "description": "曝光结束 高 32 位",
+    "access": "WO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 125,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 222
+  },
+  {
+    "name": "REG_FRAME_SPAN",
+    "offset": "0x0F0",
+    "description": "整帧时间（µs），用于算 center",
+    "access": "WO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 126,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 223
+  },
+  {
+    "name": "REG_CLEAR_CTRL",
+    "offset": "0x100",
+    "description": "bit0 EN(窗口开始自动清本窗面), bit1 手动触发(自清), bit2 双面(清两面)",
+    "access": "RW",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 129,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 226
+  },
+  {
+    "name": "REG_CLEAR_ADDR_LO",
+    "offset": "0x104",
+    "description": "只读：本次清零的起始地址（低 32 位）",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 130,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 288
+  },
+  {
+    "name": "REG_CLEAR_ADDR_HI",
+    "offset": "0x108",
+    "description": "只读：本次清零的起始地址（高 32 位）",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 131,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 289
+  },
+  {
+    "name": "REG_CLEAR_LEN",
+    "offset": "0x10C",
+    "description": "清零字节数（0 = 用默认 EFHI_SCRATCH_BYTES）",
+    "access": "WO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 132,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 227
+  },
+  {
+    "name": "REG_CLEAR_CYCLES",
+    "offset": "0x110",
+    "description": "只读：清零耗时拍数（app 打点用）",
+    "access": "RO",
+    "path": "graduation_project/rtl/efhi_preprocess_defs.svh",
+    "line": 133,
+    "decodePath": "graduation_project/rtl/ctrl_regs_axi_lite.sv",
+    "decodeLine": 290
+  }
+]

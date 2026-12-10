@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/clean_skid.py",
+  "text": "# 清理 skid 方案残留（改用\"冻结消费\"即可，管线在飞 3 拍 < GRP_BEATS=4）\nimport io\n\nP = 'rtl/rtl/absmax_quant.sv'\ns = io.open(P, encoding='utf-8').read()\norig = s\n\ns = s.replace(\"      skid_v     <= 1'b0;\\n\", \"\")\ns = s.replace(\" && !skid_v) begin\", \") begin\")\n\nio.open(P, 'w', encoding='utf-8', newline='').write(s)\nprint('cleaned' if s != orig else 'no change')\n",
+  "sha256": "cbb8951ce69c78799c8c7c6cadcdb9aba23481d4debb8f6c7dd1562cfbabfaf8"
+}

@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/sc_single_beat.py",
+  "text": "# SC 改\"单笔模式\"：lo / hi 各一笔 4 字节事务（不再用 2-beat 合并窄写）\n#   目的：验证\"PS 拒绝 4B 窄写的 2-beat 合并形式\"这一假设\n#   A/B：把 SC_SINGLE_BEAT 改回 0 即恢复原 2-beat 合并路径\nimport io\n\nP = 'rtl/rtl/axi_master_mux_multi.sv'\ns = io.open(P, encoding='utf-8').read()\n\nold = \"  wire         sc_2beat_ok = (sc_addr_q[11:0] != 12'hFFC);\"\nassert old in s, 'sc_2beat_ok anchor miss'\n\nnew = \"\"\"  // ★ 2026-10-21：板上 ERR_AXI（BRESP 非 OKAY 173 次）首错落在 SC 的 4 字节窄写上。\n  //   先把 SC 切成\"一律单笔\"（lo / hi 各一笔 4B 事务），绕开 2-beat 合并窄写。\n  //   A/B：SC_SINGLE_BEAT 改 0 即恢复原 2-beat 合并路径。\n  localparam bit SC_SINGLE_BEAT = 1'b1;\n  wire         sc_2beat_ok = !SC_SINGLE_BEAT && (sc_addr_q[11:0] != 12'hFFC);\"\"\"\n\ns = s.replace(old, new, 1)\nio.open(P, 'w', encoding='utf-8', newline='\\n').write(s)\nprint('SC single-beat mode enabled')\n",
+  "sha256": "f21a56f0e3799b52619f39f65be9117beb30c7bb9ddd6c685655b6124d9b8e9c"
+}

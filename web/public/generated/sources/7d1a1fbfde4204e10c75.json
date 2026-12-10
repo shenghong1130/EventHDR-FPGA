@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_tmin.py",
+  "text": "import struct, os\np = \"out_golden_real/frame_w0/events_event2d.bin\"\nn = os.path.getsize(p)//16\nd = open(p,\"rb\").read()\ntmin = min(struct.unpack_from(\"<HHB3xQ\", d, i*16)[3] for i in range(n))\nprint(\"nrec=\", n, \"tmin=\", tmin, \"t_end=\", tmin+10000)\n",
+  "sha256": "a9e2af2e0bd7648ffe7880f1c28a02e2931fb77ab730f526fa550327d91b584a"
+}

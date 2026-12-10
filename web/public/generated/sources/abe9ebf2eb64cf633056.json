@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_mv_clr.py",
+  "text": "import io,re\np=\"rtl/tb/tb_ui_conc.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\n# ?????????? \"  // ?177\" ? \"  int unsigned p_aps = 1;\" ???\nm=re.search(r\"  // ?177?? UI ??.*?\\n  int unsigned p_aps = 1;\", s, re.S)\nif m:\n    block=m.group(0).replace(\"  int unsigned p_aps = 1;\",\"\")\n    s=s.replace(m.group(0),\"  int unsigned p_aps = 1;\")\n    # ?? ui_async_bridge ????\n    s=s.replace(\"  // ------------------------------------------------ ui_async_bridge\",\n                block+\"\\n  // ------------------------------------------------ ui_async_bridge\",1)\n    io.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\n    print(\"block moved\")\nelse:\n    print(\"block not found\")\n",
+  "sha256": "8d11d5acca4f575fe9389594b5580b7b20e70ae2758e99fa3207aafa4fc0ab31"
+}

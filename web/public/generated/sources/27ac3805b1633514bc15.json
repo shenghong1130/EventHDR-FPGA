@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_mv_clr2.py",
+  "text": "import io,re\np=\"rtl/tb/tb_ui_conc.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\nm=re.search(r\"  wire sel_clr.*?  assign ui_wr_commit[^\\n]*\\n\", s, re.S)\nif m and \"ui_async_bridge #\" in s:\n    blk=m.group(0)\n    s=s.replace(blk,\"\")\n    s=s.replace(\"  ui_async_bridge #(\", blk+\"\\n  ui_async_bridge #(\",1)\n    io.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\n    print(\"moved assigns, len\",len(blk))\nelse:\n    print(\"no match\", bool(m), \"ui_async_bridge #\" in s)\n",
+  "sha256": "355ff821112fe40b25d7a69a6b9ee1e938e3a3c76b019ed783e25e53a3d59f5a"
+}

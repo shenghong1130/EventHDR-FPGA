@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_fix_conc.py",
+  "text": "import io\np=\"rtl/tb/tb_ui_conc.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\ns=s.replace(\"if (axi_arvalid; axi_arready)\",\"if (axi_arvalid & axi_arready)\")\ns=s.replace(\"if (axi_wvalid; axi_wready; axi_wlast)\",\"if (axi_wvalid & axi_wready & axi_wlast)\")\ns=s.replace(\"if (axi_wvalid; axi_wready)\",\"if (axi_wvalid & axi_wready)\")\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nimport re\nbad=[l for l in s.split(\"\\n\") if \"; axi_\" in l or \" ; axi\" in l]\nprint(\"remaining bad:\", bad[:3])\n",
+  "sha256": "d58a069987cc30a07620f86c9b7e7366afb7f3f47f49478836b9baf3189c47a9"
+}

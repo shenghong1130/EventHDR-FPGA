@@ -1,0 +1,50 @@
+{
+  "name": "EventHDR-FPGA Explorer",
+  "generatedAt": "2026-12-10T15:23:11.570684+00:00",
+  "root": "graduation_project",
+  "fileCount": 470,
+  "indexedFiles": 473,
+  "rtlCount": 21,
+  "testbenchCount": 34,
+  "functionsCount": 176,
+  "snapshotPolicy": "白名单工程文本按需加载，不复制大型原始二进制",
+  "elaboration": "词法提取 + 人工核对顶层路由；未运行 Vivado 展开",
+  "issues": [
+    {
+      "title": "没有 Git 元数据",
+      "detail": "当前路径无法 git status；使用 SHA256 基线检查只读原工程。"
+    },
+    {
+      "title": "gen_golden_real.py 为空",
+      "detail": "真实数据生成入口未随资料包交付；不可视为可运行脚本。"
+    },
+    {
+      "title": "sw/ 与 ip_repo/ 为空",
+      "detail": "PS 应用和已打包 IP 不在当前交付中。"
+    },
+    {
+      "title": "旧文档与实现有差异",
+      "detail": "旧版 30 FPS / PS resize / B=16 / HPM0_LPD 被后续 v2、B=28 和 HPM0_FPD 实现取代。"
+    },
+    {
+      "title": "完整 BD 数据验证受限",
+      "detail": "2026-11-02 交接记录指出 PS VIP 数据注入受限、上板 ACCEPTED=0 尚未定位。本次未重跑硬件验证。"
+    },
+    {
+      "title": "CLEAR_CTRL 注释超出解码实现",
+      "detail": "宏注释含手动/双面清零 bit1/2，当前 ctrl_regs 写解码只接收 bit0。"
+    },
+    {
+      "title": "构建脚本仍引用旧布局",
+      "detail": "package_ip.tcl 假设 rtl/rtl 与未交付的 Verilog wrapper；增量脚本依赖既有 fpga/vivado_proj_t22 等目录。尚不能直接重建最新 BD/bitstream。"
+    },
+    {
+      "title": "Python 与 RTL 的饱和时序不同",
+      "detail": "Python 在 int64 中累加后最终 clip；RTL 每次更新 sat_add32。溢出后反向贡献时可能不等价。"
+    },
+    {
+      "title": "Golden 清单与文件不一致",
+      "detail": "6 组数据存在 Manifest 大小/哈希不符或声明资产缺失；frame_w1 的 Q12/INT8 也不符。查看数据浏览器的文件与校验页；未修改原数据。"
+    }
+  ]
+}

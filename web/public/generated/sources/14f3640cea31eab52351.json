@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_conn2.py",
+  "text": "import io,re\np=\"rtl/rtl/efhi_preprocess_top.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\nif \".dbg_abs_flags(\" not in s:\n    # ?? dbg_void_cnt ???????????\n    m=re.search(r\"^[ \\t]*\\.dbg_void_cnt\\([^\\n]*\\n\", s, re.M)\n    if m:\n        line=m.group(0)\n        s=s.replace(line, line +\n          \"  .dbg_last_beats(abs_total_beats), .dbg_last_addr(abs_iss_cnt), .dbg_abs_flags(abs_flags),\\n\",1)\n        io.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\n        print(\"connected after:\", line.strip())\n    else:\n        print(\"anchor not found\")\nelse:\n    print(\"already connected\")\n",
+  "sha256": "8bc806034e02d91adc4987191de389a6123fa88d1fac398ef7b50dc0c2a0c106"
+}

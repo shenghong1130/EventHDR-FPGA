@@ -1,0 +1,2 @@
+# Preserve exact file bytes: project manifests verify source SHA-256 hashes.
+* -text

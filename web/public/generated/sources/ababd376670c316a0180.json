@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/add_probe13.py",
+  "text": "# 在 TB 的 probe12 后追加 probe13：DUT 的写上下文 FIFO 记账\nimport io\n\nP = 'rtl/tb/tb_efhi_preprocess.sv'\ns = io.open(P, encoding='utf-8').read()\n\nanchor = '        $display(\"[tb] probe12(ddr从设备)'\ni = s.find(anchor)\nassert i > 0, 'probe12 not found'\n# 找到该 $display 语句结尾（以 ');' + 换行 结束）\nj = s.find(');', i) + 2\nline_end = s.find('\\n', j) + 1\n\nadd = ('        $display(\"[tb] probe13(mux写记账): wr_st=%0d wr_fifo_cnt=%0d wr_empty=%b '\n       'wr_full=%b | aw_hs=%0d b_hs=%0d c_push=%0d c_pop=%0d orphan=%0d\",\\n'\n       '                 dut.u_axi_mux.wr_st, dut.u_axi_mux.wr_fifo_cnt, dut.u_axi_mux.wr_empty,\\n'\n       '                 dut.u_axi_mux.wr_full, dut.u_axi_mux.aw_hs, dut.u_axi_mux.b_hs,\\n'\n       '                 c_push, c_pop, c_orphan);\\n')\n\ns = s[:line_end] + add + s[line_end:]\nio.open(P, 'w', encoding='utf-8', newline='').write(s)\nprint('probe13 added')\n",
+  "sha256": "7080709b6dbb0976ed4d2883c17e611136dc3f8acc7f6db29df718c8bfbc16cb"
+}

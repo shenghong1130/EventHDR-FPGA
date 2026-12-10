@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_fix_off2.py",
+  "text": "import io\np=\"rtl/tb/tb_ui_conc.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\nn=s.count(\"logic        out_req_eff;\")\ns=s.replace(\"  logic        out_req_eff;\\n\",\"\")\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"removed:\", n, \"remaining:\", s.count(\"logic        out_req_eff;\"))\n",
+  "sha256": "40e435aa628a400e484ccb7f06a876629b03db469a90bd314b9a484311d6f67f"
+}

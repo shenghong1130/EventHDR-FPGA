@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_patch_tb3.py",
+  "text": "import io\np=\"rtl/tb/tb_ui_path.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\nif \"assign br_rd_ready\" not in s:\n    s=s.replace(\"\"\"  int unsigned asked_beats = 0;\"\"\",\n\"\"\"  // ------------------------------------------------ ??????170?\n  int unsigned beat_idx = 0;\n  always @(posedge clk) begin\n    if (!rst_n) begin\n      stall    <= 1'b0;\n      beat_idx <= 0;\n    end else begin\n      if (br_rd_valid; br_rd_ready) beat_idx <= beat_idx + 1;\n      if (p_stall > 0)    stall <= (($urandom_range(0,99)) < p_stall);\n      else if (p_gap > 0) stall <= ((beat_idx % p_gap) == (p_gap - 1));\n      else                stall <= 1'b0;\n    end\n  end\n\n  assign ui_rd_valid = br_rd_valid;\n  assign ui_rd_data  = br_rd_data;\n  assign ui_rd_last  = br_rd_last;\n  assign br_rd_ready = ui_rd_ready && !stall;   // ??? ready????????\n\n  int unsigned asked_beats = 0;\"\"\")\n    io.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\n    print(\"gate inserted\")\nelse:\n    print(\"already present\")\n",
+  "sha256": "db6b7d5adbb3edb8a2dc707c7c0f961435595410db7b05fdfef45be16e0b323d"
+}

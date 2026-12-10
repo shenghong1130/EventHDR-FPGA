@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_fix_cmd2.py",
+  "text": "import io\nq=\"rtl/rtl/efhi_preprocess_top.sv\"\nt=io.open(q,encoding=\"utf-8\").read()\nt=t.replace(\"  logic ui_ack_d;\\n  always_ff @(posedge clk or negedge dp_reset_n) begin\\n    if (!dp_reset_n) begin ui_cmd_cnt <= 16'd0; ui_ack_d <= 1'b0; end\",\n            \"  always_ff @(posedge clk or negedge dp_reset_n) begin\\n    if (!dp_reset_n) begin ui_cmd_cnt <= 16'd0; end\")\nt=t.replace(\"      ui_ack_d <= ui_rd_ack;\\n      if (ui_rd_ack & ~ui_ack_d) begin\\n        if (ui_cmd_cnt != 16'hFFFF) ui_cmd_cnt <= ui_cmd_cnt + 16'd1;\\n      end\\n    end\\n  end\",\n            \"      if (ui_rd_ack & ~ui_ack_d) begin\\n        if (ui_cmd_cnt != 16'hFFFF) ui_cmd_cnt <= ui_cmd_cnt + 16'd1;\\n      end\\n    end\\n  end\")\nio.open(q,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(t)\nprint(\"decl removed\")\n",
+  "sha256": "d9cb33a39c42893e4e8a0e963f3482991cf9659c40a47e6a4d8a03eea5332c07"
+}

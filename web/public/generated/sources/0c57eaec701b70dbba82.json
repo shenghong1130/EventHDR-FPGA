@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/fix_matrix_e.py",
+  "text": "# 修 stage_E：vsim 必须指定 design unit，否则跑的是上一次 elaborate 的设计\nimport io\n\nP = 'tools/run_matrix.py'\ns = io.open(P, encoding='utf-8').read()\n\nold = '    t = vsim(\"run_slv.do\", \"\", \"mx_E.log\")'\nnew = (\n    '    subprocess.run(\\'vsim -c -do \"run -all; quit -f\" work.tb_axi_slv_selfcheck'\n    ' < NUL > \"mx_E.log\" 2>&1\\', shell=True, cwd=MSIM)\\n'\n    '    t = open(os.path.join(MSIM, \"mx_E.log\"), encoding=\"utf-8\", errors=\"ignore\").read()'\n)\n\nif old not in s:\n    print('MISS anchor')\nelse:\n    s = s.replace(old, new)\n    io.open(P, 'w', encoding='utf-8', newline='').write(s)\n    print('stage_E fixed')\n",
+  "sha256": "faa621aef642d05dceed634a89600f7f9a406a90a304e3466289207a828134d2"
+}

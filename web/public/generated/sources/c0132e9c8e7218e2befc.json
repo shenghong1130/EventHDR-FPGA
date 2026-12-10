@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_patch_tb5.py",
+  "text": "import io\np=\"rtl/tb/tb_ui_path.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\n# ????\"????\"????br_rd_valid & br_rd_ready????? mux ???? ready\ns=s.replace(\"if (ui_rd_valid & ui_rd_ready) seen_beats <= seen_beats + 1;\",\n            \"if (br_rd_valid & br_rd_ready) seen_beats <= seen_beats + 1;\")\ns=s.replace(\"if (ui_rd_valid && ui_rd_ready) seen_beats <= seen_beats + 1;\",\n            \"if (br_rd_valid && br_rd_ready) seen_beats <= seen_beats + 1;\")\n# ??? SEEN>?? ??\ns=s.replace(\"\"\"    else if (asked_beats == p_beats && seen_beats < p_beats)\"\"\",\n\"\"\"    else if (asked_beats == p_beats && seen_beats > p_beats)\n      $display(\"[ui] TEST_FAIL: ?? %0d ??SEEN > ???\", seen_beats - p_beats);\n    else if (asked_beats == p_beats && seen_beats < p_beats)\"\"\")\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"counter fixed\")\n",
+  "sha256": "aa09d862a583f567708fb42ed61a42619f131792b5baeff77324fdd6348cca5d"
+}

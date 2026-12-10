@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/scripts/export_xsa.tcl",
+  "text": "# ============================================================================\n#  export_xsa.tcl —— 导出 XSA（含 bitstream），给 Vitis 做 platform / FSBL / 应用\n#     vivado -mode batch -source fpga/export_xsa.tcl\n#  产物：fpga/efhi_axu15eg.xsa\n#  说明：\n#    · -fixed 表示硬件已固定（BD 地址映射、PS 配置都写死在 XSA 里）\n#    · -include_bit 把 system_wrapper.bit 打进 XSA，FSBL 会随 BOOT.BIN 一起加载 PL\n# ============================================================================\nset script_dir [file normalize [file dirname [info script]]]\nopen_project [file join $script_dir vivado_proj efhi_axu15eg.xpr]\nputs \"=== impl status: [get_property STATUS [get_runs impl_1]] ===\"\nif {[get_property PROGRESS [get_runs impl_1]] ne \"100%\"} {\n    error \"先跑 fpga/run_impl.tcl（impl_1 未完成）\"\n}\nopen_run impl_1\nset xsa [file join $script_dir efhi_axu15eg.xsa]\nwrite_hw_platform -fixed -include_bit -force $xsa\nputs \"=== XSA: $xsa ([file size $xsa] bytes) ===\"\n",
+  "sha256": "69026ced5b6c7bb6fd0f1001132c6836b74dd9c13c99b316597e3206d1f95cb7"
+}

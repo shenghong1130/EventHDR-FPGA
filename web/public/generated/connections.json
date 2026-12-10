@@ -1,0 +1,2886 @@
+[
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "window_us",
+    "source": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "window_us",
+      "direction": "output",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "window_us",
+      "direction": "input",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "evt_addr",
+    "source": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "evt_addr",
+      "direction": "output",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "evt_addr",
+      "direction": "input",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "rec_count",
+    "source": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "rec_count",
+      "direction": "output",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "rec_count",
+      "direction": "input",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "event_out_addr",
+    "source": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "event_out_addr",
+      "direction": "output",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_absmax_quant",
+      "module": "absmax_quant",
+      "port": "out_addr",
+      "direction": "input",
+      "line": 624,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ldr_out_addr",
+    "source": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "ldr_out_addr",
+      "direction": "output",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ldr",
+      "module": "ldr_path",
+      "port": "out_addr",
+      "direction": "input",
+      "line": 650,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "aps_addr",
+    "source": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "aps_addr",
+      "direction": "output",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ldr",
+      "module": "ldr_path",
+      "port": "aps_base",
+      "direction": "input",
+      "line": 650,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "aps_stride",
+    "source": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "aps_stride",
+      "direction": "output",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ldr",
+      "module": "ldr_path",
+      "port": "aps_stride",
+      "direction": "input",
+      "line": 650,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "hot_en_r",
+    "source": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "o_hot_en",
+      "direction": "output",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "hot_en",
+      "direction": "input",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "hot0_r",
+    "source": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "o_hot0",
+      "direction": "output",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "hot_xy0",
+      "direction": "input",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "hot1_r",
+    "source": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "o_hot1",
+      "direction": "output",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "hot_xy1",
+      "direction": "input",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "hot2_r",
+    "source": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "o_hot2",
+      "direction": "output",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "hot_xy2",
+      "direction": "input",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "hot3_r",
+    "source": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "o_hot3",
+      "direction": "output",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "hot_xy3",
+      "direction": "input",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "evt_hot_drop",
+    "source": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "hot_drop",
+      "direction": "output",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "i_hot_drop",
+      "direction": "input",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ldr_dbg_r0",
+    "source": {
+      "instance": "u_ldr",
+      "module": "ldr_path",
+      "port": "dbg_r0_beats",
+      "direction": "output",
+      "line": 650,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "i_dbg_r0",
+      "direction": "input",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ldr_dbg_r1",
+    "source": {
+      "instance": "u_ldr",
+      "module": "ldr_path",
+      "port": "dbg_r1_beats",
+      "direction": "output",
+      "line": 650,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "i_dbg_r1",
+      "direction": "input",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ldr_dbg_r1a",
+    "source": {
+      "instance": "u_ldr",
+      "module": "ldr_path",
+      "port": "dbg_r1_addr",
+      "direction": "output",
+      "line": 650,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "i_dbg_r1a",
+      "direction": "input",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ldr_dbg_col_a",
+    "source": {
+      "instance": "u_ldr",
+      "module": "ldr_path",
+      "port": "dbg_col_a",
+      "direction": "output",
+      "line": 650,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "i_dbg_col_a",
+      "direction": "input",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ldr_dbg_col_b",
+    "source": {
+      "instance": "u_ldr",
+      "module": "ldr_path",
+      "port": "dbg_col_b",
+      "direction": "output",
+      "line": 650,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "i_dbg_col_b",
+      "direction": "input",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ldr_dbg_sum",
+    "source": {
+      "instance": "u_ldr",
+      "module": "ldr_path",
+      "port": "dbg_sum",
+      "direction": "output",
+      "line": 650,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "i_dbg_sum",
+      "direction": "input",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "dbg5_state",
+    "source": {
+      "instance": "u_axi_mux",
+      "module": "axi_master_mux_multi",
+      "port": "axi_err_sub",
+      "direction": "output",
+      "line": 1104,
+      "configurations": [
+        "default",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "dbg5_state",
+      "direction": "input",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "dbg6_state",
+    "source": {
+      "instance": "u_axi_mux",
+      "module": "axi_master_mux_multi",
+      "port": "axi_err_addr",
+      "direction": "output",
+      "line": 1104,
+      "configurations": [
+        "default",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "dbg6_state",
+      "direction": "input",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "evt_dbg_t0",
+    "source": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "dbg_t0",
+      "direction": "output",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "dbg8_t0",
+      "direction": "input",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "evt_dbg_t1",
+    "source": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "dbg_t1",
+      "direction": "output",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "dbg8_t1",
+      "direction": "input",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "evt_dbg_first_t",
+    "source": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "dbg_first_t",
+      "direction": "output",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "dbg8_first_t",
+      "direction": "input",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "evt_dbg_first_xy",
+    "source": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "dbg_first_xy",
+      "direction": "output",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "dbg8_first_xy",
+      "direction": "input",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "evt_dbg_flags",
+    "source": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "dbg_flags",
+      "direction": "output",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "dbg8_flags",
+      "direction": "input",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "roi_x0",
+    "source": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "roi_x0",
+      "direction": "output",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "roi_x0",
+      "direction": "input",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "roi_x0",
+    "source": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "roi_x0",
+      "direction": "output",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ldr",
+      "module": "ldr_path",
+      "port": "roi_x0",
+      "direction": "input",
+      "line": 650,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "roi_y0",
+    "source": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "roi_y0",
+      "direction": "output",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "roi_y0",
+      "direction": "input",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "roi_y0",
+    "source": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "roi_y0",
+      "direction": "output",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ldr",
+      "module": "ldr_path",
+      "port": "roi_y0",
+      "direction": "input",
+      "line": 650,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "num_engines",
+    "source": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "num_engines",
+      "direction": "output",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_eng",
+      "module": "accum_engine",
+      "port": "num_engines",
+      "direction": "input",
+      "line": 1343,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "drop_roi",
+    "source": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "drop_roi",
+      "direction": "output",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "st_drop_roi",
+      "direction": "input",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "clr_cycles",
+    "source": {
+      "instance": "u_clear",
+      "module": "scratch_clear",
+      "port": "cycles",
+      "direction": "output",
+      "line": 360,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ctrl",
+      "module": "ctrl_regs_axi_lite",
+      "port": "i_clear_cycles",
+      "direction": "input",
+      "line": 308,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "clr_wr_req",
+    "source": {
+      "instance": "u_clear",
+      "module": "scratch_clear",
+      "port": "wr_req",
+      "direction": "output",
+      "line": 360,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "out_wr_req",
+      "direction": "input",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "clr_wr_addr",
+    "source": {
+      "instance": "u_clear",
+      "module": "scratch_clear",
+      "port": "wr_addr",
+      "direction": "output",
+      "line": 360,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "out_wr_addr",
+      "direction": "input",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "clr_wr_beats",
+    "source": {
+      "instance": "u_clear",
+      "module": "scratch_clear",
+      "port": "wr_beats",
+      "direction": "output",
+      "line": 360,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "out_wr_beats",
+      "direction": "input",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "clr_wr_zero",
+    "source": {
+      "instance": "u_clear",
+      "module": "scratch_clear",
+      "port": "wr_zero",
+      "direction": "output",
+      "line": 360,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "out_wr_zero",
+      "direction": "input",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ev_valid",
+    "source": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "ev_valid",
+      "direction": "output",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_q12",
+      "module": "q12_weight",
+      "port": "valid",
+      "direction": "input",
+      "line": 605,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ev_x",
+    "source": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "ev_x",
+      "direction": "output",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_eng",
+      "module": "accum_engine",
+      "port": "ev_x",
+      "direction": "input",
+      "line": 1343,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ev_y",
+    "source": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "ev_y",
+      "direction": "output",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_eng",
+      "module": "accum_engine",
+      "port": "ev_y",
+      "direction": "input",
+      "line": 1343,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ev_p",
+    "source": {
+      "instance": "u_evt_reader",
+      "module": "evt_reader",
+      "port": "ev_p",
+      "direction": "output",
+      "line": 564,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_eng",
+      "module": "accum_engine",
+      "port": "ev_p",
+      "direction": "input",
+      "line": 1343,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "q_bin_l",
+    "source": {
+      "instance": "u_q12",
+      "module": "q12_weight",
+      "port": "bin_l_flat",
+      "direction": "output",
+      "line": 605,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_eng",
+      "module": "accum_engine",
+      "port": "ev_bin_l",
+      "direction": "input",
+      "line": 1343,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "q_wl",
+    "source": {
+      "instance": "u_q12",
+      "module": "q12_weight",
+      "port": "w_l_flat",
+      "direction": "output",
+      "line": 605,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_eng",
+      "module": "accum_engine",
+      "port": "ev_w_l",
+      "direction": "input",
+      "line": 1343,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "q_wr",
+    "source": {
+      "instance": "u_q12",
+      "module": "q12_weight",
+      "port": "w_r_flat",
+      "direction": "output",
+      "line": 605,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_eng",
+      "module": "accum_engine",
+      "port": "ev_w_r",
+      "direction": "input",
+      "line": 1343,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "scan_rd_req",
+    "source": {
+      "instance": "u_absmax_quant",
+      "module": "absmax_quant",
+      "port": "rd_req",
+      "direction": "output",
+      "line": 624,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "scan_rd_req",
+      "direction": "input",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "scan_rd_addr",
+    "source": {
+      "instance": "u_absmax_quant",
+      "module": "absmax_quant",
+      "port": "rd_addr",
+      "direction": "output",
+      "line": 624,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "scan_rd_addr",
+      "direction": "input",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "scan_rd_beats",
+    "source": {
+      "instance": "u_absmax_quant",
+      "module": "absmax_quant",
+      "port": "rd_beats",
+      "direction": "output",
+      "line": 624,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "scan_rd_beats",
+      "direction": "input",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "dm_ev_cmd_tdata",
+    "source": {
+      "instance": "u_dm_ev_cmd",
+      "module": "dm_cmd_seq",
+      "port": "cmd_tdata",
+      "direction": "output",
+      "line": 854,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_dm_ev",
+      "module": "axi_datamover_mm2s",
+      "port": "cmd_tdata",
+      "direction": "input",
+      "line": 884,
+      "configurations": [
+        "default",
+        "serial"
+      ]
+    },
+    "configurations": [
+      "default",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "dm_ev_cmd_tdata",
+    "source": {
+      "instance": "u_dm_ev_cmd",
+      "module": "dm_cmd_seq",
+      "port": "cmd_tdata",
+      "direction": "output",
+      "line": 854,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_dm_ev",
+      "module": "axi_datamover_model",
+      "port": "cmd_tdata",
+      "direction": "input",
+      "line": 879,
+      "configurations": [
+        "native_sim"
+      ]
+    },
+    "configurations": [
+      "native_sim"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "dm_ev_cmd_tdata",
+    "source": {
+      "instance": "u_dm_ev_cmd",
+      "module": "dm_cmd_seq",
+      "port": "cmd_tdata",
+      "direction": "output",
+      "line": 854,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_dm_ev",
+      "module": "axi_datamover_mm2s",
+      "port": "cmd_tdata",
+      "direction": "input",
+      "line": 877,
+      "configurations": [
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "native_sim_real_dm"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "dm_ev_cmd_tvalid",
+    "source": {
+      "instance": "u_dm_ev_cmd",
+      "module": "dm_cmd_seq",
+      "port": "cmd_tvalid",
+      "direction": "output",
+      "line": 854,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_dm_ev",
+      "module": "axi_datamover_mm2s",
+      "port": "cmd_tvalid",
+      "direction": "input",
+      "line": 884,
+      "configurations": [
+        "default",
+        "serial"
+      ]
+    },
+    "configurations": [
+      "default",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "dm_ev_cmd_tvalid",
+    "source": {
+      "instance": "u_dm_ev_cmd",
+      "module": "dm_cmd_seq",
+      "port": "cmd_tvalid",
+      "direction": "output",
+      "line": 854,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_dm_ev",
+      "module": "axi_datamover_model",
+      "port": "cmd_tvalid",
+      "direction": "input",
+      "line": 879,
+      "configurations": [
+        "native_sim"
+      ]
+    },
+    "configurations": [
+      "native_sim"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "dm_ev_cmd_tvalid",
+    "source": {
+      "instance": "u_dm_ev_cmd",
+      "module": "dm_cmd_seq",
+      "port": "cmd_tvalid",
+      "direction": "output",
+      "line": 854,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_dm_ev",
+      "module": "axi_datamover_mm2s",
+      "port": "cmd_tvalid",
+      "direction": "input",
+      "line": 877,
+      "configurations": [
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "native_sim_real_dm"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "dm_ev_cmd_tready",
+    "source": {
+      "instance": "u_dm_ev",
+      "module": "axi_datamover_mm2s",
+      "port": "cmd_tready",
+      "direction": "output",
+      "line": 884,
+      "configurations": [
+        "default",
+        "serial"
+      ]
+    },
+    "target": {
+      "instance": "u_dm_ev_cmd",
+      "module": "dm_cmd_seq",
+      "port": "cmd_tready",
+      "direction": "input",
+      "line": 854,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "dm_ev_cmd_tready",
+    "source": {
+      "instance": "u_dm_ev",
+      "module": "axi_datamover_model",
+      "port": "cmd_tready",
+      "direction": "output",
+      "line": 879,
+      "configurations": [
+        "native_sim"
+      ]
+    },
+    "target": {
+      "instance": "u_dm_ev_cmd",
+      "module": "dm_cmd_seq",
+      "port": "cmd_tready",
+      "direction": "input",
+      "line": 854,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "native_sim"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "dm_ev_cmd_tready",
+    "source": {
+      "instance": "u_dm_ev",
+      "module": "axi_datamover_mm2s",
+      "port": "cmd_tready",
+      "direction": "output",
+      "line": 877,
+      "configurations": [
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_dm_ev_cmd",
+      "module": "dm_cmd_seq",
+      "port": "cmd_tready",
+      "direction": "input",
+      "line": 854,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "native_sim_real_dm"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "dm_aps_cmd_tdata",
+    "source": {
+      "instance": "u_dm_aps_cmd",
+      "module": "dm_cmd_seq",
+      "port": "cmd_tdata",
+      "direction": "output",
+      "line": 998,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_dm_aps",
+      "module": "axi_datamover_mm2s",
+      "port": "cmd_tdata",
+      "direction": "input",
+      "line": 1023,
+      "configurations": [
+        "default",
+        "serial"
+      ]
+    },
+    "configurations": [
+      "default",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "dm_aps_cmd_tdata",
+    "source": {
+      "instance": "u_dm_aps_cmd",
+      "module": "dm_cmd_seq",
+      "port": "cmd_tdata",
+      "direction": "output",
+      "line": 998,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_dm_aps",
+      "module": "axi_datamover_model",
+      "port": "cmd_tdata",
+      "direction": "input",
+      "line": 1019,
+      "configurations": [
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "dm_aps_cmd_tvalid",
+    "source": {
+      "instance": "u_dm_aps_cmd",
+      "module": "dm_cmd_seq",
+      "port": "cmd_tvalid",
+      "direction": "output",
+      "line": 998,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_dm_aps",
+      "module": "axi_datamover_mm2s",
+      "port": "cmd_tvalid",
+      "direction": "input",
+      "line": 1023,
+      "configurations": [
+        "default",
+        "serial"
+      ]
+    },
+    "configurations": [
+      "default",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "dm_aps_cmd_tvalid",
+    "source": {
+      "instance": "u_dm_aps_cmd",
+      "module": "dm_cmd_seq",
+      "port": "cmd_tvalid",
+      "direction": "output",
+      "line": 998,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_dm_aps",
+      "module": "axi_datamover_model",
+      "port": "cmd_tvalid",
+      "direction": "input",
+      "line": 1019,
+      "configurations": [
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "dm_aps_cmd_tready",
+    "source": {
+      "instance": "u_dm_aps",
+      "module": "axi_datamover_mm2s",
+      "port": "cmd_tready",
+      "direction": "output",
+      "line": 1023,
+      "configurations": [
+        "default",
+        "serial"
+      ]
+    },
+    "target": {
+      "instance": "u_dm_aps_cmd",
+      "module": "dm_cmd_seq",
+      "port": "cmd_tready",
+      "direction": "input",
+      "line": 998,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "dm_aps_cmd_tready",
+    "source": {
+      "instance": "u_dm_aps",
+      "module": "axi_datamover_model",
+      "port": "cmd_tready",
+      "direction": "output",
+      "line": 1019,
+      "configurations": [
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_dm_aps_cmd",
+      "module": "dm_cmd_seq",
+      "port": "cmd_tready",
+      "direction": "input",
+      "line": 998,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "native_sim",
+      "native_sim_real_dm"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_rd_req",
+    "source": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_rd_req",
+      "direction": "output",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "rd_req",
+      "direction": "input",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_rd_addr",
+    "source": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_rd_addr",
+      "direction": "output",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "rd_addr",
+      "direction": "input",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_rd_beats",
+    "source": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_rd_beats",
+      "direction": "output",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "rd_beats",
+      "direction": "input",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_rd_ack",
+    "source": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "rd_ack",
+      "direction": "output",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_rd_ack",
+      "direction": "input",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_rd_data",
+    "source": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "rd_data",
+      "direction": "output",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_rd_data",
+      "direction": "input",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_rd_valid",
+    "source": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "rd_valid",
+      "direction": "output",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_rd_valid",
+      "direction": "input",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_rd_last",
+    "source": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "rd_last",
+      "direction": "output",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_rd_last",
+      "direction": "input",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_rd_ready",
+    "source": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_rd_ready",
+      "direction": "output",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "rd_ready",
+      "direction": "input",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_wr_req",
+    "source": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_wr_req",
+      "direction": "output",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "wr_req",
+      "direction": "input",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_wr_addr",
+    "source": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_wr_addr",
+      "direction": "output",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "wr_addr",
+      "direction": "input",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_wr_beats",
+    "source": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_wr_beats",
+      "direction": "output",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "wr_beats",
+      "direction": "input",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_wr_valid",
+    "source": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_wr_valid",
+      "direction": "output",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "wr_valid",
+      "direction": "input",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_wr_ack",
+    "source": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "wr_ack",
+      "direction": "output",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_wr_ack",
+      "direction": "input",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_wr_data",
+    "source": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_wr_data",
+      "direction": "output",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "wr_data",
+      "direction": "input",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_wr_strb",
+    "source": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_wr_strb",
+      "direction": "output",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "wr_strb",
+      "direction": "input",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_wr_last",
+    "source": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_wr_last",
+      "direction": "output",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "wr_last",
+      "direction": "input",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_wr_ready",
+    "source": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "wr_ready",
+      "direction": "output",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_wr_ready",
+      "direction": "input",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  },
+  {
+    "parent": "efhi_preprocess_top",
+    "signal": "ui_wr_commit",
+    "source": {
+      "instance": "u_ui_mig",
+      "module": "ui_async_bridge",
+      "port": "wr_commit",
+      "direction": "output",
+      "line": 1622,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "target": {
+      "instance": "u_mux_ui",
+      "module": "axi_master_mux_multi",
+      "port": "ui_wr_commit",
+      "direction": "input",
+      "line": 1214,
+      "configurations": [
+        "default",
+        "serial",
+        "native_sim",
+        "native_sim_real_dm"
+      ]
+    },
+    "configurations": [
+      "default",
+      "native_sim",
+      "native_sim_real_dm",
+      "serial"
+    ],
+    "status": "同名简单信号的词法端口绑定；非展开网表，未包含顶层 assign/切片/组合表达式"
+  }
+]

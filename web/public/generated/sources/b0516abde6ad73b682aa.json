@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/add_probe_dbg2.py",
+  "text": "# 在 TB 超时探针里加一行 dbg2（与板上 0x0B4 同源），用于判断仿真是否也出现 rq_out 泄漏\nimport io\n\nP = 'rtl/tb/tb_efhi_preprocess.sv'\ns = io.open(P, encoding='utf-8').read()\n\nif 'probeDBG2' in s:\n    print('exists')\n    raise SystemExit\n\nanchor = '        $display(\"[tb] probeIFQ:'\ni = s.find(anchor)\nassert i > 0, 'anchor miss'\n\nadd = (\n'        $display(\"[tb] probeDBG2: dbg0=%h dbg2=%h | abs.state=%0d rq_out=%0d rd_cnt_l=%0d wr_cnt_l=%0d rb_cnt=%0d\",\\n'\n'                 dut.dbg_state, dut.dbg2_state,\\n'\n'                 (dut.dbg2_state & 32\\'h7), ((dut.dbg2_state >> 20) & 32\\'h3),\\n'\n'                 ((dut.dbg2_state >> 12) & 32\\'hF), ((dut.dbg2_state >> 16) & 32\\'hF),\\n'\n'                 ((dut.dbg2_state >> 24) & 32\\'hF));\\n')\n\ns = s[:i] + add + s[i:]\nio.open(P, 'w', encoding='utf-8', newline='').write(s)\nprint('probeDBG2 added')\n",
+  "sha256": "14b6fe50ce299b009b03727dd9add67f018efcf53ea7f7b8fe4f89e530f27061"
+}

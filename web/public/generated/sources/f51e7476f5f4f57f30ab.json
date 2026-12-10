@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_fix_lost.py",
+  "text": "import io\np=\"rtl/tb/tb_ui_conc.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\n# ????? br_rd_valid & br_rd_ready????? ready???? mux ? ui_rd_ready\ns=s.replace(\"if (rst_n & ui_rd_valid & ui_rd_ready & !scan_rd_valid) begin\",\n            \"if (rst_n & br_rd_valid & br_rd_ready & !scan_rd_valid) begin\")\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"fixed:\", \"br_rd_valid & br_rd_ready & !scan_rd_valid\" in s)\n",
+  "sha256": "ccac672f0deaf3d4030db2221d23937335f7847363ba96bd0426e2171110226e"
+}

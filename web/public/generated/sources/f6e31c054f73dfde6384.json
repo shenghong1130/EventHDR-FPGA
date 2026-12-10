@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_add_cmd.py",
+  "text": "import io\np=\"rtl/tb/tb_ui_conc.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\nif \"cmd_req_cnt\" not in s:\n    s=s.replace(\"  int unsigned sc_req_cnt = 0, sc_ack_cnt = 0;\",\n\"\"\"  int unsigned sc_req_cnt = 0, sc_ack_cnt = 0;\n  // ?185?UI ?????mux?bridge???????????\n  int unsigned cmd_req_cnt = 0, cmd_ack_cnt = 0;\n  logic ui_req_d = 1'b0;\n  always @(posedge clk) begin\n    ui_req_d <= ui_rd_req;\n    if (ui_rd_req & ~ui_req_d)   cmd_req_cnt <= cmd_req_cnt + 1;\n    if (ui_rd_req & ui_rd_ack)   cmd_ack_cnt <= cmd_ack_cnt + 1;\n  end\"\"\")\n    s=s.replace('''    $display(\"[ui] ??????REQ=%0d ACK=%0d %s\", sc_req_cnt, sc_ack_cnt,\n             (sc_req_cnt == sc_ack_cnt) ? \"(???)\" : \"(????????)\");''',\n'''    $display(\"[ui] ?UI???CMD_REQ=%0d CMD_ACK=%0d  (?? scan 9375 ?)\", cmd_req_cnt, cmd_ack_cnt);''')\n    io.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"ok:\", \"cmd_req_cnt\" in s)\n",
+  "sha256": "020b465b9c7c864f1daebff718095a409ad29393ca52a6a5a3851f601919fcbd"
+}

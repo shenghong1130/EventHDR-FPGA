@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_add_phase2.py",
+  "text": "import io,re\np=\"rtl/tb/tb_ui_conc.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\ns=s.replace(\"always #1.6667 sys_clk = ~sys_clk;\",\n\"\"\"// ?175?+PHASE=<ps> ? sys_clk ?????????????????\n  int unsigned p_phase = 0;\n  initial begin\n    void'($value$plusargs(\"PHASE=%d\", p_phase));\n    if (p_phase != 0) #(p_phase / 1000.0);\n    forever #1.6667 sys_clk = ~sys_clk;\n  end\"\"\")\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"ok:\", \"PHASE=%d\" in s)\n",
+  "sha256": "2736cdae756dc30d3dc915f5078cae5e7e2c7d981e07e1a3dbba415b25ece106"
+}

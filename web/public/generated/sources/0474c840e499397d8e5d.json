@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/fix_no_hijack.py",
+  "text": "import io\n\nP = 'rtl/rtl/axi_master_mux_multi.sv'\nL = io.open(P, encoding='utf-8').read().split('\\n')\nn = 0\nfor i, l in enumerate(L):\n    # EV 受理：不得抢占在飞请求的读上下文\n    if ('ev_rd_req && ev_new_room_ok && ifq_empty' in l) and ('!rd_active' not in l):\n        L[i] = l.replace('ev_rd_req && ev_new_room_ok && ifq_empty',\n                         'ev_rd_req && ev_new_room_ok && ifq_empty && !rd_active')\n        n += 1\n    # APS 受理：同上\n    if ('aps_rd_req && ifq_empty' in l) and ('!rd_active' not in l):\n        L[i] = l.replace('aps_rd_req && ifq_empty',\n                         'aps_rd_req && ifq_empty && !rd_active')\n        n += 1\n\nassert n == 2, 'expected 2 sites, got %d' % n\nio.open(P, 'w', encoding='utf-8', newline='\\n').write('\\n'.join(L))\nprint('no-hijack guards added:', n)\n",
+  "sha256": "f288d738d60a7ccd7a444c4c6ac208d920b4f06da671d212db83635b4b3444f6"
+}

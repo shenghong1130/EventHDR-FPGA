@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/scripts/run_impl_bit.tcl",
+  "text": "set ROOT [file normalize [file join [file dirname [info script]] ..]]\nset XPR [file join $ROOT fpga vivado_proj_t22 efhi_axu15eg.xpr]\nopen_project $XPR\nputs {[impl] opened}\ncatch { reset_run impl_1 }\nif {[catch {launch_runs impl_1 -to_step write_bitstream -jobs 4} e]} { puts {WARN: launch failed: $e} }\nputs {[impl] STATUS = [get_property -quiet STATUS [get_runs impl_1]]}\nputs {[impl] DIR = [get_property -quiet DIRECTORY [get_runs impl_1]]}\nclose_project\nputs {[impl] done}",
+  "sha256": "7f46cde4edd088da7990ab9a02208d1580c17c1b011f2439180619f131d76c95"
+}

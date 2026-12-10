@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_p8.py",
+  "text": "import io\np=\"fpga/jtag/board_B_appflow.tcl\"\ns=io.open(p,encoding=\"utf-8\").read().replace(\"_e.bit\",\"_f.bit\")\nif \"0xA000013C\" not in s:\n    s=s.replace(\"rd VOID_CNT        0xA0000134\",\n                \"rd VOID_CNT        0xA0000134\\nrd DRAIN_SNAP      0xA0000138\\nrd LAST_BEATS      0xA000013C\\nrd LAST_ADDR       0xA0000140\")\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"tcl:\", \"_f.bit\" in s, \"0xA000013C\" in s)\n",
+  "sha256": "6919a7f7c476886d3580aa24a9e2b3e5923e1822f3b59d207a7958155cb4bb46"
+}

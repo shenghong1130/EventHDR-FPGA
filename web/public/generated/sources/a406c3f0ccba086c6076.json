@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_gen_tmp.py",
+  "text": "import struct\nn = 512\nwith open(\"out_golden/evt_small_512.bin\",\"wb\") as f:\n    for i in range(n):\n        x = 240 + (i*37) % 800\n        y = 60 + (i*53) % 600\n        f.write(struct.pack(\"<HHB3xQ\", x, y, i & 1, i))\nimport os\nprint(\"size\", os.path.getsize(\"out_golden/evt_small_512.bin\"), \"=\", os.path.getsize(\"out_golden/evt_small_512.bin\")//16, \"records\")\n",
+  "sha256": "509587346e29fcefc129db80ebaf4576897874a2dc67fa4d8f1b297e00a98a0e"
+}

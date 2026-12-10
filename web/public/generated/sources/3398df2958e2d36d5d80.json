@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_fix_mig2.py",
+  "text": "import io,re\np=\"rtl/rtl/mig_ui_master.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\npat=re.compile(r\"wire\\s+r_of_room\\s*=\\s*\\(of_cnt\\s*<\\s*\\(OF_AW\\+1\\)'\\(OF_D\\)\\);\")\nif pat.search(s):\n    s=pat.sub(\"\"\"// ??171???????????????? of_cnt<OF_D??? pop ???? ? ???\n  wire             r_out_now = (of_cnt != '0) && rd_ready;\n  wire r_of_room   = ((of_cnt - (r_out_now ? 1'b1 : 0)) < (OF_AW+1)'(OF_D));\"\"\", s, count=1)\n    print(\"r_of_room patched\")\nelse:\n    print(\"r_of_room NOT found\")\npat2=re.compile(r\"\\(r_todo == '0\\)\\s*; \\s*\\(r_pend == '0\\)\\s*&&\\s*\\(of_cnt == '0\\)\")\nif pat2.search(s):\n    s=pat2.sub(\"(r_todo == '0) && (r_rem == '0); (r_pend == '0) && (of_cnt == '0)\", s, count=1)\n    print(\"end-cond patched\")\nelse:\n    print(\"end-cond NOT found\")\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\n",
+  "sha256": "65da7939143db701746c690d79c251707da5bd33a3088b94fe1310aaf17a9f30"
+}

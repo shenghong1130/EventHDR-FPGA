@@ -1,0 +1,353 @@
+[
+  {
+    "path": "01_EventHDR-FPGA_项目背景与理论基础.md",
+    "name": "01_EventHDR-FPGA_项目背景与理论基础.md",
+    "size": 73005,
+    "extension": ".md",
+    "sha256": "25631635a6bf032c1b4668ff675518057e52503ce405f4fa64af12b72aad4423",
+    "snapshot": "sources/284ebbdcf437f85823ae.json",
+    "lines": 1211
+  },
+  {
+    "path": "02_项目目录结构与代码框架.md",
+    "name": "02_项目目录结构与代码框架.md",
+    "size": 57398,
+    "extension": ".md",
+    "sha256": "8f3209ab0685ab163f0acad7274367f679ebba3fe345cadc19ce94ca60744e0c",
+    "snapshot": "sources/6cb738eeb015fc82e466.json",
+    "lines": 1108
+  },
+  {
+    "path": "03_Python算法原理与复现.md",
+    "name": "03_Python算法原理与复现.md",
+    "size": 36885,
+    "extension": ".md",
+    "sha256": "99d4b94238b032e0d3975a68a0d6f39cd483cfb7b631830858b8c877b81551f6",
+    "snapshot": "sources/dcd108af7255b03e7965.json",
+    "lines": 853
+  },
+  {
+    "path": "graduation_project/docs/00_毕设交付索引.md",
+    "name": "00_毕设交付索引.md",
+    "size": 8989,
+    "extension": ".md",
+    "sha256": "2e7ec12a748a88107c46e5bb9a40ef7ca38b75e409069e8edb2cfb473dc8fd54",
+    "snapshot": "sources/867b81300cd7c39d1ba8.json",
+    "lines": 135
+  },
+  {
+    "path": "graduation_project/docs/19_Python测试数据与环境说明.md",
+    "name": "19_Python测试数据与环境说明.md",
+    "size": 8046,
+    "extension": ".md",
+    "sha256": "ff6eaff968a8d3c88a49b351ab260bd53ea23aa63dbefb1915d8c87426d932c3",
+    "snapshot": "sources/740929504b2793d36cf4.json",
+    "lines": 173
+  },
+  {
+    "path": "graduation_project/docs/PS-PL接口规格.md",
+    "name": "PS-PL接口规格.md",
+    "size": 20276,
+    "extension": ".md",
+    "sha256": "38d7fcdffc9f44bab5f319a1eb7699bb565f1f41d8cc15800db5a7935e7b9d98",
+    "snapshot": "sources/9a1b90ab1a04fff87670.json",
+    "lines": 322
+  },
+  {
+    "path": "graduation_project/docs/PS软件接口说明_20261026.md",
+    "name": "PS软件接口说明_20261026.md",
+    "size": 21235,
+    "extension": ".md",
+    "sha256": "40406d3c2e43bfc7efa61c4c815cc5b8d5fdb4ba3b1430f55770987e5a85d8ea",
+    "snapshot": "sources/12ce3472cc16ccd85d6b.json",
+    "lines": 435
+  },
+  {
+    "path": "graduation_project/docs/主管评审规范_不变式清单.md",
+    "name": "主管评审规范_不变式清单.md",
+    "size": 12038,
+    "extension": ".md",
+    "sha256": "73c8115d2573fdec86b9dd4eb087e1e7c10dcf0016b143fc685e3e4ae3e8aa2e",
+    "snapshot": "sources/11efaad5bed73e204783.json",
+    "lines": 187
+  },
+  {
+    "path": "graduation_project/docs/交接说明_20261023.md",
+    "name": "交接说明_20261023.md",
+    "size": 11842,
+    "extension": ".md",
+    "sha256": "6439a84003e7b37461d878e965b2317cbfc309931e0df0e5ae140322cba359a5",
+    "snapshot": "sources/9e38e9b8896c4ded9c4e.json",
+    "lines": 196
+  },
+  {
+    "path": "graduation_project/docs/优化落地计划与台账_20261023.md",
+    "name": "优化落地计划与台账_20261023.md",
+    "size": 518392,
+    "extension": ".md",
+    "sha256": "9976adea62c46ac464c5280d8f2887238a7b62bf6c56de780ee35c35a32c19cf",
+    "snapshot": "sources/6d9e5e975c42510002f5.json",
+    "lines": 10305
+  },
+  {
+    "path": "graduation_project/docs/多未完成队列设计.md",
+    "name": "多未完成队列设计.md",
+    "size": 16684,
+    "extension": ".md",
+    "sha256": "f19a541f786f62748ec88227a45f1e8dbeacdcec5f975d1eede4b5f7f5f6f6d6",
+    "snapshot": "sources/0edc10a0818464364f2d.json",
+    "lines": 274
+  },
+  {
+    "path": "graduation_project/docs/带宽与时序预算.md",
+    "name": "带宽与时序预算.md",
+    "size": 6903,
+    "extension": ".md",
+    "sha256": "dd867e87b1c3fc01b294d871ec6f5d0991217b267dc9ada2419343970fbfd7cc",
+    "snapshot": "sources/2d90e5a46f11c1aea4ba.json",
+    "lines": 135
+  },
+  {
+    "path": "graduation_project/docs/整板ModelSim仿真_20261030.md",
+    "name": "整板ModelSim仿真_20261030.md",
+    "size": 6827,
+    "extension": ".md",
+    "sha256": "0bd8f6f9403a00ca0ef166f153ae2a58f0bc0e711e22dfe5ec1a9566ef5fc4a2",
+    "snapshot": "sources/8155edb59cfd5a6c577f.json",
+    "lines": 136
+  },
+  {
+    "path": "graduation_project/docs/板级仿真交接_20261102.md",
+    "name": "板级仿真交接_20261102.md",
+    "size": 15429,
+    "extension": ".md",
+    "sha256": "8c7bc7e99c6da4735c76e59294e6c78ee3569b3b91fea44fb72a4bd8fac670d2",
+    "snapshot": "sources/898ed0750bb97f03a2b6.json",
+    "lines": 262
+  },
+  {
+    "path": "graduation_project/docs/架构设计规格书.md",
+    "name": "架构设计规格书.md",
+    "size": 12554,
+    "extension": ".md",
+    "sha256": "8d899f04ac8c1dce7f1ec830b8cd03c69c13ba57e0bfc11786b172c581db7f10",
+    "snapshot": "sources/e0cf40a453e1e11051a8.json",
+    "lines": 237
+  },
+  {
+    "path": "graduation_project/docs/测试流程_软件侧_20261028.md",
+    "name": "测试流程_软件侧_20261028.md",
+    "size": 16919,
+    "extension": ".md",
+    "sha256": "82895bd9ea470cd31e0ba632f18c2ddd4843886f514fc94e2af05307b654cf79",
+    "snapshot": "sources/33e97540800fb1c498d1.json",
+    "lines": 371
+  },
+  {
+    "path": "graduation_project/docs/窗口切分与定位方案.md",
+    "name": "窗口切分与定位方案.md",
+    "size": 9844,
+    "extension": ".md",
+    "sha256": "0f423e1874ab3e395db5225a07e98cc41d22950697e6595ab631cc600bd24a1d",
+    "snapshot": "sources/f742340a0a67bdf86f9d.json",
+    "lines": 179
+  },
+  {
+    "path": "graduation_project/docs/给软件_golden生成说明.md",
+    "name": "给软件_golden生成说明.md",
+    "size": 14721,
+    "extension": ".md",
+    "sha256": "b55cb7ab464659f60be8fe9540174e19ae7c75c8e597b3c35151f39e123dc5e9",
+    "snapshot": "sources/bc82bc79f4a603cfc77f.json",
+    "lines": 334
+  },
+  {
+    "path": "graduation_project/docs/资源评估与ldr缓冲修复.md",
+    "name": "资源评估与ldr缓冲修复.md",
+    "size": 13007,
+    "extension": ".md",
+    "sha256": "d3df2b8543e124db5e66f9b7f5476191ea141e368c39697fa80066db1e125737",
+    "snapshot": "sources/18351e83f8026ed890c2.json",
+    "lines": 248
+  },
+  {
+    "path": "graduation_project/docs/需求基线与预算_v2.md",
+    "name": "需求基线与预算_v2.md",
+    "size": 5980,
+    "extension": ".md",
+    "sha256": "2ee63a77ef6becbf39d9072eab4a1075353f6150a686aa8bfe04054ad8880c73",
+    "snapshot": "sources/a9834298334715251c31.json",
+    "lines": 92
+  },
+  {
+    "path": "graduation_project/docs/顶层模块接口规格.md",
+    "name": "顶层模块接口规格.md",
+    "size": 16308,
+    "extension": ".md",
+    "sha256": "2cd8a54c490e61ea6f8c4df2bb6917f6757b91c7e77040ae61d99c37061e5204",
+    "snapshot": "sources/500c39002440bb4d6562.json",
+    "lines": 383
+  },
+  {
+    "path": "graduation_project/docs/验证与验收判据.md",
+    "name": "验证与验收判据.md",
+    "size": 9817,
+    "extension": ".md",
+    "sha256": "9779db8f1150ebaf2a44057c461f7ef4738049dc511a70dc5bf34e05eb087c34",
+    "snapshot": "sources/74e6009b42a31f1a175d.json",
+    "lines": 174
+  },
+  {
+    "path": "graduation_project/docs/高吞吐微架构.md",
+    "name": "高吞吐微架构.md",
+    "size": 6274,
+    "extension": ".md",
+    "sha256": "de263c8b5d56e04bf888a40790a0600232f7d55c051e3866b794bfe1a591e919",
+    "snapshot": "sources/65301d5fd27221b594ba.json",
+    "lines": 117
+  },
+  {
+    "path": "graduation_project/README.md",
+    "name": "README.md",
+    "size": 6895,
+    "extension": ".md",
+    "sha256": "e1e2a03679f59642113ae99c51519704162649cd411853899248495d83fcfd2e",
+    "snapshot": "sources/959b9cfceab03003621c.json",
+    "lines": 125
+  },
+  {
+    "path": "graduation_project/references/requirements/baseline_60e/docs/SC读通道多未完成改造方案.md",
+    "name": "SC读通道多未完成改造方案.md",
+    "size": 12098,
+    "extension": ".md",
+    "sha256": "04c6c12ccf0d016c531bc8e7ca6c441c8782c01b63261cea99b19838b46dbd07",
+    "snapshot": "sources/4ca8a767927d4fb9cfa4.json",
+    "lines": 182
+  },
+  {
+    "path": "graduation_project/references/requirements/baseline_60e/docs/xsim内存上限调查.md",
+    "name": "xsim内存上限调查.md",
+    "size": 26438,
+    "extension": ".md",
+    "sha256": "2a5ffc7a8bd392dec1834f950f6f855127f8b37afce3461661d3719e79b6c60d",
+    "snapshot": "sources/27a21e1a785f6dca8fcf.json",
+    "lines": 413
+  },
+  {
+    "path": "graduation_project/references/requirements/baseline_60e/docs/交付包口径核查.md",
+    "name": "交付包口径核查.md",
+    "size": 3178,
+    "extension": ".md",
+    "sha256": "ce0868d66f03f17b839b01328f51a7ecafa0fcef04faa5b6a2f03ef60c8bec04",
+    "snapshot": "sources/6bfa0fe353bb53f82860.json",
+    "lines": 52
+  },
+  {
+    "path": "graduation_project/references/requirements/baseline_60e/docs/交接说明_优化工作_HANDOFF.md",
+    "name": "交接说明_优化工作_HANDOFF.md",
+    "size": 7589,
+    "extension": ".md",
+    "sha256": "182acdf84c9f63ce0911cbeb7472fda211b3b9e57e3c3667e74fd59d2e052d31",
+    "snapshot": "sources/4d94b7e0a1d908f703c6.json",
+    "lines": 144
+  },
+  {
+    "path": "graduation_project/references/requirements/baseline_60e/docs/写通道多未完成改造方案.md",
+    "name": "写通道多未完成改造方案.md",
+    "size": 9408,
+    "extension": ".md",
+    "sha256": "82367d6bcc2f3512e852bf9767cc96918b2930949dfb20bd26f66b77e8ce0c6e",
+    "snapshot": "sources/04f97d438193997cf077.json",
+    "lines": 138
+  },
+  {
+    "path": "graduation_project/references/requirements/baseline_60e/docs/吞吐基线.md",
+    "name": "吞吐基线.md",
+    "size": 5031,
+    "extension": ".md",
+    "sha256": "b5760b622a84deccf88790e3f25206ee03def6658c8944a83bc097c2988a748a",
+    "snapshot": "sources/f4df179a3f38c654b07c.json",
+    "lines": 83
+  },
+  {
+    "path": "graduation_project/references/requirements/baseline_60e/docs/复用资产与RTL风格约定.md",
+    "name": "复用资产与RTL风格约定.md",
+    "size": 5644,
+    "extension": ".md",
+    "sha256": "dd873eb0a2e59105340a6cdfc2b45bae15dce23bda9408644282891b9d795934",
+    "snapshot": "sources/15a35cc80ea5c72ebec2.json",
+    "lines": 92
+  },
+  {
+    "path": "graduation_project/references/requirements/baseline_60e/docs/接口与寄存器定义.md",
+    "name": "接口与寄存器定义.md",
+    "size": 16568,
+    "extension": ".md",
+    "sha256": "69478b101bf9aec6a1ddb3521f9ab76c414510850856df0e3747d69f9255b2a3",
+    "snapshot": "sources/eb1794bcae7f5ad54d70.json",
+    "lines": 257
+  },
+  {
+    "path": "graduation_project/references/requirements/baseline_60e/docs/真实数据吞吐与4K_resize方案.md",
+    "name": "真实数据吞吐与4K_resize方案.md",
+    "size": 18687,
+    "extension": ".md",
+    "sha256": "349f3fa0764b114f63e2793cc38aef8fd847d79918ed5962edd33c89e220ae35",
+    "snapshot": "sources/8182b0eeeeaf819aa403.json",
+    "lines": 298
+  },
+  {
+    "path": "graduation_project/references/requirements/baseline_60e/README.md",
+    "name": "README.md",
+    "size": 3875,
+    "extension": ".md",
+    "sha256": "7fecc9a5216ff52100983230decf328dee99dffb1429f1b20c4cea301a304cfa",
+    "snapshot": "sources/8f992dea9440cc00a9b6.json",
+    "lines": 54
+  },
+  {
+    "path": "graduation_project/references/requirements/预处理流程说明/README.md",
+    "name": "README.md",
+    "size": 3543,
+    "extension": ".md",
+    "sha256": "70d4d3f48c54cc7edd3042ba19128cce658d8967e050e73f4453d66731e3afd8",
+    "snapshot": "sources/25a00a860dd8309bf4a5.json",
+    "lines": 72
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/README.md",
+    "name": "README.md",
+    "size": 4594,
+    "extension": ".md",
+    "sha256": "de093fe77162ff7380f0af69e6601394a549fa8586db23e9236c11b718ffe118",
+    "snapshot": "sources/c07a040c381e162ec839.json",
+    "lines": 83
+  },
+  {
+    "path": "web/docs/测试与验收记录.md",
+    "name": "测试与验收记录.md",
+    "size": 4188,
+    "extension": ".md",
+    "sha256": "8b55f59c90753e2a900fd618b29f64f910e706a055208cd27fea1df4f1e8cde0",
+    "snapshot": "sources/4398157fa2ddfe091455.json",
+    "lines": 54
+  },
+  {
+    "path": "web/docs/源码分析与网站数据映射.md",
+    "name": "源码分析与网站数据映射.md",
+    "size": 35247,
+    "extension": ".md",
+    "sha256": "c7b92b7c65ceab7a31932d70cec446f82d51ba0fbc035cd1f422f82226296915",
+    "snapshot": "sources/6f0288cc977c59316178.json",
+    "lines": 271
+  },
+  {
+    "path": "web/README.md",
+    "name": "README.md",
+    "size": 9385,
+    "extension": ".md",
+    "sha256": "c07c9f4c7c70b2b491452a6a9877517f03661420e088028e235dd7be3784ae63",
+    "snapshot": "sources/4a534cf0dab53faad7a1.json",
+    "lines": 109
+  }
+]

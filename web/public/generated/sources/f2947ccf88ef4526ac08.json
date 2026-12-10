@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/check_evt_int8.py",
+  "text": "import os, numpy as np\nROOT = os.path.dirname(os.path.abspath(__file__)) + os.sep + \"..\"\nG = os.path.join(ROOT, \"out_golden_real\")\nfor w in [\"frame_w0\", \"frame1_w0\", \"frame_w6\"]:\n    q = os.path.join(G, w, \"event_int8_hwc.bin\")\n    if not os.path.exists(q): print(f\"  [miss] {w}\"); continue\n    e = np.frombuffer(open(q,\"rb\").read(), dtype=np.int8)\n    nz = int((e != 0).sum()); tot = e.size\n    print(f\"  [{w}] event_int8 非零 {nz:,}/{tot:,} ({100*nz/tot:.2f}%)  最大 {int(e.max())}  最小 {int(e.min())}  |e|=127 的 {int((np.abs(e.astype(np.int16))==127).sum()):,}\")\n",
+  "sha256": "75c50ed0c7875061a4f8d6b415dde9aabf6e5796af5f7192b5cc4d7ee5054f64"
+}

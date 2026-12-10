@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_mk_appflow2.py",
+  "text": "import io,re\np=\"fpga/jtag/board_B_appflow.tcl\"\ns=io.open(p,encoding=\"utf-8\").read()\n# ???? START?????app ???\nlines=s.split(\"\\n\")\nout=[l for l in lines if not re.search(r\"mwr -force 0xA0000008\\s+0x4\\b\", l)]\ns=\"\\n\".join(out)\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"removed CTRL=0x4:\", len(lines)-len(out))\n",
+  "sha256": "44cadbf9b9b98cbbffb9923952356a767f4261e51f2e4063a808c0007db58b02"
+}

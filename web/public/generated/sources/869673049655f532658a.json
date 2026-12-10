@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_p11.py",
+  "text": "import io,re\np=\"fpga/jtag/board_B_appflow.tcl\"\ns=io.open(p,encoding=\"utf-8\").read()\ns=re.sub(r\"efhi_axu15eg_dbg_20261102_\\w\\.bit\",\"efhi_axu15eg_fix187.bit\",s)\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"bit path:\", \"efhi_axu15eg_fix187.bit\" in s)\n",
+  "sha256": "c43736cb648acc3edebaee75bc66dadbf54bcd6c2844cb4b42cd3ce00ec3f089"
+}

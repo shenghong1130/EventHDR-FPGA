@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/drain_guard.py",
+  "text": "import io\n\nP = 'rtl/rtl/absmax_quant.sv'\ns = io.open(P, encoding='utf-8').read()\n\nold = '          if (scan_max > m_reg) m_reg <= scan_max;'\nassert old in s, 'anchor miss'\n\n# 排水期间（scan_last_seen=1）到达的多余拍是\"上一遍自身的重复 AR 读\"，读到的是\n# scratch 之外的数据（可能是脏值或别的缓冲区）⇒ 不能参与 absmax，否则量化比例被抬高。\nnew = ('          // ★ 2026-10-22：排水期间到达的多余拍不参与 absmax（它们读的是 scratch 之外，\\n'\n       '          //   可能是脏值/别的缓冲区，会把量化比例抬坏）\\n'\n       '          if (!scan_last_seen && (scan_max > m_reg)) m_reg <= scan_max;')\n\ns = s.replace(old, new, 1)\nio.open(P, 'w', encoding='utf-8', newline='\\n').write(s)\nprint('absmax: drain-phase beats excluded from absmax')\n",
+  "sha256": "6776386006a84fbb8ff77feaa1a57589fbd55d754343049901718c57c2ecfc38"
+}

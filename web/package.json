@@ -1,0 +1,40 @@
+{
+  "name": "eventhdr-fpga-explorer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5175 --strictPort",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "refresh-data": "python tools/extract_project_data.py && python tools/generate_data_previews.py",
+    "check-data": "python tools/check_project_data.py"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.10.0",
+    "katex": "^0.16.27",
+    "lucide-react": "^0.468.0",
+    "mermaid": "^11.12.0",
+    "prismjs": "^1.30.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.12.0",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.19.5",
+    "@types/prismjs": "^1.26.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.18"
+  }
+}

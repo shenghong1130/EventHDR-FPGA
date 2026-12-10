@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/init_queues.py",
+  "text": "# 队列数组上电清零：bq_due 未初始化会让 `cyc >= bq_due` 恒为假（X）⇒ B 永不发（B2000 档实测死锁）\nimport io\n\nP = 'rtl/tb/axi_slv_ram.sv'\ns = io.open(P, encoding='utf-8').read()\n\nanchor = '  // ============================================================ 主时序'\ninit = '''  // 队列数组上电清零（未初始化会读 X：`cyc >= bq_due` 恒假 ⇒ B 永不发放）\n  initial begin\n    for (int i = 0; i < BQ_D; i++) begin\n      bq_due[i] = 0; bq_id[i] = '0;\n    end\n    for (int i = 0; i < AWQ_D; i++) begin\n      awq_addr[i] = '0; awq_size[i] = '0; awq_len[i] = '0; awq_id[i] = '0;\n      arq_addr[i] = '0; arq_size[i] = '0; arq_len[i] = '0; arq_id[i] = '0;\n    end\n  end\n\n'''\nif anchor not in s:\n    print('MISS anchor')\nelse:\n    s = s.replace(anchor, init + anchor)\n    io.open(P, 'w', encoding='utf-8', newline='').write(s)\n    print('queues initialized')\n",
+  "sha256": "3fe0c3cb60a4eb3b16046c37cd1026bc84194f51b9f38753ed0b7df482dd58d2"
+}

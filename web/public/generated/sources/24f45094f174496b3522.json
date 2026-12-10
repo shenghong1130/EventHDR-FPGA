@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/scripts/bd_regen.tcl",
+  "text": "# 恢复 BD 后重新生成（确认 system_wrapper.v 与 BD 一致）\nset proj_file \"D:/1.Project/3DGS/DVS_camera/efhi_opt_ai/fpga/vivado_proj_t22/efhi_axu15eg.xpr\"\nset bd_file   \"D:/1.Project/3DGS/DVS_camera/efhi_opt_ai/fpga/vivado_proj_t22/efhi_axu15eg.srcs/sources_1/bd/system/system.bd\"\n\nopen_project $proj_file\nopen_bd_design $bd_file\n\nputs \"=== 当前接口 net（应含 axi_smc_data_M00_AXI）===\"\nforeach n [get_bd_intf_nets -quiet] { puts \"  net $n\" }\n\nif {[catch {generate_target all [get_files $bd_file]} err]} {\n    puts \"=== generate 失败：$err ===\"\n} else {\n    puts \"=== generate 成功 ===\"\n}\n\nsave_bd_design\nputs \"=== REGEN_DONE ===\"\nexit 0\n",
+  "sha256": "67af30a2da4c3448cbf4514b60c367697e819bf02497a76fb45a914882a018eb"
+}

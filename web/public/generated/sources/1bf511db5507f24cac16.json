@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_fix_and2.py",
+  "text": "import io\np=\"rtl/rtl/efhi_preprocess_top.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\ns=s.replace(\"if (!scan_rd_valid; ui_void_cnt != 16'hFFFF)\",\"if (!scan_rd_valid & (ui_void_cnt != 16'hFFFF))\")\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(s)\nprint(\"fixed\")\n",
+  "sha256": "4e980d054ff8038783d44d2074c65c6dcc8c8cf9d284853ef7e8cf7e4bf9a879"
+}

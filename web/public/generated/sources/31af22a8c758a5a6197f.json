@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/fix_rqout_sat.py",
+  "text": "# 上板实测（2026-10-21，DBG3=300064 / DBG2.rq_out=2）：\n#   多收 64 拍（2 个整请求）⇒ 2 位 rq_out 从 0 回绕到 2 ⇒ 量化器以为还有 2 笔在飞 ⇒\n#   T_SCANQUANT 永不结束。修法：饱和扣减（不允许回绕），并在 rd_cnt 超总量时停止累加。\nimport io\n\nP = 'rtl/rtl/absmax_quant.sv'\ns = io.open(P, encoding='utf-8').read()\norig = s\n\nold = \"\"\"            if (((rd_cnt + 32'd1) % 32'(RB_REQ)) == 32'd0) begin\n              rd_pending <= 1'b0;\n              rq_out     <= rq_out - 2'd1;\n            end\"\"\"\nnew = \"\"\"            if (((rd_cnt + 32'd1) % 32'(RB_REQ)) == 32'd0) begin\n              rd_pending <= 1'b0;\n              // ★ 饱和扣减：真机可能多到几拍（实测多 64 拍）；2 位 rq_out 一旦回绕成 2\n              //   就会让量化器\"以为还有 2 笔在飞\" ⇒ 永不收尾（板上卡 T_SCANQUANT）。\n              if (rq_out != 2'd0) rq_out <= rq_out - 2'd1;\n            end\"\"\"\nassert old in s, 'rq_out anchor miss'\ns = s.replace(old, new)\n\nif s != orig:\n    io.open(P, 'w', encoding='utf-8', newline='').write(s)\n    print('rq_out saturating fix applied')\nelse:\n    print('no change')\n",
+  "sha256": "77014c01473d42e579dc8ca760359d2b8cfb72c8373b56068ac8d6df12c4f396"
+}

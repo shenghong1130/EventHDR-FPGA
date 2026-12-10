@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/_rm_lost.py",
+  "text": "import io\np=\"rtl/tb/tb_ui_conc.sv\"\ns=io.open(p,encoding=\"utf-8\").read()\nlines=s.split(\"\\n\")\nout=[l for l in lines if \"LOST=%0d\" not in l]\nio.open(p,\"w\",encoding=\"utf-8\",newline=\"\\n\").write(\"\\n\".join(out))\nprint(\"removed summary line:\", len(lines)-len(out))\n",
+  "sha256": "a82667d10976abe9f397c45edf0e1cdfc0f5f17741b051da759de0029d879694"
+}

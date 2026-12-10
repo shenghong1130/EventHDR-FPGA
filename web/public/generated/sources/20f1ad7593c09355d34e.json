@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/opt_a_clear.py",
+  "text": "import io\n\nP = 'rtl/rtl/axi_master_mux_multi.sv'\nL = io.open(P, encoding='utf-8').read().split('\\n')\n\nout = []\ni = 0\ndone = False\nwhile i < len(L):\n    l = L[i]\n    if (not done) and ('rd_active' in l) and (\"1'b0\" in l) and ('rd_rem_q <=' in l):\n        out.append(\"    // ★ 方案 A（2026-10-22）：不在\\\"最后一段已发出\\\"时清 rd_active ——\")\n        out.append(\"    //   ABS 要等第一拍数据才撤 scan_rd_req；此处清掉后 mux 回到 R_IDLE 会\")\n        out.append(\"    //   再受理【同一个请求】⇒ 多发 1 个 AR ⇒ 迟到的 64 拍在真机上落进下一遍\")\n        out.append(\"    //   ⇒ event 输出整体后移 512 B（板上实测 380325 → 380837）。\")\n        done = True\n        i += 1\n        continue\n    out.append(l)\n    i += 1\n\nassert done, 'target line not found'\nio.open(P, 'w', encoding='utf-8', newline='\\n').write('\\n'.join(out))\nprint('option A applied: early rd_active clear removed')\n",
+  "sha256": "55b60264017cf05dfb594731f380d791d91c14d090e27a2c0de090578f042c71"
+}

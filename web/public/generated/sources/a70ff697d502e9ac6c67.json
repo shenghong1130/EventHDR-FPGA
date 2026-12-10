@@ -1,0 +1,5 @@
+{
+  "path": "graduation_project/tools/make_roi_golden.py",
+  "text": "import os, numpy as np\nD = r\"D:\\1.Project\\3DGS\\DVS_camera\\data\\frame\"\nres = np.frombuffer(open(os.path.join(D, \"aps_frame_resized.raw\"), \"rb\").read(), dtype=np.uint8).reshape(720,1280,3)\nroi = res[60:660, 240:1040, :]\n# FLAGS 含 INPUT_BGR ⇒ DUT 输出 RGB ⇒ 金标按 BGR→RGB 交换（通道反序）✓\nroi = roi[:, :, ::-1]\nout = os.path.join(\"msim\", \"sim4k\", \"ldr_golden_0000.bin\")\nopen(out, \"wb\").write(np.ascontiguousarray(roi).tobytes())\nprint(\"  ROI 金标（已交换通道）:\", os.path.getsize(out), \"B\")\n",
+  "sha256": "407d96638c00a4e9b88c306dcefa6013a0e7ae4b80a18640f034be79e5d3c874"
+}
