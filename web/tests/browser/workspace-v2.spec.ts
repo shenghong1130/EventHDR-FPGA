@@ -52,19 +52,14 @@ test("左右分隔线真实拖动、键盘调整、刷新持久化且不重置�
     .poll(async () => (await nav.boundingBox())!.width)
     .toBeCloseTo(leftSaved - 10, 0);
 });
-test("导航三态、独立折叠、专注恢复、源码阅读和重置", async ({ page }) => {
+test("纯文字导航隐藏恢复、独立折叠、专注恢复、源码阅读和重置", async ({ page }) => {
   await page.goto("/");
-  await page.getByLabel("切换导航面板", { exact: true }).click();
-  await expect(page.locator(".workspace-body")).toHaveClass(/nav-icons/);
-  expect((await page.locator(".navigation-pane").boundingBox())!.width).toBe(
-    60,
-  );
-  await expect(
-    page.getByRole("link", { name: "项目总览", exact: true }),
-  ).toHaveAttribute("title", "项目总览");
   await page.getByLabel("切换导航面板", { exact: true }).click();
   await expect(page.locator(".navigation-pane")).toBeHidden();
   await page.getByLabel("切换导航面板", { exact: true }).click();
+  await expect(
+    page.getByRole("link", { name: "项目总览", exact: true }),
+  ).toHaveAttribute("title", "项目总览");
   expect((await page.locator(".navigation-pane").boundingBox())!.width).toBe(
     240,
   );
@@ -79,7 +74,7 @@ test("导航三态、独立折叠、专注恢复、源码阅读和重置", async
   await page.getByLabel("切换架构专注模式").click();
   await expect(page.locator(".navigation-pane")).toBeVisible();
   await page.getByLabel("工作区模式").selectOption("source");
-  await expect(page.locator(".workspace-body")).toHaveClass(/nav-icons/);
+  await expect(page.locator(".navigation-pane")).toBeHidden();
   expect(
     (await page.locator(".inspector-pane").boundingBox())!.width,
   ).toBeGreaterThan(500);
@@ -196,6 +191,9 @@ test("嵌套归属、外部 DDR 和两遍 Scratch 关系", async ({ page }) => {
 test("十个模块都有专属原理图和真实结构切换；数学没有解析错误", async ({
   page,
 }) => {
+  // This case visits sixteen pages; keep each assertion's normal timeout while
+  // allowing the complete sweep to finish alongside another browser worker.
+  test.setTimeout(120000);
   for (const id of [
     "evt_reader",
     "q12_weight",
@@ -405,9 +403,9 @@ for (const [width, height] of [
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.goto("/system");
     await expect(page.locator(".hardware-container").first()).toBeAttached();
-    fs.mkdirSync("docs/screenshots/after", { recursive: true });
+    fs.mkdirSync("docs/screenshots/tracing/regression/workspace-compat", { recursive: true });
     await page.screenshot({
-      path: `docs/screenshots/after/system-dark-${width}.png`,
+      path: `docs/screenshots/tracing/regression/workspace-compat/system-dark-${width}.png`,
     });
     expect(errors).toEqual([]);
   });

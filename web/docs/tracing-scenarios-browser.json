@@ -1,0 +1,167 @@
+[
+  {
+    "route": "/flow",
+    "scene": "task",
+    "steps": 30
+  },
+  {
+    "route": "/flow",
+    "scene": "dvs",
+    "steps": 18
+  },
+  {
+    "route": "/flow",
+    "scene": "aps",
+    "steps": 10
+  },
+  {
+    "route": "/flow",
+    "scene": "control",
+    "steps": 2
+  },
+  {
+    "route": "/flow",
+    "scene": "scratch",
+    "steps": 7
+  },
+  {
+    "route": "/flow",
+    "scene": "axi",
+    "steps": 6
+  },
+  {
+    "route": "/flow",
+    "scene": "packing",
+    "steps": 4
+  },
+  {
+    "route": "/ip",
+    "scene": "task",
+    "steps": 30
+  },
+  {
+    "route": "/ip",
+    "scene": "dvs",
+    "steps": 18
+  },
+  {
+    "route": "/ip",
+    "scene": "aps",
+    "steps": 10
+  },
+  {
+    "route": "/ip",
+    "scene": "control",
+    "steps": 2
+  },
+  {
+    "route": "/ip",
+    "scene": "scratch",
+    "steps": 7
+  },
+  {
+    "route": "/ip",
+    "scene": "axi",
+    "steps": 6
+  },
+  {
+    "route": "/ip",
+    "scene": "packing",
+    "steps": 4
+  },
+  {
+    "route": "/memory",
+    "scene": "task",
+    "steps": 58
+  },
+  {
+    "route": "/memory",
+    "scene": "control",
+    "steps": 10
+  },
+  {
+    "route": "/memory",
+    "scene": "input-dvs",
+    "steps": 8
+  },
+  {
+    "route": "/memory",
+    "scene": "input-aps",
+    "steps": 8
+  },
+  {
+    "route": "/memory",
+    "scene": "scratch",
+    "steps": 17
+  },
+  {
+    "route": "/memory",
+    "scene": "output",
+    "steps": 8
+  },
+  {
+    "route": "/",
+    "scene": "task",
+    "steps": 30
+  },
+  {
+    "route": "/",
+    "scene": "dvs",
+    "steps": 18
+  },
+  {
+    "route": "/",
+    "scene": "aps",
+    "steps": 10
+  },
+  {
+    "route": "/",
+    "scene": "control",
+    "steps": 2
+  },
+  {
+    "route": "/",
+    "scene": "scratch",
+    "steps": 7
+  },
+  {
+    "route": "/",
+    "scene": "axi",
+    "steps": 6
+  },
+  {
+    "route": "/",
+    "scene": "packing",
+    "steps": 4
+  },
+  {
+    "route": "/system",
+    "scene": "task",
+    "steps": 61
+  },
+  {
+    "route": "/system",
+    "scene": "control",
+    "steps": 10
+  },
+  {
+    "route": "/system",
+    "scene": "input-dvs",
+    "steps": 8
+  },
+  {
+    "route": "/system",
+    "scene": "input-aps",
+    "steps": 8
+  },
+  {
+    "route": "/system",
+    "scene": "scratch",
+    "steps": 20
+  },
+  {
+    "route": "/system",
+    "scene": "output",
+    "steps": 8
+  }
+]

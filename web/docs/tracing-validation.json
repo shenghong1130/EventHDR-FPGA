@@ -1,0 +1,238 @@
+{
+  "verifiedAtUTC": "2026-12-11T19:54:20.242912+00:00",
+  "unitTests": {
+    "passed": 129,
+    "files": 5,
+    "addedForTracing": 30
+  },
+  "browserTests": {
+    "startTime": "2026-12-11T19:35:56.156Z",
+    "duration": 898349.313,
+    "expected": 72,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "browserCommand": "npx playwright test --workers=2",
+  "scenarioSummary": {
+    "pages": 5,
+    "scenarios": 33,
+    "steps": 455,
+    "allGeometryChecksPassed": true
+  },
+  "scenarios": [
+    {
+      "route": "/flow",
+      "scene": "task",
+      "steps": 30
+    },
+    {
+      "route": "/flow",
+      "scene": "dvs",
+      "steps": 18
+    },
+    {
+      "route": "/flow",
+      "scene": "aps",
+      "steps": 10
+    },
+    {
+      "route": "/flow",
+      "scene": "control",
+      "steps": 2
+    },
+    {
+      "route": "/flow",
+      "scene": "scratch",
+      "steps": 7
+    },
+    {
+      "route": "/flow",
+      "scene": "axi",
+      "steps": 6
+    },
+    {
+      "route": "/flow",
+      "scene": "packing",
+      "steps": 4
+    },
+    {
+      "route": "/ip",
+      "scene": "task",
+      "steps": 30
+    },
+    {
+      "route": "/ip",
+      "scene": "dvs",
+      "steps": 18
+    },
+    {
+      "route": "/ip",
+      "scene": "aps",
+      "steps": 10
+    },
+    {
+      "route": "/ip",
+      "scene": "control",
+      "steps": 2
+    },
+    {
+      "route": "/ip",
+      "scene": "scratch",
+      "steps": 7
+    },
+    {
+      "route": "/ip",
+      "scene": "axi",
+      "steps": 6
+    },
+    {
+      "route": "/ip",
+      "scene": "packing",
+      "steps": 4
+    },
+    {
+      "route": "/memory",
+      "scene": "task",
+      "steps": 58
+    },
+    {
+      "route": "/memory",
+      "scene": "control",
+      "steps": 10
+    },
+    {
+      "route": "/memory",
+      "scene": "input-dvs",
+      "steps": 8
+    },
+    {
+      "route": "/memory",
+      "scene": "input-aps",
+      "steps": 8
+    },
+    {
+      "route": "/memory",
+      "scene": "scratch",
+      "steps": 17
+    },
+    {
+      "route": "/memory",
+      "scene": "output",
+      "steps": 8
+    },
+    {
+      "route": "/",
+      "scene": "task",
+      "steps": 30
+    },
+    {
+      "route": "/",
+      "scene": "dvs",
+      "steps": 18
+    },
+    {
+      "route": "/",
+      "scene": "aps",
+      "steps": 10
+    },
+    {
+      "route": "/",
+      "scene": "control",
+      "steps": 2
+    },
+    {
+      "route": "/",
+      "scene": "scratch",
+      "steps": 7
+    },
+    {
+      "route": "/",
+      "scene": "axi",
+      "steps": 6
+    },
+    {
+      "route": "/",
+      "scene": "packing",
+      "steps": 4
+    },
+    {
+      "route": "/system",
+      "scene": "task",
+      "steps": 61
+    },
+    {
+      "route": "/system",
+      "scene": "control",
+      "steps": 10
+    },
+    {
+      "route": "/system",
+      "scene": "input-dvs",
+      "steps": 8
+    },
+    {
+      "route": "/system",
+      "scene": "input-aps",
+      "steps": 8
+    },
+    {
+      "route": "/system",
+      "scene": "scratch",
+      "steps": 20
+    },
+    {
+      "route": "/system",
+      "scene": "output",
+      "steps": 8
+    }
+  ],
+  "staticGeometry": {
+    "diagrams": 56,
+    "expected": 557,
+    "paths": 557,
+    "issues": 0
+  },
+  "build": {
+    "passed": true,
+    "modules": 3463,
+    "duration": "1m 5s",
+    "warnings": [
+      "Vite entry chunk 1201.89 kB exceeds the existing 1200 kB advisory threshold"
+    ]
+  },
+  "originalIntegrity": {
+    "protectedFiles": 467,
+    "originalProjectUnchanged": true,
+    "failures": [],
+    "externalNoteChanges": [
+      "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "02_项目目录结构与代码框架_整合版.md"
+    ],
+    "notePolicy": "根目录学习笔记允许用户同步更新；网站工具仅只读，不将笔记更名/更新误报成硬件工程改写。"
+  },
+  "outsideWebChanges": [],
+  "head": "80c47e3221c6be5b516b6d2813481add4418c7cd",
+  "gitCommitOrPushExecuted": false,
+  "sourceAccuracy": [
+    "APS ldr_start is triggered by start_pulse (top:681-683), T_LDR waits; independent branches may overlap",
+    "Normal output done is posted at WLAST (mux:1217); final DRAIN waits outstanding including B",
+    "Native commit originates at mig_ui_master; no fictitious DDR write ACK",
+    "Merged L1 pass labels follow current trace while paths and label boxes remain unchanged"
+  ],
+  "reviewedScreenshots": [
+    "screenshots/tracing/preview-dvs-transfer.png",
+    "screenshots/tracing/preview-aps-transfer.png",
+    "screenshots/tracing/l1-pass2.png",
+    "screenshots/tracing/parallel-dvs-aps.png",
+    "screenshots/tracing/dvs-rmw-return.png",
+    "screenshots/tracing/dual-ddr-return.png",
+    "screenshots/tracing/aps-dark.png"
+  ],
+  "remainingLimitations": [
+    "Teaching-level dependencies, not cycle-accurate simulation or live hardware",
+    "M=0 fast path explained but no separate animation scenario",
+    "Only the ten existing internal schematics have module tracing",
+    "For paths larger than the viewport, follow preserves zoom and prioritizes the receiver"
+  ]
+}

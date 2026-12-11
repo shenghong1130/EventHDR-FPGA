@@ -1,0 +1,218 @@
+[
+  {
+    "nativePageZoom": 0.5,
+    "metrics": {
+      "dpr": 0.5,
+      "width": 3200,
+      "cssZoom": "1"
+    },
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-true",
+        "expected": 10,
+        "edges": 10,
+        "paths": 10,
+        "labels": 6,
+        "markers": 12,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-true",
+        "expected": 16,
+        "edges": 16,
+        "paths": 16,
+        "labels": 16,
+        "markers": 19,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "nativePageZoom": 0.75,
+    "metrics": {
+      "dpr": 0.75,
+      "width": 2133,
+      "cssZoom": "1"
+    },
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-true",
+        "expected": 10,
+        "edges": 10,
+        "paths": 10,
+        "labels": 6,
+        "markers": 12,
+        "internalEndpointDeltaMax": 0.00006103515625,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-true",
+        "expected": 16,
+        "edges": 16,
+        "paths": 16,
+        "labels": 16,
+        "markers": 19,
+        "internalEndpointDeltaMax": 0.00010000000020227162,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "nativePageZoom": 1,
+    "metrics": {
+      "dpr": 1,
+      "width": 1600,
+      "cssZoom": "1"
+    },
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-true",
+        "expected": 10,
+        "edges": 10,
+        "paths": 10,
+        "labels": 6,
+        "markers": 12,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-true",
+        "expected": 16,
+        "edges": 16,
+        "paths": 16,
+        "labels": 16,
+        "markers": 19,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "nativePageZoom": 1.25,
+    "metrics": {
+      "dpr": 1.25,
+      "width": 1280,
+      "cssZoom": "1"
+    },
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-true",
+        "expected": 10,
+        "edges": 10,
+        "paths": 10,
+        "labels": 6,
+        "markers": 12,
+        "internalEndpointDeltaMax": 0.00006103515625,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-true",
+        "expected": 16,
+        "edges": 16,
+        "paths": 16,
+        "labels": 16,
+        "markers": 19,
+        "internalEndpointDeltaMax": 0.0001999999999497959,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "nativePageZoom": 1.5,
+    "metrics": {
+      "dpr": 1.5,
+      "width": 1067,
+      "cssZoom": "1"
+    },
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-true",
+        "expected": 10,
+        "edges": 10,
+        "paths": 10,
+        "labels": 6,
+        "markers": 12,
+        "internalEndpointDeltaMax": 0.00006103515625,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-true",
+        "expected": 16,
+        "edges": 16,
+        "paths": 16,
+        "labels": 16,
+        "markers": 19,
+        "internalEndpointDeltaMax": 0.00009999999997489795,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "nativePageZoom": 2,
+    "metrics": {
+      "dpr": 2,
+      "width": 800,
+      "cssZoom": "1"
+    },
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-true",
+        "expected": 10,
+        "edges": 10,
+        "paths": 10,
+        "labels": 6,
+        "markers": 12,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-true",
+        "expected": 16,
+        "edges": 16,
+        "paths": 16,
+        "labels": 16,
+        "markers": 19,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  }
+]

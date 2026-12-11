@@ -295,17 +295,7 @@ textarea::placeholder {
 .brand:hover {
   text-decoration: none;
 }
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 35px;
-  height: 35px;
-  border: 1px solid #4b8e8a;
-  border-radius: 8px;
-  color: #6dd1c5;
-  background: #1f3e48;
-  flex-shrink: 0;
-}
+
 .brand strong {
   font-size: 16px;
   letter-spacing: -0.5px;
@@ -323,22 +313,7 @@ textarea::placeholder {
   display: block;
   margin-top: 5px;
 }
-.workspace-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 20px 12px;
-  font-size: 14px;
-  color: #728ca3;
-}
-.workspace-label .badge {
-  border-color: #35495e;
-  background: #203347;
-  color: #8ba4b8;
-  font-family: monospace;
-  font-size: 12px;
-  padding: 1px 5px;
-}
+
 .sidebar nav {
   padding: 0 10px 20px;
 }
@@ -553,41 +528,7 @@ textarea::placeholder {
 .two-col > .section {
   min-width: 0;
 }
-.learning-path {
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--surface);
-}
-.learning-path > a {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
-  border-bottom: 1px solid var(--line);
-  color: var(--text);
-}
-.learning-path > a:last-child {
-  border-bottom: 0;
-}
-.learning-path > a:hover {
-  background: var(--teal-soft);
-  text-decoration: none;
-}
-.learning-path strong {
-  font-size: 14px;
-  font-weight: 550;
-  display: block;
-}
-.learning-path small {
-  display: block;
-  font-size: 12px;
-  margin-top: 4px;
-}
-.learning-path svg {
-  color: var(--muted);
-  flex-shrink: 0;
-}
+
 .fact-list {
   font-size: 14px;
 }
@@ -606,16 +547,7 @@ textarea::placeholder {
   line-height: 1.8;
   margin: 18px 0;
 }
-.page-footer {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 20px 0 18px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 25px;
-}
+
 .toolbar {
   display: flex;
   align-items: center;
@@ -2479,12 +2411,7 @@ canvas {
   .page-intro p {
     font-size: 14px;
   }
-  .learning-path strong {
-    font-size: 14px;
-  }
-  .learning-path small {
-    font-size: 14px;
-  }
+
   .details-scroll {
     font-size: 15px;
   }
@@ -2797,9 +2724,7 @@ canvas {
   .bin-column strong {
     font-size: 15px;
   }
-  .page-footer {
-    font-size: 12px;
-  }
+
   .details-heading {
     padding: 16px;
   }

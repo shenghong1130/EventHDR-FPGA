@@ -412,7 +412,7 @@ export const stateNotes: Record<string, string> = {
   T_EVT:
     "evt_reader → q12 → engines；等待 ev_done（含引擎及访存收尾），转 T_SCANQUANT。",
   T_SCANQUANT: "第一遍求全局 M，第二遍量化；quant_done 后进入 T_LDR。",
-  T_LDR: "执行 APS；ldr_done 或 !FLAGS[LDR_ENABLE] 时进入 T_DRAIN。",
+  T_LDR: "等待 START 已启动的 APS；ldr_done 或 !FLAGS[LDR_ENABLE] 时进入 T_DRAIN。",
   T_DRAIN:
     "等待 drain_ok；有 abort_pending 回 T_IDLE，否则进入 T_DONE 并翻转 pingpong。",
   T_DONE: "写 EVENT_DONE / LDR_DONE / PAIR_READY 及清零状态，下一拍回 T_IDLE。",

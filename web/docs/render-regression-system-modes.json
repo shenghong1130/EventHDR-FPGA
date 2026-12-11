@@ -1,0 +1,450 @@
+[
+  {
+    "native": true,
+    "mode": "all",
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-true",
+        "expected": 10,
+        "edges": 10,
+        "paths": 10,
+        "labels": 6,
+        "markers": 12,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-true",
+        "expected": 16,
+        "edges": 16,
+        "paths": 16,
+        "labels": 16,
+        "markers": 19,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "native": true,
+    "mode": "control",
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-true",
+        "expected": 10,
+        "edges": 10,
+        "paths": 10,
+        "labels": 6,
+        "markers": 12,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-true",
+        "expected": 16,
+        "edges": 16,
+        "paths": 16,
+        "labels": 16,
+        "markers": 19,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "native": true,
+    "mode": "dvs",
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-true",
+        "expected": 10,
+        "edges": 10,
+        "paths": 10,
+        "labels": 6,
+        "markers": 12,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-true",
+        "expected": 16,
+        "edges": 16,
+        "paths": 16,
+        "labels": 16,
+        "markers": 19,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "native": true,
+    "mode": "aps",
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-true",
+        "expected": 10,
+        "edges": 10,
+        "paths": 10,
+        "labels": 6,
+        "markers": 12,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-true",
+        "expected": 16,
+        "edges": 16,
+        "paths": 16,
+        "labels": 16,
+        "markers": 19,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "native": true,
+    "mode": "scratch",
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-true",
+        "expected": 10,
+        "edges": 10,
+        "paths": 10,
+        "labels": 6,
+        "markers": 12,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-true",
+        "expected": 16,
+        "edges": 16,
+        "paths": 16,
+        "labels": 16,
+        "markers": 19,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "native": true,
+    "mode": "axi",
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-true",
+        "expected": 10,
+        "edges": 10,
+        "paths": 10,
+        "labels": 6,
+        "markers": 12,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-true",
+        "expected": 16,
+        "edges": 16,
+        "paths": 16,
+        "labels": 16,
+        "markers": 19,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "native": true,
+    "mode": "clock",
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-true",
+        "expected": 10,
+        "edges": 10,
+        "paths": 10,
+        "labels": 6,
+        "markers": 12,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-true",
+        "expected": 16,
+        "edges": 16,
+        "paths": 16,
+        "labels": 16,
+        "markers": 19,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "native": false,
+    "mode": "all",
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-false",
+        "expected": 8,
+        "edges": 8,
+        "paths": 8,
+        "labels": 4,
+        "markers": 9,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-false",
+        "expected": 11,
+        "edges": 11,
+        "paths": 11,
+        "labels": 11,
+        "markers": 13,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "native": false,
+    "mode": "control",
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-false",
+        "expected": 8,
+        "edges": 8,
+        "paths": 8,
+        "labels": 4,
+        "markers": 9,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-false",
+        "expected": 11,
+        "edges": 11,
+        "paths": 11,
+        "labels": 11,
+        "markers": 13,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "native": false,
+    "mode": "dvs",
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-false",
+        "expected": 8,
+        "edges": 8,
+        "paths": 8,
+        "labels": 4,
+        "markers": 9,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-false",
+        "expected": 11,
+        "edges": 11,
+        "paths": 11,
+        "labels": 11,
+        "markers": 13,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "native": false,
+    "mode": "aps",
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-false",
+        "expected": 8,
+        "edges": 8,
+        "paths": 8,
+        "labels": 4,
+        "markers": 9,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-false",
+        "expected": 11,
+        "edges": 11,
+        "paths": 11,
+        "labels": 11,
+        "markers": 13,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "native": false,
+    "mode": "scratch",
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-false",
+        "expected": 8,
+        "edges": 8,
+        "paths": 8,
+        "labels": 4,
+        "markers": 9,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-false",
+        "expected": 11,
+        "edges": 11,
+        "paths": 11,
+        "labels": 11,
+        "markers": 13,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "native": false,
+    "mode": "axi",
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-false",
+        "expected": 8,
+        "edges": 8,
+        "paths": 8,
+        "labels": 4,
+        "markers": 9,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-false",
+        "expected": 11,
+        "edges": 11,
+        "paths": 11,
+        "labels": 11,
+        "markers": 13,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  },
+  {
+    "native": false,
+    "mode": "clock",
+    "graphs": [
+      {
+        "caption": "L1 · 完整精简架构",
+        "level": 1,
+        "hierarchy": "system-false",
+        "expected": 8,
+        "edges": 8,
+        "paths": 8,
+        "labels": 4,
+        "markers": 9,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      },
+      {
+        "caption": "L2 · 完整详细架构",
+        "level": 2,
+        "hierarchy": "system-false",
+        "expected": 11,
+        "edges": 11,
+        "paths": 11,
+        "labels": 11,
+        "markers": 13,
+        "internalEndpointDeltaMax": 0,
+        "npu": [],
+        "issues": []
+      }
+    ]
+  }
+]

@@ -16,7 +16,7 @@ import {
   Maximize2,
 } from "lucide-react";
 
-type NavState = "open" | "icons" | "hidden";
+type NavState = "open" | "hidden";
 type Mode = "default" | "focus" | "source" | "custom";
 interface Layout {
   left: number;
@@ -45,7 +45,7 @@ function restore(): Layout {
       ...v,
       left: clamp(Number(v.left) || 240, 180, 360),
       right: clamp(Number(v.right) || 340, 260, 700),
-      nav: ["open", "icons", "hidden"].includes(v.nav) ? v.nav : "open",
+      nav: v.nav === "icons" || v.nav === "hidden" ? "hidden" : "open",
       mode: ["default", "focus", "source", "custom"].includes(v.mode)
         ? v.mode
         : "default",
@@ -76,7 +76,7 @@ export function useWorkspace() {
     } else if (value === "source")
       update({
         mode: value,
-        nav: "icons",
+        nav: "hidden",
         details: true,
         right: Math.min(560, Math.floor(width * 0.36)),
         maximized: false,
@@ -89,17 +89,11 @@ export function useWorkspace() {
     else mode("focus");
   };
   // Narrow windows retain their saved preferences; only the rendered widths adapt.
-  const nav: NavState = layout.maximized
-    ? "hidden"
-    : width < 900 && layout.nav === "open"
-      ? "icons"
-      : layout.nav;
+  const nav: NavState = layout.maximized ? "hidden" : layout.nav;
   const left =
     nav === "open"
       ? clamp(layout.left, 180, Math.min(360, width * 0.26))
-      : nav === "icons"
-        ? 60
-        : 0;
+      : 0;
   const showDetails = layout.details && (width >= 1050 || layout.maximized);
   const right = showDetails
     ? layout.maximized
@@ -205,18 +199,11 @@ export function useWorkspace() {
     controls: (
       <div className="workspace-controls">
         <button
-          title={
-            nav === "open"
-              ? "导航收为图标"
-              : nav === "icons"
-                ? "隐藏导航"
-                : "恢复导航"
-          }
+          title={nav === "open" ? "隐藏导航" : "恢复导航"}
           aria-label="切换导航面板"
           onClick={() =>
             update({
-              nav:
-                nav === "open" ? "icons" : nav === "icons" ? "hidden" : "open",
+              nav: nav === "open" ? "hidden" : "open",
               mode: "custom",
               maximized: false,
             })

@@ -4,7 +4,7 @@ import type {Side} from './graphPorts';
 import {edgeStyle} from './edgeStyle';
 export interface Point {x:number;y:number}
 export interface Rect {x:number;y:number;w:number;h:number}
-export interface MeasuredNode {x:number;y:number;width:number;height:number;ports:{id:string;direction:'input'|'output';side:Side;x:number;y:number}[]}
+export interface MeasuredNode {x:number;y:number;width:number;height:number;layoutKey?:string;ports:{id:string;direction:'input'|'output';side:Side;x:number;y:number}[]}
 export type GraphGeometry=Map<string,MeasuredNode>;
 export const absolute=absolutePosition;
 const EPS=.01;
@@ -120,25 +120,33 @@ function placeLabel(edge:GraphLink,points:Point[],boxes:Rect[],labels:Rect[],tip
   }
  }return{labelHidden:true,labelX:undefined,labelY:undefined};
 }
-export function routeGraph(rawItems:GraphItem[],rawLinks:GraphLink[],geometry?:GraphGeometry):GraphLink[]{
+export interface RoutingOptions {measuredOnly?:boolean;onIssue?:(edge:number,message:string)=>void}
+export function routeGraph(rawItems:GraphItem[],rawLinks:GraphLink[],geometry?:GraphGeometry,options:RoutingOptions={}):GraphLink[]{
  const {items,links}=bindGraphPorts(rawItems,rawLinks),occupied:Point[][]=[],labels:Rect[]=[];
  const boxes=items.map(n=>{const r=nodeRect(n,items,geometry);return{...r,h:n.group?55:r.h};});
  const obstacles=boxes.map(r=>({x:r.x-8,y:r.y-8,w:r.w+16,h:r.h+16}));
- const terminals=links.map(e=>{const source=items.find(n=>n.id===e.source),target=items.find(n=>n.id===e.target);return source&&target?{source,target,a:endpoint(source,e.sourceHandle!,'output',items,geometry),b:endpoint(target,e.targetHandle!,'input',items,geometry)}:undefined;});
+ const terminals=links.map((e,index)=>{
+  try{
+   const source=items.find(n=>n.id===e.source),target=items.find(n=>n.id===e.target);
+   if(!source||!target)throw new Error('Missing node: '+e.source+' → '+e.target);
+   if(options.measuredOnly){for(const [node,id,direction] of [[source,e.sourceHandle,'output'],[target,e.targetHandle,'input']] as const){if(!geometry?.get(node.id)?.ports.some(p=>p.id===id&&p.direction===direction))throw new Error('Awaiting measured Handle '+node.id+':'+id);}}
+   return{source,target,a:endpoint(source,e.sourceHandle!,'output',items,geometry),b:endpoint(target,e.targetHandle!,'input',items,geometry)};
+  }catch(error){if(!options.onIssue)throw error;options.onIssue(index,(error as Error).message);return undefined;}
+ });
  const arrowBox=(p:Point,side:Side)=>{const v=normals[side],q={x:p.x+v.x*edgeStyle.arrowLength,y:p.y+v.y*edgeStyle.arrowLength};return{x:Math.min(p.x,q.x)-(v.x?2:edgeStyle.arrowHeight/2+2),y:Math.min(p.y,q.y)-(v.y?2:edgeStyle.arrowHeight/2+2),w:v.x?edgeStyle.arrowLength+4:edgeStyle.arrowHeight+4,h:v.y?edgeStyle.arrowLength+4:edgeStyle.arrowHeight+4};};
  const tips=terminals.flatMap((t,i)=>t?[links[i].bidirectional?arrowBox(t.a.point,t.a.side):{x:t.a.point.x-5,y:t.a.point.y-5,w:10,h:10},arrowBox(t.b.point,t.b.side)]:[]);
  const routes=links.map((e,index)=>{
-  const t=terminals[index];if(!t)return e;
+  const t=terminals[index];if(!t)return{...e,routePoints:undefined,labelHidden:true};
   const sv=normals[t.a.side],tv=normals[t.b.side];let path:Point[]|null=null;
   for(const lead of [PORT_LEAD,20,16]){
    const exit={x:t.a.point.x+sv.x*lead,y:t.a.point.y+sv.y*lead},entry={x:t.b.point.x+tv.x*lead,y:t.b.point.y+tv.y*lead};
    const middle=findPath(exit,entry,t.a.side,t.b.side,obstacles,occupied,16+(index%3)*8);
    if(middle){path=simplify([t.a.point,...middle,t.b.point]);break;}
   }
-  if(!path)throw new Error('No clear port route: '+e.source+' → '+e.target);
+  if(!path){const message='No clear port route: '+e.source+' → '+e.target;if(!options.onIssue)throw new Error(message);options.onIssue(index,message);return{...e,routePoints:undefined,labelHidden:true};}
   occupied.push(path.slice(1,-1));
   return{...e,routePoints:path,points:path.slice(1,-1)};
  });
  const wires=routes.flatMap(e=>(e.routePoints??[]).slice(1).map((q,i)=>{const p=e.routePoints![i];return{x:Math.min(p.x,q.x)-1,y:Math.min(p.y,q.y)-1,w:Math.abs(q.x-p.x)+2,h:Math.abs(q.y-p.y)+2};}));
- return routes.map((e,index)=>{const t=terminals[index];return t?{...e,...placeLabel(e,e.routePoints!,[...boxes,...wires],labels,tips,commonFrame(t.source,t.target,items,geometry))}:e;});
+ return routes.map((e,index)=>{const t=terminals[index];return t&&e.routePoints?{...e,...placeLabel(e,e.routePoints,[...boxes,...wires],labels,tips,commonFrame(t.source,t.target,items,geometry))}:e;});
 }

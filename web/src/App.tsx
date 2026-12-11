@@ -11,23 +11,9 @@ import {
   useNavigate,
 } from "react-router-dom";
 import {
-  Activity,
-  ArrowRightLeft,
-  BookOpen,
-  Box,
-  CheckCheck,
   ChevronRight,
   CircuitBoard,
-  Cpu,
-  Database,
-  FlaskConical,
-  FolderTree,
-  Gauge,
-  GitBranch,
-  Layers3,
-  Menu,
   Moon,
-  PanelRight,
   Search,
   Sun,
   X,
@@ -55,56 +41,48 @@ import {
 } from "./pages/EngineeringPages";
 
 const navigation = [
-  { label: "项目总览", en: "Overview", path: "/", icon: Box },
+  { label: "项目总览", en: "Overview", path: "/" },
   {
     label: "数据流可视化",
     en: "Data Flow",
     path: "/flow",
-    icon: ArrowRightLeft,
   },
   {
     label: "PS / PL 系统架构",
     en: "System Architecture",
     path: "/system",
-    icon: CircuitBoard,
   },
   {
     label: "FPGA IP 内部架构",
     en: "IP Architecture",
     path: "/ip",
-    icon: Layers3,
   },
   {
     label: "RTL Explorer",
     en: "Modules & Source",
     path: "/rtl",
-    icon: GitBranch,
   },
   {
     label: "算法实验室",
     en: "Algorithm Lab",
     path: "/algorithms",
-    icon: FlaskConical,
   },
   {
     label: "实际数据浏览器",
     en: "Data Explorer",
     path: "/data",
-    icon: Database,
   },
-  { label: "AXI / DMA / DDR", en: "Memory & Bus", path: "/memory", icon: Cpu },
+  { label: "AXI / DMA / DDR", en: "Memory & Bus", path: "/memory" },
   {
     label: "仿真与验证",
     en: "Verification",
     path: "/verification",
-    icon: CheckCheck,
   },
-  { label: "性能分析", en: "Performance", path: "/performance", icon: Gauge },
+  { label: "性能分析", en: "Performance", path: "/performance" },
   {
     label: "项目目录与文档",
     en: "Project Map",
     path: "/project",
-    icon: FolderTree,
   },
 ];
 class ErrorBoundary extends Component<
@@ -367,20 +345,11 @@ function Shell({ data }: { data: ProjectData }) {
           navigation={
             <aside className="sidebar">
               <Link to="/" className="brand">
-                <div className="brand-mark">
-                  <CircuitBoard size={24} />
-                </div>
                 <div>
-                  <strong>
-                    EventHDR<span>-FPGA</span>
-                  </strong>
-                  <small>ENGINEERING EXPLORER</small>
+                  <strong>EventHDR-FPGA</strong>
+                  <small>Engineering Explorer</small>
                 </div>
               </Link>
-              <div className="workspace-label">
-                <span>工程工作区</span>
-                <Badge tone="gray">LOCAL</Badge>
-              </div>
               <nav>
                 {navigation.map((n, i) => (
                   <div key={n.path}>
@@ -391,7 +360,6 @@ function Shell({ data }: { data: ProjectData }) {
                       title={n.label}
                       aria-label={n.label}
                     >
-                      <n.icon size={18} />
                       <div>
                         <strong>{n.label}</strong>
                         <small>{n.en}</small>
@@ -444,12 +412,6 @@ function Shell({ data }: { data: ProjectData }) {
                 />
               </Routes>
             </ErrorBoundary>
-            <div className="page-footer">
-              <BookOpen size={14} />
-              <span>
-                EventHDR-FPGA Explorer · 实际源码 / 教学模型 / 历史记录分别标注
-              </span>
-            </div>
           </main>
         </WorkspaceBody>
       </div>

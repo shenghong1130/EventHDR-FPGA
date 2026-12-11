@@ -1,11 +1,8 @@
+import {DiagramExplanation,ModuleDiagramExplanation} from "../components/DiagramExplanation";
 import { HierarchyViewer } from "../components/HierarchyViewer";
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
-  Play,
-  Pause,
-  RotateCcw,
-  SkipForward,
   ChevronRight,
   Layers3,
   FileCode2,
@@ -26,13 +23,10 @@ import {
   RTL,
   stages,
   stateNotes,
-  DOC,
 } from "../data/catalog";
 import type { GraphItem, GraphLink } from "../types";
 import { dataVolumes } from "../utils/algorithms";
 import {
-  overviewItems,
-  overviewLinks,
   dataFlowGraph,
   ipFunctionalGraph,
 } from "../data/engineeringGraphs";
@@ -40,8 +34,7 @@ import { moduleSchematic } from "../data/moduleSchematics";
 import { MathText, TensorShape, EngineeringUnit } from "../components/Math";
 
 export function Overview() {
-  const { project, select } = useProject();
-  const navigate = useNavigate();
+  const { project } = useProject();
   return (
     <>
       <div className="page-intro">
@@ -90,62 +83,7 @@ export function Overview() {
       >
         <HierarchyViewer page="overview" />
       </Section>
-      <div className="two-col">
-        <Section title="从这里继续">
-          <div className="learning-path">
-            {[
-              [
-                "/flow",
-                "数据经过每一步后，变成什么？",
-                "查看形状、类型、字节数及动态演示",
-              ],
-              [
-                "/ip",
-                "这些计算由哪些 RTL 模块完成？",
-                "进入功能分组、实际实例与顶层状态机",
-              ],
-              [
-                "/algorithms?lab=q12",
-                "一条事件如何贡献到两个 bin？",
-                "修改时间与极性，观察 Q12 与内存地址",
-              ],
-            ].map(([to, title, sub]) => (
-              <Link key={to} to={to}>
-                <div>
-                  <strong>{title}</strong>
-                  <small>{sub}</small>
-                </div>
-                <ChevronRight size={18} />
-              </Link>
-            ))}
-          </div>
-        </Section>
-        <Section title="当前工程口径">
-          <div className="fact-list">
-            <p>
-              <Badge tone="teal">当前 RTL</Badge>B=28 Q12 倒数乘法；EV/APS 独立
-              MM2S；可选双 DDR。
-            </p>
-            <p>
-              <Badge tone="amber">交付限制</Badge>PS 软件、IP
-              打包资产缺失；真实数据生成入口为空。
-            </p>
-            <p>
-              <Badge tone="gray">验证边界</Badge>历史 PASS
-              仅代表原记录。本次网页测试与 RTL/真板验证分开。
-            </p>
-          </div>
-          <SourceLink path={DOC + "需求基线与预算_v2.md"} />
-          <SourceLink
-            path="graduation_project/scripts/create_project.tcl"
-            line={31}
-          />
-        </Section>
-      </div>
-      <div className="footnote">
-        器件 part：xczu15eg-ffvb1156-2-i（Tcl） · PL 100MHz / MIG UI
-        300MHz（配置与源码） · 索引 {project.fileCount} 个交付文件
-      </div>
+      <DiagramExplanation page="overview" />
     </>
   );
 }
@@ -153,8 +91,6 @@ export function Overview() {
 export function DataFlow() {
   const [lane, setLane] = useState<"dvs" | "aps">(new URLSearchParams(window.location.search).get("lane")==="aps"?"aps":"dvs"),
     [step, setStep] = useState(0),
-    [playing, setPlaying] = useState(false),
-    [speed, setSpeed] = useState(1),
     [events, setEvents] = useState(97000),
     [fps, setFps] = useState(15),
     [windowUs, setWindow] = useState(10000),
@@ -163,21 +99,6 @@ export function DataFlow() {
   const { select } = useProject();
   const data = stages[lane];
   const v = dataVolumes(events, fps);
-  useEffect(() => {
-    if (!playing) return;
-    const t = setInterval(
-      () =>
-        setStep((s) => {
-          if (s >= data.length - 1) {
-            setPlaying(false);
-            return s;
-          }
-          return s + 1;
-        }),
-      1100 / speed,
-    );
-    return () => clearInterval(t);
-  }, [playing, speed, data.length]);
   const { items, links } = dataFlowGraph(
     lane,
     flowView === "all" ||
@@ -208,53 +129,11 @@ export function DataFlow() {
                 setLane(l);
                 setFlowView(l);
                 setStep(0);
-                setPlaying(false);
               }}
             >
               {l === "dvs" ? "DVS 事件通路" : "APS 图像通路"}
             </button>
           ))}
-        </div>
-        <div className="playback">
-          <button
-            aria-label={playing ? "暂停数据流" : "播放数据流"}
-            onClick={() => {
-              if (step === data.length - 1) setStep(0);
-              setPlaying(!playing);
-            }}
-          >
-            {playing ? <Pause size={16} /> : <Play size={16} />}{" "}
-            {playing ? "暂停" : "播放"}
-          </button>
-          <button
-            onClick={() => {
-              setPlaying(false);
-              setStep((step + 1) % data.length);
-            }}
-          >
-            <SkipForward size={16} />
-            单步
-          </button>
-          <button
-            aria-label="重置数据流"
-            onClick={() => {
-              setPlaying(false);
-              setStep(0);
-            }}
-          >
-            <RotateCcw size={16} />
-          </button>
-          <select
-            aria-label="播放速度"
-            value={speed}
-            onChange={(e) => setSpeed(Number(e.target.value))}
-          >
-            {[0.5, 1, 2, 4].map((s) => (
-              <option key={s} value={s}>
-                {s}×
-              </option>
-            ))}
-          </select>
         </div>
       </div>
       <div className="flow-view-options">
@@ -268,7 +147,6 @@ export function DataFlow() {
               if (e.target.value === "dvs" || e.target.value === "aps") {
                 setLane(e.target.value);
                 setStep(0);
-                setPlaying(false);
               }
             }}
           >
@@ -298,13 +176,14 @@ export function DataFlow() {
           Scratch。图中蓝色分支分别标出 RMW 读旧值及量化第二遍重读。
         </Notice>
       )}
-      <HierarchyViewer page="flow" active={(lane === "dvs" ? ["dvs","evt_reader","q12_weight","accum_engine","scratch","absmax_quant","quant_core","event"] : ["aps","aps-read","resize","aps-roi","aps-rgb","ldr"])[step]} onPick={id=>{const ids=lane==="dvs"?["dvs","evt_reader","q12_weight","accum_engine","scratch","absmax_quant","quant_core","event"]:["aps","aps-read","resize","aps-roi","aps-rgb","ldr"];const at=ids.indexOf(id);if(at>=0)setStep(at);}} />
-      <Section title="当前通路演示 / 视图过滤">
-        <div className="flow-teaching-view"><Diagram items={items} links={links} active={"stage"+step} caption="单通路教学动画 · 方向与过滤应用于此图" onPick={id=>{if(id.startsWith("stage"))setStep(Number(id.slice(5)));}} /></div>
+      <HierarchyViewer page="flow" initialTrace={lane} />
+      <DiagramExplanation page="flow" />
+      <Section title="数据格式阶段 / 视图过滤">
+        <div className="flow-teaching-view"><Diagram items={items} links={links} caption="单通路格式教学 · 方向与过滤应用于此图" onPick={id=>{if(id.startsWith("stage"))setStep(Number(id.slice(5)));}} /></div>
       </Section>
       <div className="stage-detail">
         <Badge tone={lane === "aps" ? "amber" : "teal"}>
-          当前阶段 {step + 1}
+          所选格式阶段 {step + 1}
         </Badge>
         <h3>{data[step][0]}</h3>
         <p>{data[step][1]}</p>
@@ -804,6 +683,7 @@ export function IPArchitecture() {
           if (!mod && !group && mode === "functional") expand(id);
         }}
       />)}
+      {mod ? <ModuleDiagramExplanation module={mod}/> : <DiagramExplanation page="ip"/>}
       {mod && (
         <Section title="实例参数与端口绑定">
           <SourceLink path={mod.sourcePath} line={mod.line} />
@@ -853,6 +733,8 @@ export function IPArchitecture() {
         aside={<SourceLink path={top.sourcePath} line={380} />}
       >
         <HierarchyViewer page="state" />
+        <h3 className="state-explanation-heading">??????</h3>
+        <h3 className="state-explanation-heading">状态转换讲解</h3>
         <div className="two-col">
           {Object.entries(stateNotes).map(([s, n]) => (
             <div className="state-note" key={s}>

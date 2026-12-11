@@ -1,0 +1,236 @@
+{
+  "verified_at_utc": "2026-12-11T18:15:11.722219+00:00",
+  "client_date": "2026-12-12",
+  "url": "http://127.0.0.1:5175",
+  "http_status": 200,
+  "baseline_commit": "80c47e3221c6be5b516b6d2813481add4418c7cd",
+  "git_commit_or_push_performed": false,
+  "outside_web_changes": [],
+  "build": {
+    "command": "npm run build",
+    "exit_code": 0
+  },
+  "unit_tests": {
+    "command": "npm test",
+    "passed": 99,
+    "failed": 0
+  },
+  "browser_tests": {
+    "command": "npm run test:e2e -- --workers=2",
+    "startTime": "2026-12-11T17:56:53.609Z",
+    "duration": 832915.7019999999,
+    "expected": 60,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "complete_graph_geometry": {
+    "page_variants": 17,
+    "diagrams": 56,
+    "expected_paths": 557,
+    "actual_paths": 557,
+    "issues": 0
+  },
+  "major_graphs": [
+    {
+      "route": "/",
+      "hierarchy": "overview",
+      "level": "1",
+      "expected": 6,
+      "paths": 6
+    },
+    {
+      "route": "/",
+      "hierarchy": "overview",
+      "level": "2",
+      "expected": 19,
+      "paths": 19
+    },
+    {
+      "route": "/flow",
+      "hierarchy": "flow",
+      "level": "1",
+      "expected": 10,
+      "paths": 10
+    },
+    {
+      "route": "/flow",
+      "hierarchy": "flow",
+      "level": "2",
+      "expected": 19,
+      "paths": 19
+    },
+    {
+      "route": "/flow",
+      "hierarchy": "",
+      "level": "",
+      "expected": 14,
+      "paths": 14
+    },
+    {
+      "route": "/system",
+      "hierarchy": "system-true",
+      "level": "1",
+      "expected": 10,
+      "paths": 10
+    },
+    {
+      "route": "/system",
+      "hierarchy": "system-true",
+      "level": "2",
+      "expected": 16,
+      "paths": 16
+    },
+    {
+      "route": "/ip",
+      "hierarchy": "ip",
+      "level": "1",
+      "expected": 8,
+      "paths": 8
+    },
+    {
+      "route": "/ip",
+      "hierarchy": "ip",
+      "level": "2",
+      "expected": 19,
+      "paths": 19
+    },
+    {
+      "route": "/ip",
+      "hierarchy": "state",
+      "level": "1",
+      "expected": 15,
+      "paths": 15
+    },
+    {
+      "route": "/ip",
+      "hierarchy": "state",
+      "level": "2",
+      "expected": 15,
+      "paths": 15
+    },
+    {
+      "route": "/memory",
+      "hierarchy": "memory-false",
+      "level": "1",
+      "expected": 8,
+      "paths": 8
+    },
+    {
+      "route": "/memory",
+      "hierarchy": "memory-false",
+      "level": "2",
+      "expected": 11,
+      "paths": 11
+    }
+  ],
+  "system_modes": {
+    "ddr_modes": [
+      true,
+      false
+    ],
+    "filters": [
+      "all",
+      "aps",
+      "axi",
+      "clock",
+      "control",
+      "dvs",
+      "scratch"
+    ],
+    "issues": 0
+  },
+  "display_environment_cases": 9,
+  "device_scale_factors": [
+    1,
+    1.25,
+    1.5,
+    2
+  ],
+  "css_layout_zoom": [
+    0.9,
+    1,
+    1.1,
+    1.25
+  ],
+  "native_chrome_page_zoom": [
+    0.5,
+    0.75,
+    1,
+    1.25,
+    1.5,
+    2
+  ],
+  "native_chrome_metrics": [
+    {
+      "zoom": 0.5,
+      "dpr": 0.5,
+      "width": 3200,
+      "cssZoom": "1"
+    },
+    {
+      "zoom": 0.75,
+      "dpr": 0.75,
+      "width": 2133,
+      "cssZoom": "1"
+    },
+    {
+      "zoom": 1,
+      "dpr": 1,
+      "width": 1600,
+      "cssZoom": "1"
+    },
+    {
+      "zoom": 1.25,
+      "dpr": 1.25,
+      "width": 1280,
+      "cssZoom": "1"
+    },
+    {
+      "zoom": 1.5,
+      "dpr": 1.5,
+      "width": 1067,
+      "cssZoom": "1"
+    },
+    {
+      "zoom": 2,
+      "dpr": 2,
+      "width": 800,
+      "cssZoom": "1"
+    }
+  ],
+  "max_css_scaled_internal_endpoint_delta": 111.625,
+  "diagram_zoom_percentages": [
+    50,
+    75,
+    100,
+    125,
+    150,
+    200
+  ],
+  "browsers": [
+    "Microsoft Edge",
+    "Google Chrome"
+  ],
+  "preview_types": [
+    "dvs",
+    "aps",
+    "q12",
+    "cdc",
+    "datamover",
+    "mig"
+  ],
+  "screenshots": "docs/screenshots/render-regression",
+  "screenshots_reviewed": [
+    "before/system-1600-1-1.1.png",
+    "after/system-1600-1-1.1.png",
+    "after/system-l1-fit.png",
+    "after/system-l2-fit.png",
+    "after/npu-l2-200.png",
+    "after/native-chrome-zoom-125.png",
+    "after/explanation-overview.png",
+    "after/explanation-system.png",
+    "after/navigation-dark.png"
+  ],
+  "remaining_in_scope_issues": []
+}

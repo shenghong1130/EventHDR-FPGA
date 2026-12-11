@@ -1,0 +1,37 @@
+[
+  {
+    "route": "/ip",
+    "scene": "task",
+    "steps": 30
+  },
+  {
+    "route": "/ip",
+    "scene": "dvs",
+    "steps": 18
+  },
+  {
+    "route": "/ip",
+    "scene": "aps",
+    "steps": 10
+  },
+  {
+    "route": "/ip",
+    "scene": "control",
+    "steps": 2
+  },
+  {
+    "route": "/ip",
+    "scene": "scratch",
+    "steps": 7
+  },
+  {
+    "route": "/ip",
+    "scene": "axi",
+    "steps": 6
+  },
+  {
+    "route": "/ip",
+    "scene": "packing",
+    "steps": 4
+  }
+]

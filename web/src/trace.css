@@ -1,0 +1,27 @@
+.trace-controls{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:9px 12px;border-top:1px solid var(--line);background:var(--surface);font-size:12px;position:relative;z-index:5}
+.trace-controls button,.trace-controls select{min-height:29px;font-size:12px;padding:4px 7px}
+.trace-controls button:disabled{opacity:.42;cursor:default}
+.trace-controls label{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.trace-controls .trace-progress{gap:7px;font-variant-numeric:tabular-nums}.trace-progress input{width:100px}
+.trace-static small{color:var(--muted)}
+.trace-step-details{padding:13px 16px;border-top:1px solid var(--line);background:var(--surface);font-size:13px;line-height:1.8}
+.trace-step-details h4{font-size:16px;margin:4px 0}.trace-step-details p{margin:5px 0}.trace-step-details small{color:var(--muted)}
+.trace-step-details dl{display:flex;flex-wrap:wrap;gap:6px 24px;margin:7px 0}.trace-step-details dl>div{display:flex;gap:8px}.trace-step-details dt{color:var(--muted)}.trace-step-details dd{margin:0}.trace-direction{font-weight:600}.trace-rtl{display:flex;flex-wrap:wrap;gap:10px}.trace-port-description{overflow-wrap:anywhere;color:var(--muted)}
+.hardware-node[data-trace-role=source],.hardware-node[data-trace-role=target],.hardware-node[data-trace-role=compute]{outline:2px solid var(--teal,#119e94);outline-offset:3px;box-shadow:0 0 12px #149d9226}
+.hardware-node[data-trace-role=target]{outline-color:#c77d16}.hardware-node[data-trace-role=completed]{outline:1px solid #149d9255;outline-offset:2px}
+.trace-node-badge{position:absolute;right:8px;bottom:5px;padding:1px 5px;border-radius:3px;background:var(--surface);color:var(--text);font-size:11px;line-height:17px;pointer-events:none;z-index:4}
+.trace-data-particle{pointer-events:none;offset-distance:0%;animation:trace-particle 1.4s linear infinite;animation-delay:-.4s;filter:drop-shadow(0 0 3px currentColor)}
+@keyframes trace-particle{from{offset-distance:0%}to{offset-distance:100%}}
+.port-routed-edge[data-trace-state=current] .react-flow__edge-path{filter:drop-shadow(0 0 2px #128e8744)}
+.engineering-edge-label[data-trace-state=pending]{opacity:.5}.engineering-edge-label[data-trace-state=current]{font-weight:700}
+.graph-preview:has(.trace-step-details){overflow:auto}.graph-preview .trace-step-details{max-height:235px;overflow:auto}.graph-preview .trace-controls{padding:7px 10px}.graph-preview .trace-controls select{max-width:200px}
+.preview-node-role{font-size:11px;fill:var(--text)}
+@media(prefers-reduced-motion:reduce){.trace-data-particle{animation:none!important;offset-distance:50%;filter:none}.port-routed-edge[data-trace-state=current] .react-flow__edge-path{filter:none}}
+
+.engineering-diagram:fullscreen .trace-step-details{flex:0 1 auto;max-height:29vh;overflow:auto}.engineering-diagram:fullscreen .trace-controls{flex-shrink:0}
+
+.graph-preview.is-pinned:has(.trace-step-details) .preview-graph-scroll{max-height:25vh;flex:0 0 auto}.graph-preview.is-pinned:has(.trace-step-details) .trace-step-details{max-height:22vh;flex:0 0 auto}.preview-trace{min-height:0;overflow:auto;flex:1 1 auto}
+
+.trace-memory-mode{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:13px}
+
+.port-routed-edge[data-trace-state=current] .react-flow__edge-path{stroke-width:2.5!important}

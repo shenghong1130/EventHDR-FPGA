@@ -117,6 +117,8 @@ export interface ModuleInfo {
   docs: string[];
 }
 export interface GraphItem {
+  /** Carry the active Scratch configuration into shared hover previews. */
+  scratchNative?: boolean;
   id: string;
   title: string;
   subtitle?: string;
@@ -150,6 +152,8 @@ export interface GraphPort {
   kind?: string;
 }
 export interface GraphLink {
+  /** Canonical logical identities retained when L1 merges several L2 wires. */
+  traceIds?: string[];
   source: string;
   target: string;
   label?: string;
@@ -168,4 +172,5 @@ export interface GraphLink {
   labelWidth?: number;
   labelHeight?: number;
   labelHidden?: boolean;
+  routeState?: "precise" | "retained" | "temporary";
 }

@@ -34,14 +34,17 @@ test('系统单双 DDR 与寄存器搜索', async ({ page }) => {
 
 test('数据流播放、单步、APS 切换与节点不重叠', async ({ page }) => {
   await page.goto('/flow');
-  await page.getByRole('button', { name: '单步', exact: true }).click();
-  await expect(page.locator('.stage-detail h3')).toHaveText('时间窗与 ROI');
-  await page.getByRole('button', { name: '重置数据流' }).click();
-  await page.getByLabel('播放速度').selectOption('4');
-  await page.getByRole('button', { name: '播放数据流' }).click();
-  await expect(page.locator('.stage-detail h3')).toHaveText('Event Tensor');
+  const graph=page.locator('[data-graph-level="2"]').first();
+  await graph.getByRole('button',{name:'动态演示',exact:true}).click();
+  await graph.getByLabel('下一步').click();
+  await expect(graph.locator('.trace-step-details')).toHaveAttribute('data-trace-step','dvs-decode');
+  await graph.getByRole('button',{name:'重置',exact:true}).click();
+  await graph.getByLabel('演示速度').selectOption('4');
+  await graph.getByLabel('播放演示').click();
+  await expect(graph.locator('.trace-step-details')).toHaveAttribute('data-trace-step','event-ready');
+  await expect(graph.getByLabel('播放演示')).toBeDisabled();
   await expect.poll(async()=>{
-    const a=(await page.locator('.react-flow__node[data-id="stage7"]').boundingBox())!,b=(await page.locator('.flow-teaching-view .flow-canvas').boundingBox())!;
+    const a=(await graph.locator('.react-flow__node[data-id="event"]').boundingBox())!,b=(await graph.locator('.flow-canvas').boundingBox())!;
     return a.x>=b.x&&a.x+a.width<=b.x+b.width&&a.y>=b.y&&a.y+a.height<=b.y+b.height;
   }).toBe(true);
   await page.getByRole('button', { name: 'APS 图像通路', exact: true }).click();

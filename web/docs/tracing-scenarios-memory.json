@@ -1,0 +1,32 @@
+[
+  {
+    "route": "/memory",
+    "scene": "task",
+    "steps": 58
+  },
+  {
+    "route": "/memory",
+    "scene": "control",
+    "steps": 10
+  },
+  {
+    "route": "/memory",
+    "scene": "input-dvs",
+    "steps": 8
+  },
+  {
+    "route": "/memory",
+    "scene": "input-aps",
+    "steps": 8
+  },
+  {
+    "route": "/memory",
+    "scene": "scratch",
+    "steps": 17
+  },
+  {
+    "route": "/memory",
+    "scene": "output",
+    "steps": 8
+  }
+]

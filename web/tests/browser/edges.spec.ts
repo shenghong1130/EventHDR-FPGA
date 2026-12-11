@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import type {Page,Locator} from '@playwright/test';
 import fs from 'node:fs';
 import {auditEdges} from './edgeGeometry';
-const folder='docs/screenshots/edge-fix/after';
+const folder='docs/screenshots/tracing/regression';
 async function audit(graph:Locator){await expect.poll(async()=>{const r=await graph.evaluate(auditEdges);return r.edges>0?r.issues:['No edges'];}).toEqual([]);return graph.evaluate(auditEdges);}
 async function centerNpu(page:Page,graph:Locator){
  const pane=graph.locator('.flow-canvas');
@@ -28,7 +28,7 @@ test('共享页面的实际 Handle、路径、箭头和标签坐标',async({page
    for(let i=0;i<2;i++){const graph=levels.nth(i);await graph.getByLabel('全屏框图').click();await graph.getByLabel('适应视图').click();await page.waitForTimeout(300);await audit(graph);await page.screenshot({path:folder+'/'+(route==='/'?'overview':route.slice(1))+'-l'+(i+1)+'-fit.png'});await graph.getByLabel('全屏框图').click();}
   }
  }
- fs.writeFileSync('docs/edge-browser-geometry.json',JSON.stringify(results,null,2));
+ fs.writeFileSync('docs/tracing-regression-geometry.json',JSON.stringify(results,null,2));
 });
 test('NPU 双输入在六档比例、全图和全屏中准确且选中不放大箭头',async({page})=>{
  test.setTimeout(180000);await page.setViewportSize({width:1920,height:1080});await page.goto('/');
@@ -45,10 +45,10 @@ test('NPU 双输入在六档比例、全图和全屏中准确且选中不放大�
  }
 });
 test('面板调整及播放高亮保留正确端点与固定箭头尺寸',async({page})=>{
- await page.goto('/flow');await page.getByLabel('播放速度').selectOption('4');await page.getByLabel('播放数据流').click();await expect(page.locator('.react-flow__edge.animated').first()).toBeAttached();
+ await page.goto('/flow');const controls=page.locator('[data-graph-level="2"]').first();await controls.getByRole('button',{name:'动态演示',exact:true}).click();await controls.getByLabel('演示速度').selectOption('4');await controls.getByLabel('播放演示').click();await expect(page.locator('.trace-data-particle').first()).toBeAttached();await controls.getByLabel('暂停演示').click();
  const handle=page.getByRole('separator',{name:'调整详情宽度'}),r=(await handle.boundingBox())!;await page.mouse.move(r.x+r.width/2,r.y+r.height/2);await page.mouse.down();await page.mouse.move(r.x-90,r.y+r.height/2,{steps:8});await page.mouse.up();
  for(const graph of await page.locator('.engineering-diagram').all())await audit(graph);
- await page.getByLabel('重置数据流').click();for(const graph of await page.locator('.engineering-diagram').all())await audit(graph);await page.screenshot({path:folder+'/playback-and-resized-panels.png'});
+ await controls.getByRole('button',{name:'退出演示',exact:true}).click();for(const graph of await page.locator('.engineering-diagram').all())await audit(graph);await page.screenshot({path:folder+'/playback-and-resized-panels.png'});
 });
 test('六种教学数据流在横向与纵向切换后使用当前端口测量',async({page})=>{
  test.setTimeout(120000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/flow');
@@ -83,5 +83,5 @@ test('悬浮预览采用相同端口、正交路径和 marker 尺寸',async({pag
   });
   expect(issues,name).toEqual([]);results.push({name,issues});await page.screenshot({path:folder+'/preview-'+name+'.png'});await page.keyboard.press('Escape');await graph.getByLabel('全屏框图').click();
  }
- fs.writeFileSync('docs/edge-preview-checks.json',JSON.stringify(results,null,2));
+ fs.writeFileSync('docs/tracing-regression-previews.json',JSON.stringify(results,null,2));
 });

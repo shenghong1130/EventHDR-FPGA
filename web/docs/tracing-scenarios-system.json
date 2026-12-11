@@ -1,0 +1,32 @@
+[
+  {
+    "route": "/system",
+    "scene": "task",
+    "steps": 61
+  },
+  {
+    "route": "/system",
+    "scene": "control",
+    "steps": 10
+  },
+  {
+    "route": "/system",
+    "scene": "input-dvs",
+    "steps": 8
+  },
+  {
+    "route": "/system",
+    "scene": "input-aps",
+    "steps": 8
+  },
+  {
+    "route": "/system",
+    "scene": "scratch",
+    "steps": 20
+  },
+  {
+    "route": "/system",
+    "scene": "output",
+    "steps": 8
+  }
+]

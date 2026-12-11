@@ -1,3 +1,4 @@
+import {DiagramExplanation} from "../components/DiagramExplanation";
 import { HierarchyViewer } from "../components/HierarchyViewer";
 import { useEffect, useState } from "react";
 import { useProject, fmt } from "../context";
@@ -20,7 +21,7 @@ export function SystemArchitecture() {
     [focus, setFocus] = useState("all"),
     [query, setQuery] = useState("");
   const { registers } = useProject();
-  const { items: route, links: systemLinks } = systemGraph(native, focus);
+  const { items: route } = systemGraph(native, focus);
   return (
     <>
       <div className="page-intro">
@@ -68,75 +69,7 @@ export function SystemArchitecture() {
         </select>
       </div>
       <HierarchyViewer page="system" native={native} emphasis={focus==="all"?undefined:route.map(n=>n.id)} />
-      <Notice>
-        {native
-          ? "双 DDR 选项对应已交付 RTL 的条件路由和增量 MIG 脚本，不代表当前缺失的 XSA/BD 已按此构建。输入/输出仍在 PS DDR，只有 Scratch 改走 PL DDR。"
-          : "单 DDR 是 top 参数默认值；输入、输出、Scratch 均使用 PS DDR。SC/SCAN 走 u_axi_mux，不需要 MIG 数据通路。"}{" "}
-        原始 create_project.tcl
-        未集成所有后续增量修改，不能仅运行它就认定生成最新双 DDR + DataMover
-        系统。
-      </Notice>
-      <div className="two-col">
-        <Section title="总线与构建证据">
-          <SourceLink
-            path="graduation_project/scripts/create_project.tcl"
-            line={120}
-          />
-          <SourceLink
-            path="graduation_project/scripts/add_dm_axim.tcl"
-            line={73}
-          />
-          <SourceLink
-            path="graduation_project/scripts/add_mig_pl_ddr.tcl"
-            line={88}
-          />
-          <SourceLink
-            path="graduation_project/scripts/create_mig_ip.tcl"
-            line={65}
-          />
-          <p>
-            三个读写主口经数据 SmartConnect 共享
-            HP0_FPD。没有证据证明当前设计另含一个通用 AXI DMA 核；DataMover
-            仅配置 MM2S。
-          </p>
-        </Section>
-        <Section title="时钟、复位与地址">
-          <p>
-            PL0 100MHz（增量 Tcl 对齐为 99,999,001 Hz）；UI 300MHz。native UI 的
-            app_en 不能直接跨域采样。
-          </p>
-          <p>
-            控制基地址需以实际 BD/XSA 为准。create_project 使用
-            assign_bd_address，0xA0000000 仅在顶部示意中，不当作本次已核实分配。
-          </p>
-          <SourceLink path={RTL + "ui_async_bridge.sv"} line={1} />
-          <SourceLink path={RTL + "efhi_preprocess_top.sv"} line={1622} />
-        </Section>
-      </div>
-      <Section title="PS / PL 一次任务">
-        <div className="task-sequence">
-          {[
-            ["PS", "准备 Event2D / APS，维护缓存，确保地址与长度合法"],
-            [
-              "PS",
-              "配置输出、Scratch A/B、WINDOW_END、WINDOW_US、FLAGS 和 CLEAR_CTRL",
-            ],
-            ["PS", "等待 DDR_READY（native），写 CTRL.START"],
-            ["PL", "CLEAR → EVT → SCANQUANT → LDR；阶段顺序受状态机控制"],
-            ["PL", "DRAIN：排空在途读写；正常完成时切换 Scratch 面"],
-            [
-              "PS",
-              "检查 STATUS / ERROR_CODE，清 W1C IRQ，读取两路输出交给下游",
-            ],
-          ].map(([actor, text], i) => (
-            <div key={i}>
-              <Badge tone={actor === "PS" ? "purple" : "teal"}>{actor}</Badge>
-              <span>{text}</span>
-            </div>
-          ))}
-        </div>
-        <SourceLink path={DOC + "PS软件接口说明_20261026.md"} />
-      </Section>
+      <DiagramExplanation page="system" native={native} />
       <Section
         title="寄存器浏览器"
         aside={
@@ -202,6 +135,7 @@ export function SystemArchitecture() {
 }
 
 export function MemoryArchitecture() {
+  const [native,setNative]=useState(false);
   const [validStart, setValid] = useState(1),
     [readyStart, setReady] = useState(5),
     [count, setCount] = useState(12),
@@ -264,7 +198,9 @@ export function MemoryArchitecture() {
         </div>
         <Badge tone="amber">教学时序 · 不代表项目实测</Badge>
       </div>
-      <HierarchyViewer page="memory" />
+      <label className="trace-memory-mode">Scratch DDR 模式 <select aria-label="Scratch DDR 模式" value={String(native)} onChange={e=>setNative(e.target.value==='true')}><option value="false">单 DDR · PS DDR / AXI</option><option value="true">双 DDR · PL DDR / CDC / MIG</option></select></label>
+      <HierarchyViewer page="memory" native={native} />
+      <DiagramExplanation page="memory" native={native} />
       <Section title="AXI 五通道与 VALID / READY">
         <div className="channel-grid">
           {[

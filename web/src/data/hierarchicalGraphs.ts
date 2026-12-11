@@ -4,6 +4,7 @@ import { moduleSchematic } from "./moduleSchematics";
 import { stateNotes } from "./catalog";
 import { routeGraph } from "../utils/graphRouting";
 import {bindGraphPorts,npuPorts} from "../utils/graphPorts";
+import {traceEdgeId} from "../utils/traceGraph";
 
 export type GraphPage="overview"|"flow"|"system"|"ip"|"state"|"memory";
 export interface Graph { items:GraphItem[]; links:GraphLink[] }
@@ -48,7 +49,7 @@ function processing(native:boolean):Graph {
     node("event","Event INT8 Tensor",undefined,3350,350,undefined,"event","600 × 800 × 5 · INT8 / HWC\n2,400,000 B · 2.4 MB\nPS DDR 输出缓冲","tensor"),
     node("ldr","LDR UINT8 Tensor",undefined,3350,1100,undefined,"aps","600 × 800 × 3 · RGB / HWC\n1,440,000 B · 1.44 MB\nPS DDR 输出缓冲","tensor"),
     {...node("npu","NPU / HDR Network",undefined,3780,700,undefined,"output","接收双路张量 · 下游 HDR 重建\n工程不含完整 NPU 实现\n连线仅为消费关系，非物理接口","npu"),tag:"工程外部系统",ports:npuPorts},
-    {...node("control","Control / AXI-Lite","ctrl_regs_axi_lite",100,1360,"ipgroup","control","配置窗口、FLAGS、地址与状态\n顶层 FSM 顺序调度；正常DRAIN排空"),height:130,compact:true},
+    {...node("control","Control / AXI-Lite","ctrl_regs_axi_lite",100,1360,"ipgroup","control","配置窗口、FLAGS、地址与状态\nSTART 启动 APS；与 DVS 可重叠"),height:130,compact:true},
     {...node("scratch_clear","Scratch Clear","scratch_clear",1560,1360,"ipgroup","scratch","u_clear · 每窗 scratch 零写\n不把 np.zeros 当真实DDR清零"),height:130,compact:true},
   ];
   const links=[
@@ -65,7 +66,7 @@ function processing(native:boolean):Graph {
     {...wire("event","npu","Event tensor"),targetHandle:"event-input"}, {...wire("ldr","npu","LDR tensor","aps"),targetHandle:"ldr-input"},
     wire("control","evt_reader","配置 / START","control"),wire("scratch_clear","scratch","CLEAR 零写","scratch"),
   ];
-  return {items,links};
+  return {items:items.map(n=>({...n,scratchNative:native})),links};
 }
 function processingHierarchy(page:GraphPage,native:boolean):Hierarchy {
   const full=processing(native);
@@ -106,7 +107,7 @@ function processingHierarchy(page:GraphPage,native:boolean):Hierarchy {
 }
 function hardwareHierarchy(page:GraphPage,native:boolean):Hierarchy {
   const original=systemGraph(native);
-  const full:Graph={items:original.items.map(n=>({...n,preview:n.id==="ps-region"?"ps":n.id==="pl-region"?"pl":n.id==="ip-region"?"ip":n.id==="ddr"||n.id==="plddr"?"scratch":undefined,evidence:n.module?evidence(n.module):[{path:"graduation_project/scripts/add_dm_axim.tcl",line:73}]})),
+  const full:Graph={items:original.items.map(n=>({...n,scratchNative:native,preview:n.id==="ps-region"?"ps":n.id==="pl-region"?"pl":n.id==="ip-region"?"ip":n.id==="ddr"||n.id==="plddr"?"scratch":undefined,evidence:n.module?evidence(n.module):[{path:"graduation_project/scripts/add_dm_axim.tcl",line:73}]})),
     links:original.links.map(e=>({...e,points:undefined,labelX:undefined,labelY:undefined,sourceHandle:undefined,targetHandle:undefined}))};
   const positions:Record<string,[number,number,number,number]>={
     soc:[400,0,2220,native?2080:1800],"ps-region":[40,100,2140,410],"pl-region":[40,650,2140,native?1370:1080],
@@ -167,8 +168,8 @@ export function projectHierarchy(model:Hierarchy,level:1|2,route=true):Graph {
     const ancestor=(id:string,p:string):boolean=>{const n=selected.find(n=>n.id===id);return !!n?.parentId&&(n.parentId===p||ancestor(n.parentId,p));};
     if(level===1&&(ancestor(target,source)||ancestor(source,target)))continue;
     const key=source+"|"+target+"|"+e.kind;
-    if(level===1&&seen.has(key))continue;seen.add(key);
-    links.push({...e,source,target,logicalSource:e.source,logicalTarget:e.target,points:undefined,labelX:undefined,labelY:undefined});
+    if(level===1&&seen.has(key)){links.find(l=>l.source===source&&l.target===target&&l.kind===e.kind)?.traceIds?.push(traceEdgeId(e));continue;}seen.add(key);
+    links.push({...e,source,target,traceIds:[traceEdgeId(e)],logicalSource:e.source,logicalTarget:e.target,points:undefined,labelX:undefined,labelY:undefined});
   }
   const bound=bindGraphPorts(selected,links);
   return {items:bound.items,links:route?routeGraph(bound.items,bound.links):bound.links};
@@ -189,9 +190,10 @@ export function internalHierarchy(module:string):Hierarchy|null {
   }};
 }
 export function previewGraph(item:GraphItem):Graph|null {
+  const native=item.scratchNative??false;
   const key=item.preview??(item.id==="dvs"?"dvs":item.id==="aps"?"aps":undefined);
   if(key==="dvs"||key==="aps"||key==="voxel"||key==="quantization"){
-    const model=processingHierarchy("flow",false);
+    const model=processingHierarchy("flow",native);
     const keep=(n:GraphItem):boolean=>{
       if(key==="aps")return n.kind==="aps"||n.id==="apspath"||n.id==="aps"||n.id==="ldr";
       if(key==="voxel")return ["voxel","q12_weight","accum_engine","scratch","evt_reader"].includes(n.id);
@@ -201,11 +203,11 @@ export function previewGraph(item:GraphItem):Graph|null {
     const graph=projectHierarchy(model,2,false),items=graph.items.filter(keep).map(n=>{const p=absolutePosition(n,graph.items);return{...n,parentId:undefined,x:p.x,y:p.y};});
     return {items,links:graph.links.filter(e=>items.some(n=>n.id===e.source)&&items.some(n=>n.id===e.target))};
   }
-  if(key==="ip")return projectHierarchy(hierarchy("ip"),2,false);
-  if(key==="ps"||key==="pl"||key==="scratch")return projectHierarchy(hierarchy("system",true),2,false);
+  if(key==="ip")return projectHierarchy(hierarchy("ip",native),2,false);
+  if(key==="ps"||key==="pl"||key==="scratch")return projectHierarchy(hierarchy("system",native),2,false);
   if(item.visual==="dma"||/datamover|smartconnect|vendor-mig|psddrc|ctrlsc|datasc|hpm|hp0/i.test(item.id+" "+item.module)) {
-    const graph=projectHierarchy(hierarchy("system",true),2,false);
-    const id=graph.items.find(n=>n.id===item.id)?.id??(item.visual==="dma"?"dmev":"vendor-mig");
+    const graph=projectHierarchy(hierarchy("system",native),2,false);
+    const id=graph.items.find(n=>n.id===item.id)?.id??(item.visual==="dma"?(item.kind==="aps"?"dmaps":"dmev"):"vendor-mig");
     const neighbors=new Set([id,...graph.links.filter(e=>e.source===id||e.target===id).flatMap(e=>[e.source,e.target])]);
     return {items:graph.items.filter(n=>neighbors.has(n.id)),links:graph.links.filter(e=>neighbors.has(e.source)&&neighbors.has(e.target))};
   }

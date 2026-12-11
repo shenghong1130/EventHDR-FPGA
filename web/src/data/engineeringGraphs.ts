@@ -14,7 +14,7 @@ export const overviewItems: GraphItem[] = [
     width: 520,
     height: 600,
     description:
-      "RTL 顶层边界。两条算法通路在同一 IP 内，由任务状态机按阶段调度，并非两帧并发。",
+      "RTL 顶层边界。同窗 APS 由 START 启动，可与 DVS 重叠；FSM 门控 DVS 阶段并在 T_LDR 等待 APS，最终 DRAIN。并非两帧并发。",
   },
   {
     id: "dvs",

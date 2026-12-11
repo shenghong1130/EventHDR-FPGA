@@ -20,11 +20,11 @@ test('焦点滚轮、缩放上限反向恢复、独立视口及全屏恢复',asy
  await page.locator('main h1').hover();const old=await page.locator('main').evaluate(n=>n.scrollTop);await page.mouse.wheel(0,350);await expect.poll(()=>page.locator('main').evaluate(n=>n.scrollTop)).toBeGreaterThan(old);
 });
 test('关联图悬浮、进入保持、固定、键盘和 Esc',async({page})=>{
- fs.mkdirSync('docs/screenshots/v3/after',{recursive:true});
+ fs.mkdirSync('docs/screenshots/tracing/regression/v3-compat',{recursive:true});
  for(const [id,node] of [['dvs','q12_weight'],['aps','resize']]){
   await page.goto('/flow');const item=page.locator(upper+' [data-id="'+id+'"] .hardware-node');await item.hover();const dialog=page.getByRole('dialog',{name:'模块关联预览'});await expect(dialog).toBeVisible();await expect(dialog.locator('[data-preview-node="'+node+'"]')).toBeAttached();
   await dialog.hover();await page.waitForTimeout(450);await expect(dialog).toBeVisible();const r=(await dialog.boundingBox())!,v=page.viewportSize()!;expect(r.x).toBeGreaterThanOrEqual(0);expect(r.x+r.width).toBeLessThanOrEqual(v.width);expect(r.y+r.height).toBeLessThanOrEqual(v.height);
-  await dialog.getByLabel('固定预览',{exact:true}).click();await page.locator('h1').first().hover();await expect(dialog).toBeVisible();await page.screenshot({path:'docs/screenshots/v3/after/preview-'+id+'.png'});await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
+  await dialog.getByLabel('固定预览',{exact:true}).click();await page.locator('h1').first().hover();await expect(dialog).toBeVisible();await page.screenshot({path:'docs/screenshots/tracing/regression/v3-compat/preview-'+id+'.png'});await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
  }
  await page.goto('/');await page.locator(upper+' [data-id="eventpath"] .hardware-node').focus();await page.keyboard.press('p');await expect(page.getByRole('dialog',{name:'模块关联预览'})).toHaveClass(/is-pinned/);await page.keyboard.press('Escape');
 });
@@ -33,6 +33,6 @@ for(const [width,height] of [[1920,1080],[1600,900],[1366,768]])test('窗口 '+w
  for(const theme of ['light','dark']){
   if(await page.locator('html').getAttribute('data-theme')!==theme)await page.getByRole('button',{name:'切换主题',exact:true}).click();
   const audit=await page.locator('.hardware-node').evaluateAll(nodes=>nodes.map(n=>{const c=getComputedStyle(n);return {clip:c.clipPath,borders:[c.borderTopWidth,c.borderRightWidth,c.borderBottomWidth,c.borderLeftWidth]};}));for(const n of audit){expect(n.clip).toBe('none');expect(new Set(n.borders).size).toBe(1);expect(parseFloat(n.borders[0])).toBeGreaterThan(0);}
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(1);await page.screenshot({path:'docs/screenshots/v3/after/overview-'+width+'-'+theme+'.png'});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(1);await page.screenshot({path:'docs/screenshots/tracing/regression/v3-compat/overview-'+width+'-'+theme+'.png'});
  }
 });

@@ -12,6 +12,8 @@ import {
   EdgeLabelRenderer,
   useStore,
   useUpdateNodeInternals,
+  ViewportPortal,
+  getSmoothStepPath,
 } from "@xyflow/react";
 import type { NodeProps, EdgeProps } from "@xyflow/react";
 import type {CSSProperties} from "react";
@@ -23,10 +25,18 @@ import { MathText } from "./Math";
 import { useGraphPreview } from "./GraphPreview";
 import {EdgeMarkers} from "./EdgeMarkers";
 import {bindGraphPorts} from "../utils/graphPorts";
-import {routeGraph} from "../utils/graphRouting";
 import type {GraphGeometry,MeasuredNode} from "../utils/graphRouting";
-import {measuredGraphSnapshot,hasCurrentGeometry} from "../utils/measuredGraph";
+import {measuredGraphSnapshot,hasCurrentGeometry,nodeLayoutKey,useMeasuredGraph,readEdgeEndpoints} from "../utils/measuredGraph";
+import {resolveMeasuredRoutes,measuredEndpoints} from "../utils/routeState";
+import type {RouteCache} from "../utils/routeState";
 import {edgeColors as colors,edgeStyle,edgeDash,markerId} from "../utils/edgeStyle";
+import {AnimatedDataEdge} from './AnimatedDataEdge';
+import {TraceControls} from './TraceControls';
+import {TraceStepDetails} from './TraceStepDetails';
+import type {TraceController} from '../hooks/useDataFlowTrace';
+import {traceKeyboard} from '../hooks/useDataFlowTrace';
+import {edgeTraceState,nodeTraceRole,traceBounds,traceEdgeLabel} from '../utils/traceGraph';
+import type {TraceVisual} from '../utils/traceGraph';
 
 export function nodeVisual(
   i: Pick<GraphItem, "id" | "title" | "module" | "kind" | "visual" | "group">,
@@ -317,7 +327,7 @@ function NodeDrawing({
 const HardwareNode = memo(function HardwareNode({ id, data, selected }: NodeProps) {
   const { modules } = useProject();
   const preview = useGraphPreview();
-  const i = data as unknown as GraphItem & { expand?: boolean; expandNode?: (id:string)=>void };
+  const i = data as unknown as GraphItem & { expand?: boolean; expandNode?: (id:string)=>void;traceRole?:string };
   const root=useRef<HTMLDivElement>(null),update=useUpdateNodeInternals();
   const [size,setSize]=useState({w:i.width??250,h:i.height??220});
   const portSignature=JSON.stringify([i.width,i.height,i.ports]);
@@ -341,7 +351,9 @@ const HardwareNode = memo(function HardwareNode({ id, data, selected }: NodeProp
     <div
       ref={root}
       data-parent={i.parentId || ""}
+      data-node-layout={nodeLayoutKey(i)}
       data-compact={i.compact ? "true" : "false"}
+      data-trace-role={i.traceRole||undefined}
       tabIndex={0}
       onMouseEnter={(e) => preview.show(i, e.currentTarget.getBoundingClientRect())}
       onMouseLeave={() => preview.leave()}
@@ -350,6 +362,7 @@ const HardwareNode = memo(function HardwareNode({ id, data, selected }: NodeProp
       onKeyDown={e=>{if(e.key.toLowerCase()==="p"){e.preventDefault();preview.show(i,e.currentTarget.getBoundingClientRect(),true);}if(e.key==="Enter"){e.preventDefault();i.expandNode?.(i.id);}}}
       className={`hardware-node visual-${type} ${i.kind || "event"} ${selected ? "selected" : ""} ${i.group ? "hardware-container diagram-group" : ""}`}
     >
+      {i.traceRole&&['source','target','compute'].includes(i.traceRole)&&<span className="trace-node-badge">{i.traceRole==='source'?'Source / 发送端':i.traceRole==='target'?'Target / 接收端':'当前模块 / 计算'}</span>}
       {i.ports?.map(port=><Handle key={port.id} id={port.id} type={port.direction==="input"?"target":"source"} position={({left:Position.Left,right:Position.Right,top:Position.Top,bottom:Position.Bottom})[port.side]}
         title={port.label??port.id} aria-label={port.label??port.id} data-port-side={port.side} data-port-offset={port.offset??.5}
         style={{...(port.side==="left"||port.side==="right"?{top:Math.round(size.h*(port.offset??.5))}:{left:Math.round(size.w*(port.offset??.5))}),background:colors[port.kind??"event"]??colors.event}} />)}
@@ -432,39 +445,49 @@ const nodeTypes = Object.fromEntries(
   ].map((t) => [t, HardwareNode]),
 );
 function EngineeringEdge(props: EdgeProps) {
-  const d = props.data as unknown as GraphLink & { title: string };
+  const d = props.data as unknown as GraphLink & { title: string;layoutKey:string;endpoints?:ReturnType<typeof measuredEndpoints>;traceState?:string;traceLabel?:string;traceDirection?:'forward'|'reverse';tracePlaying?:boolean;traceSpeed?:number };
   const { inspect } = useProject();
   const points=d.routePoints;
-  if(!points?.length)return null;
-  const start=points[0],end=points.at(-1)!;
-  // Do not splice guessed model corners onto measured React Flow endpoints.
-  // Geometry subscribers reroute after Handle measurement, before showing it.
-  if(Math.abs(start.x-props.sourceX)>.02||Math.abs(start.y-props.sourceY)>.02||Math.abs(end.x-props.targetX)>.02||Math.abs(end.y-props.targetY)>.02)return null;
-  const path=points.map((p,index)=>(index?"L":"M")+p.x+","+p.y).join(" ");
+  const edgeFrame=useRef<SVGGElement>(null);
+  const [local,setLocal]=useState<{layoutKey:string;ends:ReturnType<typeof readEdgeEndpoints>}>();
+  useLayoutEffect(()=>{
+    if(points?.length||!edgeFrame.current)return;const root=edgeFrame.current.closest<HTMLElement>('.engineering-diagram');if(!root)return;
+    let frame=0;const measure=()=>{frame=0;if(!edgeFrame.current)return;const ends=readEdgeEndpoints(root,edgeFrame.current,d);if(ends)setLocal(old=>old?.layoutKey===d.layoutKey&&JSON.stringify(old.ends)===JSON.stringify(ends)?old:{layoutKey:d.layoutKey,ends});};
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(measure);};
+    const observer=new MutationObserver(schedule);observer.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class','data-handleid']});measure();schedule();
+    return()=>{observer.disconnect();cancelAnimationFrame(frame);};
+  },[points,d.layoutKey,d.sourceHandle,d.targetHandle,props.sourceX,props.sourceY,props.targetX,props.targetY]);
+  const endpoints=d.endpoints??(local?.layoutKey===d.layoutKey?local.ends:undefined);
+  const sides={left:Position.Left,right:Position.Right,top:Position.Top,bottom:Position.Bottom};
+  // DOM endpoints share the SVG viewport's exact coordinate frame. React Flow's
+  // own CSS-zoom-sensitive coordinates are used only before that first read.
+  const [temporaryPath]=getSmoothStepPath({sourceX:endpoints?.source.x??props.sourceX,sourceY:endpoints?.source.y??props.sourceY,targetX:endpoints?.target.x??props.targetX,targetY:endpoints?.target.y??props.targetY,sourcePosition:endpoints?sides[endpoints.source.side]:props.sourcePosition,targetPosition:endpoints?sides[endpoints.target.side]:props.targetPosition,offset:24,borderRadius:0});
+  const path=points?.length?points.map((p,index)=>(index?"L":"M")+p.x+","+p.y).join(" "):temporaryPath;
   return (
     <>
-      <g className="port-routed-edge" data-edge-id={props.id} data-source-handle={props.sourceHandleId} data-target-handle={props.targetHandleId}>
-      <title>{d.label} · {d.description??d.title}</title>
+      <g ref={edgeFrame} className="port-routed-edge" data-trace-state={d.traceState||undefined} data-trace-direction={d.traceDirection} data-internal-endpoint-delta={endpoints?Math.max(Math.abs(endpoints.source.x-props.sourceX),Math.abs(endpoints.source.y-props.sourceY),Math.abs(endpoints.target.x-props.targetX),Math.abs(endpoints.target.y-props.targetY)):undefined} data-route-state={points?.length?d.routeState:'temporary'} data-edge-id={props.id} data-source-handle={props.sourceHandleId} data-target-handle={props.targetHandleId}>
+      <title>{d.traceLabel??d.label} · {d.description??d.title}</title>
       <BaseEdge
         path={path}
-        markerStart={props.markerStart}
-        markerEnd={props.markerEnd}
+        markerStart={d.traceState==='current'?(d.traceDirection==='reverse'?props.markerEnd:undefined):props.markerStart}
+        markerEnd={d.traceState==='current'&&d.traceDirection==='reverse'?undefined:props.markerEnd}
         style={props.style}
         interactionWidth={18}
       />
+      {d.traceState==='current'&&<AnimatedDataEdge key={d.traceDirection} path={path} direction={d.traceDirection??'forward'} playing={!!d.tracePlaying} speed={d.traceSpeed??1} color={colors[d.kind??'event']??colors.event}/>}
       </g>
-      {props.label && !d.labelHidden && (
+      {points?.length && props.label && !d.labelHidden && (
         <EdgeLabelRenderer>
           <button
-            aria-label={`查看连线：${String(props.label).replaceAll("\n", " ")}`}
+            aria-label={`查看连线：${String(d.traceLabel??props.label).replaceAll("\n", " ")}`}
             onClick={() => inspect(d)}
             className="engineering-edge-label nodrag nopan"
-            title={String(props.label)} data-edge-label={props.id}
+            title={String(d.traceLabel??props.label)} data-edge-label={props.id} data-trace-state={d.traceState||undefined}
             style={{width:d.labelWidth,height:d.labelHeight,
               transform: `translate(-50%, -50%) translate(${d.labelX}px,${d.labelY}px)`,
             }}
           >
-            {d.labelText}
+            {d.traceLabel??d.labelText}
           </button>
         </EdgeLabelRenderer>
       )}
@@ -482,6 +505,8 @@ function Canvas({
   active,
   focus,
   emphasis,
+  trace,
+  traceVisual:visual,
 }: {
   items: GraphItem[];
   links: GraphLink[];
@@ -492,22 +517,30 @@ function Canvas({
   active?: string;
   focus?: string;
   emphasis?: string[];
+  trace?:TraceController;
+  traceVisual?:TraceVisual;
 }) {
   const graphSignature=JSON.stringify([inputItems,inputLinks]);
   const bound=useMemo(()=>bindGraphPorts(inputItems,inputLinks),[graphSignature]);
   const {items,links}=bound;
-  const measured=useStore(measuredGraphSnapshot);
+  const wrapper=useRef<HTMLDivElement>(null),coordinateFrame=useRef<SVGGElement>(null);
+  const trigger=useStore(measuredGraphSnapshot);
+  const measured=useMeasuredGraph(items,graphSignature,trigger,wrapper,coordinateFrame);
   const geometry=useMemo<GraphGeometry>(()=>new globalThis.Map(JSON.parse(measured) as [string,MeasuredNode][]),[measured]);
   const [fontVersion,setFontVersion]=useState(0);
-  useEffect(()=>{let alive=true;document.fonts.ready.then(()=>{if(alive)setFontVersion(1);});return()=>{alive=false;};},[]);
-  const routed=useMemo(()=>hasCurrentGeometry(items,geometry)?routeGraph(items,links,geometry):[],[bound,geometry,fontVersion]);
+  useEffect(()=>{let alive=true;const changed=()=>{if(alive)setFontVersion(v=>v+1);};document.fonts.ready.then(changed);document.fonts.addEventListener('loadingdone',changed);return()=>{alive=false;document.fonts.removeEventListener('loadingdone',changed);};},[]);
+  const routeCache=useRef<RouteCache>({layoutKey:'',links:new globalThis.Map()});
+  const routing=useMemo(()=>resolveMeasuredRoutes(items,links,geometry,graphSignature,routeCache.current),[bound,geometry,fontVersion]);
+  const routed=routing.links;
+  useEffect(()=>{for(const d of routing.diagnostics)if(!d.message.startsWith('Awaiting measured'))console.warn('[Diagram '+caption+'] '+d.edge+': '+d.message);},[routing,caption]);
+  useEffect(()=>{if(!routing.diagnostics.length)return;const timer=setTimeout(()=>console.warn('[Diagram '+caption+'] unresolved measurement/routing',routing.diagnostics),1500);return()=>clearTimeout(timer);},[routing,caption]);
   const markerPrefix="edge-marker-"+useId().replace(/[^a-zA-Z0-9-]/g,"");
   const { select, selected, theme, inspect } = useProject();
   const flow = useReactFlow();
-  const wrapper = useRef<HTMLDivElement>(null);
   const preview = useGraphPreview();
   const savedViewport = useRef(flow.getViewport());
   const ownFullscreen = useRef(false);
+  const manualTraceStep=useRef<string|undefined>(undefined);
   const [engaged, setEngaged] = useState(false);
   const [zoom, setZoom] = useState(1);
   useEffect(() => {
@@ -594,6 +627,20 @@ function Canvas({
     }, 200);
     return () => clearTimeout(timer);
   }, [active, signature]);
+  useEffect(()=>{
+    if(!visual?.enabled){manualTraceStep.current=undefined;return;}
+    if(!visual.follow||manualTraceStep.current===visual.stepId)return;
+    const b=traceBounds(items,[...visual.sources,...visual.targets]);
+    const box=wrapper.current?.querySelector('.flow-canvas')?.getBoundingClientRect();if(!b||!box)return;
+    const v=flow.getViewport(),margin=24;
+    if(b.x*v.zoom+v.x>=margin&&(b.x+b.width)*v.zoom+v.x<=box.width-margin&&b.y*v.zoom+v.y>=margin&&(b.y+b.height)*v.zoom+v.y<=box.height-margin)return;
+    // Pan only, preserving each canvas's independent zoom. For a very long
+    // transfer prefer the receiving node; never Fit View on every trace tick.
+    const target=traceBounds(items,visual.targets);
+    const fit=b.width*v.zoom<=box.width-2*margin&&b.height*v.zoom<=box.height-2*margin;
+    const area=fit?b:(target??b);
+    flow.setCenter(area.x+area.width/2,area.y+area.height/2,{zoom:v.zoom,duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:280});
+  },[visual?.enabled,visual?.stepId,visual?.follow,signature]);
   useEffect(() => {
     setPickedNode(null);
     setPickedEdge(null);
@@ -618,18 +665,18 @@ function Canvas({
         parentId: i.parentId,
         extent: i.parentId ? ("parent" as const) : undefined,
         position: { x: i.x, y: i.y },
-        data: { ...i, expand: !!onExpand, expandNode:onExpand },
+        data: { ...i, expand: !!onExpand, expandNode:onExpand,traceRole:nodeTraceRole(i.id,visual) },
         style: {
           width: i.width ?? 250,
           height: i.height ?? 220,
-          opacity: !visible.has(i.id) ? 0.18 : 1,
+          opacity: visual?.enabled?(i.group?1:nodeTraceRole(i.id,visual)==='pending'?.38:nodeTraceRole(i.id,visual)==='completed'?.72:1):!visible.has(i.id) ? 0.18 : 1,
           zIndex: i.group ? 0 : 2,
         },
         selectable: true,
         selected: focusId === i.id || active === i.id,
         draggable: false,
       })),
-    [items, selected, active, filter, pickedNode, emphasis],
+    [items, selected, active, filter, pickedNode, emphasis,visual],
   );
   const edges = routed.map((l, i) => ({
     id: "edge" + i,
@@ -639,25 +686,32 @@ function Canvas({
     type: "engineering",
     data: {
       ...l,
+      traceState:edgeTraceState(l,visual).state,
+      traceLabel:traceEdgeLabel(l,visual),
+      traceDirection:edgeTraceState(l,visual).direction,
+      tracePlaying:visual?.playing,traceSpeed:visual?.speed,
+      layoutKey:graphSignature,
+      endpoints:measuredEndpoints(l,geometry),
       title: `${items.find((n) => n.id === l.source)?.title} → ${items.find((n) => n.id === l.target)?.title}`,
     },
     sourceHandle: l.sourceHandle,
     targetHandle: l.targetHandle,
     markerStart: l.bidirectional ? markerId(markerPrefix,l.kind) : undefined,
     markerEnd: markerId(markerPrefix,l.kind),
-    animated: active === l.source || active === l.target,
+    animated: !visual?.enabled&&(active === l.source || active === l.target),
     style: {
       stroke: colors[l.kind || "event"] || colors.event,
-      strokeWidth: [l.source,l.target].includes(pickedNode??focus??"") ? edgeStyle.highlightWidth : edgeStyle.width,
+      strokeWidth: edgeTraceState(l,visual).state==='current'?2.5:[l.source,l.target].includes(pickedNode??focus??"") ? edgeStyle.highlightWidth : edgeStyle.width,
       strokeLinejoin: "round" as const,strokeLinecap: "round" as const,
       strokeDasharray: edgeDash(l.kind),
-      opacity: visible.has(l.source) && visible.has(l.target) ? 1 : 0.1,
+      opacity: visual?.enabled?(edgeTraceState(l,visual).state==='current'?1:edgeTraceState(l,visual).state==='completed'?.55:.22):visible.has(l.source) && visible.has(l.target) ? 1 : 0.1,
     },
     zIndex: 4,
   }));
   return (
-    <div className="diagram-shell engineering-diagram" ref={wrapper} tabIndex={0} style={{'--edge-hover-width':edgeStyle.highlightWidth} as CSSProperties}
-      onPointerDown={() => {setEngaged(true); wrapper.current?.focus({preventScroll:true});}}
+    <div data-expected-edges={JSON.stringify(links.map((e,i)=>({id:'edge'+i,source:e.source,target:e.target,sourceHandle:e.sourceHandle,targetHandle:e.targetHandle,bidirectional:!!e.bidirectional})))} data-routing-audit={JSON.stringify({inputLinks:inputLinks.length,boundLinks:links.length,geometryNodes:geometry.size,current:hasCurrentGeometry(items,geometry),routed:routed.length,precise:routed.filter(e=>e.routeState==='precise').length,retained:routed.filter(e=>e.routeState==='retained').length,temporary:routed.filter(e=>e.routeState==='temporary').length,diagnostics:routing.diagnostics})} className="diagram-shell engineering-diagram" ref={wrapper} tabIndex={0} style={{'--edge-hover-width':edgeStyle.highlightWidth} as CSSProperties}
+      onKeyDown={e=>traceKeyboard(e,trace)}
+      onPointerDown={e => {setEngaged(true);if(!(e.target as HTMLElement).closest('button,input,select,textarea,a'))wrapper.current?.focus({preventScroll:true});}}
       onBlur={(e) => {if(!e.currentTarget.contains(e.relatedTarget))setEngaged(false);}}>
       <svg className="engineering-marker-defs" aria-hidden="true"><EdgeMarkers prefix={markerPrefix}/></svg>
       <div className="diagram-toolbar">
@@ -738,6 +792,7 @@ function Canvas({
           </button>
         </div>
       </div>
+      {trace&&<TraceControls trace={trace}/>}
       <div
         className="flow-canvas"
         style={{
@@ -757,6 +812,7 @@ function Canvas({
           zoomOnScroll={engaged}
           zoomOnPinch={true}
           onMove={(_,v)=>{setZoom(v.zoom);preview.pan();}}
+          onMoveStart={e=>{if(e&&visual?.enabled)manualTraceStep.current=visual.stepId;}}
           zoomActivationKeyCode="Control"
           preventScrolling={engaged}
           onNodeClick={(_, n) => {
@@ -778,6 +834,7 @@ function Canvas({
           }}
           proOptions={{ hideAttribution: true }}
         >
+          <ViewportPortal><svg className="diagram-coordinate-frame" width="1" height="1" aria-hidden="true"><g ref={coordinateFrame}/></svg></ViewportPortal>
           <Background
             gap={24}
             size={0.7}
@@ -797,6 +854,7 @@ function Canvas({
           )}
         </ReactFlow>
       </div>
+      {trace&&<TraceStepDetails trace={trace} graph={{items,links}}/>}
       <div className="diagram-footer">
         {pickedEdge && (
           <strong className="edge-explanation">
