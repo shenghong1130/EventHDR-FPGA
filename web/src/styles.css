@@ -1161,7 +1161,7 @@ details[open] > summary {
   font-family: "Microsoft YaHei", sans-serif !important;
 }
 .react-flow__edge:hover .react-flow__edge-path {
-  stroke-width: 4 !important;
+  stroke-width: var(--edge-hover-width, 2) !important;
 }
 .details {
   grid-column: 3;

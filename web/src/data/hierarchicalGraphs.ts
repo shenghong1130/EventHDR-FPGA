@@ -3,6 +3,7 @@ import { systemGraph } from "./engineeringGraphs";
 import { moduleSchematic } from "./moduleSchematics";
 import { stateNotes } from "./catalog";
 import { routeGraph } from "../utils/graphRouting";
+import {bindGraphPorts,npuPorts} from "../utils/graphPorts";
 
 export type GraphPage="overview"|"flow"|"system"|"ip"|"state"|"memory";
 export interface Graph { items:GraphItem[]; links:GraphLink[] }
@@ -46,7 +47,7 @@ function processing(native:boolean):Graph {
     node("ldr_path","LDR Output Packing","ldr_path",2110,100,"apspath","aps","u_ldr 内部逻辑\n32B打包 → AXI 写回","image"),
     node("event","Event INT8 Tensor",undefined,3350,350,undefined,"event","600 × 800 × 5 · INT8 / HWC\n2,400,000 B · 2.4 MB\nPS DDR 输出缓冲","tensor"),
     node("ldr","LDR UINT8 Tensor",undefined,3350,1100,undefined,"aps","600 × 800 × 3 · RGB / HWC\n1,440,000 B · 1.44 MB\nPS DDR 输出缓冲","tensor"),
-    {...node("npu","NPU / HDR Network",undefined,3780,700,undefined,"output","接收双路张量 · 下游 HDR 重建\n工程不含完整 NPU 实现\n连线仅为消费关系，非物理接口","npu"),tag:"工程外部系统"},
+    {...node("npu","NPU / HDR Network",undefined,3780,700,undefined,"output","接收双路张量 · 下游 HDR 重建\n工程不含完整 NPU 实现\n连线仅为消费关系，非物理接口","npu"),tag:"工程外部系统",ports:npuPorts},
     {...node("control","Control / AXI-Lite","ctrl_regs_axi_lite",100,1360,"ipgroup","control","配置窗口、FLAGS、地址与状态\n顶层 FSM 顺序调度；正常DRAIN排空"),height:130,compact:true},
     {...node("scratch_clear","Scratch Clear","scratch_clear",1560,1360,"ipgroup","scratch","u_clear · 每窗 scratch 零写\n不把 np.zeros 当真实DDR清零"),height:130,compact:true},
   ];
@@ -61,7 +62,7 @@ function processing(native:boolean):Graph {
     wire("aps","aps-read","BGR888 · 24.8832 MB","aps"),wire("aps-read","resize","AXIS · 256-bit","aps"),
     wire("resize","aps-roi","720P逻辑坐标","aps"),wire("aps-roi","aps-rgb","ROI · 600×800×3","aps"),
     wire("aps-rgb","ldr_path","RGB UINT8","aps"),wire("ldr_path","ldr","HWC · 1.44 MB","aps"),
-    {...wire("event","npu","Event tensor"),targetHandle:"top"}, {...wire("ldr","npu","LDR tensor","aps"),targetHandle:"bottom-in"},
+    {...wire("event","npu","Event tensor"),targetHandle:"event-input"}, {...wire("ldr","npu","LDR tensor","aps"),targetHandle:"ldr-input"},
     wire("control","evt_reader","配置 / START","control"),wire("scratch_clear","scratch","CLEAR 零写","scratch"),
   ];
   return {items,links};
@@ -169,7 +170,8 @@ export function projectHierarchy(model:Hierarchy,level:1|2,route=true):Graph {
     if(level===1&&seen.has(key))continue;seen.add(key);
     links.push({...e,source,target,logicalSource:e.source,logicalTarget:e.target,points:undefined,labelX:undefined,labelY:undefined});
   }
-  return {items:selected,links:route?routeGraph(selected,links):links};
+  const bound=bindGraphPorts(selected,links);
+  return {items:bound.items,links:route?routeGraph(bound.items,bound.links):bound.links};
 }
 export function internalHierarchy(module:string):Hierarchy|null {
   const scheme=moduleSchematic(module);if(!scheme)return null;

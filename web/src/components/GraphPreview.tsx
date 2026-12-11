@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState, useMemo, useId } from "react";
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -7,31 +7,42 @@ import { previewGraph } from "../data/hierarchicalGraphs";
 import type { Graph } from "../data/hierarchicalGraphs";
 import type { GraphItem } from "../types";
 import { useProject } from "../context";
+import {EdgeMarkers} from "./EdgeMarkers";
+import {bindGraphPorts,portPosition,HANDLE_RADIUS,normals} from "../utils/graphPorts";
+import {routeGraph} from "../utils/graphRouting";
+import {edgeColors,edgeStyle,edgeDash,markerId} from "../utils/edgeStyle";
 
 interface PreviewAPI { show:(item:GraphItem,rect:DOMRect,pin?:boolean)=>void; leave:()=>void; cancel:()=>void; pan:()=>void }
 const PreviewContext=createContext<PreviewAPI>({show:()=>{},leave:()=>{},cancel:()=>{},pan:()=>{}});
 export const useGraphPreview=()=>useContext(PreviewContext);
-const colors:Record<string,string>={event:"#168f89",aps:"#be8128",scratch:"#507ab8",control:"#8a64b5",axi:"#408cad",clock:"#976da5",output:"#6b8090"};
 function wrap(text:string,length=22){const words=text.split(/(?<=\s)|(?=[/])/);const lines:string[]=[];let line="";for(const word of words){if((line+word).length>length&&line){lines.push(line.trim());line=word;}else line+=word;}if(line)lines.push(line.trim());return lines.slice(0,3);}
 export function MiniGraph({graph}:{graph:Graph}){
-  const leaves=graph.items.filter(n=>!n.group);
-  const width=Math.max(500,leaves.length*230+30);
-  const ids=new Map(leaves.map((n,i)=>[n.id,i]));
-  // Read-only SVG uses the same semantic nodes/edges; scroll, rather than tiny
-  // fonts, makes complete long paths available inside the bounded portal.
-  return <div className="preview-graph-scroll" tabIndex={0} aria-label="预览图滚动区域"><svg className="preview-graph" width={width} height={290} viewBox={"0 0 "+width+" 290"} role="img" aria-label="关联结构预览">
-    <defs><marker id="preview-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
-    {graph.links.map((e,i)=>{
-      const a=ids.get(e.source),b=ids.get(e.target);if(a===undefined||b===undefined)return null;
-      const x=20+a*230+190,end=20+b*230,y=150,channel=28+(i%4)*12;
-      const d=b===a+1?"M"+x+","+y+"H"+end:"M"+x+","+y+"h16V"+channel+"H"+(end-15)+"V"+y+"H"+end;
-      return <g key={i}><path d={d} stroke={colors[e.kind||"event"]||colors.event} fill="none" strokeWidth="2" strokeDasharray={e.kind==="control"?"6 4":e.kind==="clock"?"2 4":undefined} markerStart={e.bidirectional?"url(#preview-arrow)":undefined} markerEnd="url(#preview-arrow)"/><title>{e.label+" "+(e.description||"")}</title></g>;
-    })}
-    {leaves.map((n,i)=><g key={n.id} transform={"translate("+(20+i*230)+",80)"} data-preview-node={n.id}>
-      <rect width="190" height="180" rx="5" fill="var(--surface)" stroke={colors[n.kind||"event"]||colors.event} strokeWidth="1.5"/>
+  const prefix="preview-arrow-"+useId().replace(/[^a-zA-Z0-9-]/g,"");
+  const drawing=useMemo(()=>{
+    const leaves=graph.items.filter(n=>!n.group).map((n,i)=>({...n,parentId:undefined,x:20+i*270,y:80,width:190,height:180}));
+    const ids=new Set(leaves.map(n=>n.id));
+    const bound=bindGraphPorts(leaves,graph.links.filter(e=>ids.has(e.source)&&ids.has(e.target)));
+    return{items:bound.items,links:routeGraph(bound.items,bound.links)};
+  },[graph]);
+  const all=drawing.links.flatMap(e=>e.routePoints??[]);
+  const left=Math.min(0,...all.map(p=>p.x))-12,top=Math.min(0,...all.map(p=>p.y),...drawing.links.filter(e=>!e.labelHidden).map(e=>e.labelY!-e.labelHeight!/2))-12;
+  const right=Math.max(480,...drawing.items.map(n=>n.x+190),...all.map(p=>p.x))+16,bottom=Math.max(270,...all.map(p=>p.y),...drawing.links.filter(e=>!e.labelHidden).map(e=>e.labelY!+e.labelHeight!/2))+16;
+  return <div className="preview-graph-scroll" tabIndex={0} aria-label="预览图滚动区域"><svg className="preview-graph" width={right-left} height={bottom-top} viewBox={[left,top,right-left,bottom-top].join(" ")} role="img" aria-label="关联结构预览">
+    <EdgeMarkers prefix={prefix}/>
+    {drawing.links.map((e,i)=><g key={i} data-preview-edge={i} data-source={e.source} data-target={e.target} data-source-handle={e.sourceHandle} data-target-handle={e.targetHandle}>
+      <title>{e.label+" "+(e.description||"")}</title>
+      <path className="preview-edge-path" d={e.routePoints?.map((p,i)=>(i?"L":"M")+p.x+","+p.y).join(" ")} stroke={edgeColors[e.kind||"event"]||edgeColors.event} fill="none" strokeWidth={edgeStyle.width} strokeLinejoin="round" strokeDasharray={edgeDash(e.kind)} markerStart={e.bidirectional?"url(#"+markerId(prefix,e.kind)+")":undefined} markerEnd={"url(#"+markerId(prefix,e.kind)+")"}/>
+      {!e.labelHidden&&<g className="preview-edge-label" data-preview-label={i} transform={"translate("+(e.labelX!-e.labelWidth!/2)+","+(e.labelY!-e.labelHeight!/2)+")"}>
+        <rect width={e.labelWidth} height={e.labelHeight} rx="2"/>
+        {e.labelText?.split("\n").map((line,j)=><text key={j} x={e.labelWidth!/2} y={16+j*16} textAnchor="middle">{line}</text>)}
+      </g>}
+    </g>)}
+    {drawing.items.map(n=><g key={n.id} transform={"translate("+n.x+","+n.y+")"} data-preview-node={n.id}>
+      <rect width="190" height="180" rx="5" fill="var(--surface)" stroke={edgeColors[n.kind||"event"]||edgeColors.event} strokeWidth="1.5"/>
       {wrap(n.title,20).map((line,j)=><text key={j} x="12" y={26+j*21} className="preview-title">{line}</text>)}
       {(n.module?[n.module+".sv"]:[]).map(t=><text key={t} x="12" y="94" className="preview-source">{t}</text>)}
       {(n.subtitle||n.tag||"").split("\n").slice(0,3).map((line,j)=><text key={j} x="12" y={121+j*19} className="preview-note">{line.length>25?line.slice(0,24)+"…":line}</text>)}
+      {n.ports?.map(port=>{const p=portPosition(n,drawing.items,port),v=normals[port.side];return <circle key={port.id} data-preview-port={port.id} data-port-side={port.side} data-port-type={port.direction} cx={p.x-n.x-v.x*HANDLE_RADIUS} cy={p.y-n.y-v.y*HANDLE_RADIUS} r={HANDLE_RADIUS} fill={edgeColors[port.kind??"event"]??edgeColors.event}><title>{port.label??port.id}</title></circle>;})}
     </g>)}
   </svg></div>;
 }

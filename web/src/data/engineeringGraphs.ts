@@ -133,14 +133,14 @@ export const overviewLinks: GraphLink[] = [
     target: "npu",
     label: "Event tensor",
     kind: "event",
-    targetHandle: "top",
+    targetHandle: "event-input",
   },
   {
     source: "ldr",
     target: "npu",
     label: "LDR tensor",
     kind: "aps",
-    targetHandle: "bottom-in",
+    targetHandle: "ldr-input",
   },
 ];
 

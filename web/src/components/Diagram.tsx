@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, useId } from "react";
 import {
   ReactFlow,
   ReactFlowProvider,
@@ -7,19 +7,26 @@ import {
   Background,
   Controls,
   MiniMap,
-  MarkerType,
   useReactFlow,
   BaseEdge,
   EdgeLabelRenderer,
-  getSmoothStepPath,
+  useStore,
+  useUpdateNodeInternals,
 } from "@xyflow/react";
 import type { NodeProps, EdgeProps } from "@xyflow/react";
+import type {CSSProperties} from "react";
 import { Maximize2, Scan, Map, ChevronRight, Focus } from "lucide-react";
 import "@xyflow/react/dist/style.css";
 import { useProject } from "../context";
 import type { GraphItem, GraphLink } from "../types";
 import { MathText } from "./Math";
 import { useGraphPreview } from "./GraphPreview";
+import {EdgeMarkers} from "./EdgeMarkers";
+import {bindGraphPorts} from "../utils/graphPorts";
+import {routeGraph} from "../utils/graphRouting";
+import type {GraphGeometry,MeasuredNode} from "../utils/graphRouting";
+import {measuredGraphSnapshot,hasCurrentGeometry} from "../utils/measuredGraph";
+import {edgeColors as colors,edgeStyle,edgeDash,markerId} from "../utils/edgeStyle";
 
 export function nodeVisual(
   i: Pick<GraphItem, "id" | "title" | "module" | "kind" | "visual" | "group">,
@@ -307,10 +314,19 @@ function NodeDrawing({
     </svg>
   );
 }
-const HardwareNode = memo(function HardwareNode({ data, selected }: NodeProps) {
+const HardwareNode = memo(function HardwareNode({ id, data, selected }: NodeProps) {
   const { modules } = useProject();
   const preview = useGraphPreview();
   const i = data as unknown as GraphItem & { expand?: boolean; expandNode?: (id:string)=>void };
+  const root=useRef<HTMLDivElement>(null),update=useUpdateNodeInternals();
+  const [size,setSize]=useState({w:i.width??250,h:i.height??220});
+  const portSignature=JSON.stringify([i.width,i.height,i.ports]);
+  useLayoutEffect(()=>{
+    let alive=true;update(id);
+    const observer=new ResizeObserver(entries=>{const r=entries[0]?.borderBoxSize?.[0];if(r)setSize(old=>Math.abs(old.w-r.inlineSize)<.01&&Math.abs(old.h-r.blockSize)<.01?old:{w:r.inlineSize,h:r.blockSize});update(id);});if(root.current)observer.observe(root.current);
+    document.fonts.ready.then(()=>{if(alive)update(id);});
+    return()=>{alive=false;observer.disconnect();};
+  },[id,portSignature,size.w,size.h,update]);
   const type = nodeVisual(i),
     mod = modules.find((m) => m.id === i.module);
   const input =
@@ -323,6 +339,7 @@ const HardwareNode = memo(function HardwareNode({ data, selected }: NodeProps) {
       .slice(0, 2) ?? [];
   return (
     <div
+      ref={root}
       data-parent={i.parentId || ""}
       data-compact={i.compact ? "true" : "false"}
       tabIndex={0}
@@ -333,43 +350,9 @@ const HardwareNode = memo(function HardwareNode({ data, selected }: NodeProps) {
       onKeyDown={e=>{if(e.key.toLowerCase()==="p"){e.preventDefault();preview.show(i,e.currentTarget.getBoundingClientRect(),true);}if(e.key==="Enter"){e.preventDefault();i.expandNode?.(i.id);}}}
       className={`hardware-node visual-${type} ${i.kind || "event"} ${selected ? "selected" : ""} ${i.group ? "hardware-container diagram-group" : ""}`}
     >
-      <Handle type="target" position={Position.Left} />
-      <Handle type="source" position={Position.Right} />
-      <Handle type="target" position={Position.Left} id="left-in" />
-      <Handle type="source" position={Position.Left} id="left" />
-      <Handle type="target" position={Position.Right} id="right" />
-      <Handle type="target" position={Position.Top} id="top" />
-      <Handle type="source" position={Position.Top} id="top-out" />
-      <Handle type="source" position={Position.Bottom} id="bottom" />
-      <Handle type="target" position={Position.Bottom} id="bottom-in" />
-      <Handle
-        type="source"
-        position={Position.Right}
-        id="irq-out"
-        style={{ top: "20%" }}
-      />
-      {i.id === "datasc" && (
-        <>
-          <Handle
-            type="target"
-            position={Position.Right}
-            id="axi0"
-            style={{ top: "80%" }}
-          />
-          <Handle
-            type="target"
-            position={Position.Right}
-            id="axi1"
-            style={{ top: "20%" }}
-          />
-          <Handle
-            type="target"
-            position={Position.Right}
-            id="axi2"
-            style={{ top: "50%" }}
-          />
-        </>
-      )}
+      {i.ports?.map(port=><Handle key={port.id} id={port.id} type={port.direction==="input"?"target":"source"} position={({left:Position.Left,right:Position.Right,top:Position.Top,bottom:Position.Bottom})[port.side]}
+        title={port.label??port.id} aria-label={port.label??port.id} data-port-side={port.side} data-port-offset={port.offset??.5}
+        style={{...(port.side==="left"||port.side==="right"?{top:Math.round(size.h*(port.offset??.5))}:{left:Math.round(size.w*(port.offset??.5))}),background:colors[port.kind??"event"]??colors.event}} />)}
       <div className="hardware-node-heading">
         <span className="node-tag">
           {i.tag || (i.module ? "RTL MODULE" : "功能 / 数据对象")}
@@ -451,17 +434,17 @@ const nodeTypes = Object.fromEntries(
 function EngineeringEdge(props: EdgeProps) {
   const d = props.data as unknown as GraphLink & { title: string };
   const { inspect } = useProject();
-  const [smooth, lx, ly] = getSmoothStepPath({
-    ...props,
-    borderRadius: 3,
-    offset: 28,
-  });
-  const points = d?.points;
-  const path = points?.length
-    ? `M${props.sourceX},${props.sourceY} ${points.map((p) => `L${p.x},${p.y}`).join(" ")} L${props.targetX},${props.targetY}`
-    : smooth;
+  const points=d.routePoints;
+  if(!points?.length)return null;
+  const start=points[0],end=points.at(-1)!;
+  // Do not splice guessed model corners onto measured React Flow endpoints.
+  // Geometry subscribers reroute after Handle measurement, before showing it.
+  if(Math.abs(start.x-props.sourceX)>.02||Math.abs(start.y-props.sourceY)>.02||Math.abs(end.x-props.targetX)>.02||Math.abs(end.y-props.targetY)>.02)return null;
+  const path=points.map((p,index)=>(index?"L":"M")+p.x+","+p.y).join(" ");
   return (
     <>
+      <g className="port-routed-edge" data-edge-id={props.id} data-source-handle={props.sourceHandleId} data-target-handle={props.targetHandleId}>
+      <title>{d.label} · {d.description??d.title}</title>
       <BaseEdge
         path={path}
         markerStart={props.markerStart}
@@ -469,17 +452,19 @@ function EngineeringEdge(props: EdgeProps) {
         style={props.style}
         interactionWidth={18}
       />
-      {props.label && (
+      </g>
+      {props.label && !d.labelHidden && (
         <EdgeLabelRenderer>
           <button
             aria-label={`查看连线：${String(props.label).replaceAll("\n", " ")}`}
             onClick={() => inspect(d)}
             className="engineering-edge-label nodrag nopan"
-            style={{
-              transform: `translate(-50%, -50%) translate(${d?.labelX ?? lx}px,${d?.labelY ?? ly}px)`,
+            title={String(props.label)} data-edge-label={props.id}
+            style={{width:d.labelWidth,height:d.labelHeight,
+              transform: `translate(-50%, -50%) translate(${d.labelX}px,${d.labelY}px)`,
             }}
           >
-            {props.label}
+            {d.labelText}
           </button>
         </EdgeLabelRenderer>
       )}
@@ -487,19 +472,9 @@ function EngineeringEdge(props: EdgeProps) {
   );
 }
 const edgeTypes = { engineering: EngineeringEdge };
-const colors: Record<string, string> = {
-  event: "#168f89",
-  aps: "#ce8b30",
-  control: "#9370cc",
-  scratch: "#6689ce",
-  clock: "#a8779b",
-  irq: "#cf6b87",
-  axi: "#408cad",
-  output: "#4eaf9d",
-};
 function Canvas({
-  items,
-  links,
+  items: inputItems,
+  links: inputLinks,
   onPick,
   onExpand,
   height = 540,
@@ -518,6 +493,15 @@ function Canvas({
   focus?: string;
   emphasis?: string[];
 }) {
+  const graphSignature=JSON.stringify([inputItems,inputLinks]);
+  const bound=useMemo(()=>bindGraphPorts(inputItems,inputLinks),[graphSignature]);
+  const {items,links}=bound;
+  const measured=useStore(measuredGraphSnapshot);
+  const geometry=useMemo<GraphGeometry>(()=>new globalThis.Map(JSON.parse(measured) as [string,MeasuredNode][]),[measured]);
+  const [fontVersion,setFontVersion]=useState(0);
+  useEffect(()=>{let alive=true;document.fonts.ready.then(()=>{if(alive)setFontVersion(1);});return()=>{alive=false;};},[]);
+  const routed=useMemo(()=>hasCurrentGeometry(items,geometry)?routeGraph(items,links,geometry):[],[bound,geometry,fontVersion]);
+  const markerPrefix="edge-marker-"+useId().replace(/[^a-zA-Z0-9-]/g,"");
   const { select, selected, theme, inspect } = useProject();
   const flow = useReactFlow();
   const wrapper = useRef<HTMLDivElement>(null);
@@ -647,7 +631,7 @@ function Canvas({
       })),
     [items, selected, active, filter, pickedNode, emphasis],
   );
-  const edges = links.map((l, i) => ({
+  const edges = routed.map((l, i) => ({
     id: "edge" + i,
     source: l.source,
     target: l.target,
@@ -659,39 +643,23 @@ function Canvas({
     },
     sourceHandle: l.sourceHandle,
     targetHandle: l.targetHandle,
-    markerStart: l.bidirectional
-      ? {
-          type: MarkerType.ArrowClosed,
-          orient: "auto-start-reverse",
-          color: colors[l.kind || "event"] || colors.event,
-        }
-      : undefined,
-    markerEnd: {
-      type: MarkerType.ArrowClosed,
-      width: 16,
-      height: 16,
-      color: colors[l.kind || "event"] || colors.event,
-    },
+    markerStart: l.bidirectional ? markerId(markerPrefix,l.kind) : undefined,
+    markerEnd: markerId(markerPrefix,l.kind),
     animated: active === l.source || active === l.target,
     style: {
       stroke: colors[l.kind || "event"] || colors.event,
-      strokeWidth: [l.source,l.target].includes(pickedNode??focus??"") ? 4 : l.kind === "axi" ? 2.6 : 2,
-      strokeDasharray:
-        l.kind === "control"
-          ? "7 4"
-          : l.kind === "clock"
-            ? "2 5"
-            : l.kind === "irq"
-              ? "4 3"
-              : undefined,
+      strokeWidth: [l.source,l.target].includes(pickedNode??focus??"") ? edgeStyle.highlightWidth : edgeStyle.width,
+      strokeLinejoin: "round" as const,strokeLinecap: "round" as const,
+      strokeDasharray: edgeDash(l.kind),
       opacity: visible.has(l.source) && visible.has(l.target) ? 1 : 0.1,
     },
     zIndex: 4,
   }));
   return (
-    <div className="diagram-shell engineering-diagram" ref={wrapper} tabIndex={0}
+    <div className="diagram-shell engineering-diagram" ref={wrapper} tabIndex={0} style={{'--edge-hover-width':edgeStyle.highlightWidth} as CSSProperties}
       onPointerDown={() => {setEngaged(true); wrapper.current?.focus({preventScroll:true});}}
       onBlur={(e) => {if(!e.currentTarget.contains(e.relatedTarget))setEngaged(false);}}>
+      <svg className="engineering-marker-defs" aria-hidden="true"><EdgeMarkers prefix={markerPrefix}/></svg>
       <div className="diagram-toolbar">
         <span>{caption}</span>
         <div>

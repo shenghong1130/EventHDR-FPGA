@@ -7,7 +7,7 @@ export function HierarchyViewer({page="overview",module,native=false,active,onPi
   const navigate=useNavigate(),upper=useRef<HTMLDivElement>(null),lower=useRef<HTMLDivElement>(null);
   const [focus,setFocus]=useState<string>();
   const model=useMemo(()=>module?internalHierarchy(module):hierarchy(page,native),[page,module,native]);
-  const graphs=useMemo(()=>model?[projectHierarchy(model,1),projectHierarchy(model,2)]:[],[model]);
+  const graphs=useMemo(()=>model?[projectHierarchy(model,1,false),projectHierarchy(model,2,false)]:[],[model]);
   const locate=(id:string)=>{setFocus(undefined);requestAnimationFrame(()=>setFocus(id));lower.current?.scrollIntoView({behavior:"smooth",block:"start"});};
   useEffect(()=>{const listener=(e:Event)=>{const id=(e as CustomEvent<string>).detail;if(model?.full.items.some(n=>n.id===id))locate(id);};window.addEventListener("eventhdr-detail",listener);return()=>window.removeEventListener("eventhdr-detail",listener);},[model]);
   if(!model)return null;

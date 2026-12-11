@@ -1,0 +1,501 @@
+[
+  {
+    "level": "1",
+    "npuHandles": [
+      {
+        "position": "left",
+        "type": "target"
+      },
+      {
+        "position": "right",
+        "type": "source"
+      },
+      {
+        "id": "left-in",
+        "position": "left",
+        "type": "target"
+      },
+      {
+        "id": "left",
+        "position": "left",
+        "type": "source"
+      },
+      {
+        "id": "right",
+        "position": "right",
+        "type": "target"
+      },
+      {
+        "id": "top",
+        "position": "top",
+        "type": "target"
+      },
+      {
+        "id": "top-out",
+        "position": "top",
+        "type": "source"
+      },
+      {
+        "id": "bottom",
+        "position": "bottom",
+        "type": "source"
+      },
+      {
+        "id": "bottom-in",
+        "position": "bottom",
+        "type": "target"
+      },
+      {
+        "id": "irq-out",
+        "position": "right",
+        "type": "source"
+      }
+    ],
+    "edges": [
+      {
+        "edge": "Edge from dvs to eventpath",
+        "path": "M232.5,210 L230,207.5 L312.5,207.5",
+        "end": {
+          "x": 312.5,
+          "y": 207.5
+        },
+        "lastVector": {
+          "x": 12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#168f89&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from eventpath to event",
+        "path": "M887.5,207.5 L885,210 L997.5,210",
+        "end": {
+          "x": 997.5,
+          "y": 210
+        },
+        "lastVector": {
+          "x": 12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#168f89&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from aps to apspath",
+        "path": "M232.5,490 L230,487.5 L312.5,487.5",
+        "end": {
+          "x": 312.5,
+          "y": 487.5
+        },
+        "lastVector": {
+          "x": 12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#ce8b30&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from apspath to ldr",
+        "path": "M887.5,487.5 L885,490 L997.5,490",
+        "end": {
+          "x": 997.5,
+          "y": 490
+        },
+        "lastVector": {
+          "x": 12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#ce8b30&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from event to npu",
+        "path": "M1237.5,210 L1235,245 L1452.5,242.5",
+        "end": {
+          "x": 1452.5,
+          "y": 242.5
+        },
+        "lastVector": {
+          "x": 11.999267578125,
+          "y": -0.1379241943359375
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#168f89&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from ldr to npu",
+        "path": "M1237.5,490 L1235,495 L1452.5,497.5",
+        "end": {
+          "x": 1452.5,
+          "y": 497.5
+        },
+        "lastVector": {
+          "x": 11.999267578125,
+          "y": 0.137908935546875
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#ce8b30&height=16&type=arrowclosed&width=16')"
+      }
+    ],
+    "markers": [
+      {
+        "width": "16",
+        "height": "16",
+        "units": "strokeWidth"
+      },
+      {
+        "width": "16",
+        "height": "16",
+        "units": "strokeWidth"
+      }
+    ]
+  },
+  {
+    "level": "2",
+    "npuHandles": [
+      {
+        "position": "left",
+        "type": "target"
+      },
+      {
+        "position": "right",
+        "type": "source"
+      },
+      {
+        "id": "left-in",
+        "position": "left",
+        "type": "target"
+      },
+      {
+        "id": "left",
+        "position": "left",
+        "type": "source"
+      },
+      {
+        "id": "right",
+        "position": "right",
+        "type": "target"
+      },
+      {
+        "id": "top",
+        "position": "top",
+        "type": "target"
+      },
+      {
+        "id": "top-out",
+        "position": "top",
+        "type": "source"
+      },
+      {
+        "id": "bottom",
+        "position": "bottom",
+        "type": "source"
+      },
+      {
+        "id": "bottom-in",
+        "position": "bottom",
+        "type": "target"
+      },
+      {
+        "id": "irq-out",
+        "position": "right",
+        "type": "source"
+      }
+    ],
+    "edges": [
+      {
+        "edge": "Edge from dvs to evt_reader",
+        "path": "M262.5,352.5 L260,392.5 L372.5,392.5",
+        "end": {
+          "x": 372.5,
+          "y": 392.5
+        },
+        "lastVector": {
+          "x": 12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#168f89&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from evt_reader to q12_weight",
+        "path": "M637.5,392.5 L635,407.5 L732.5,407.5",
+        "end": {
+          "x": 732.5,
+          "y": 407.5
+        },
+        "lastVector": {
+          "x": 12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#168f89&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from q12_weight to accum_engine",
+        "path": "M997.5 407.5L1102.5 407.5",
+        "end": {
+          "x": 1102.5,
+          "y": 407.5
+        },
+        "lastVector": {
+          "x": 12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#168f89&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from accum_engine to scratch",
+        "path": "M1235,532.5 L1235,837 L332,837 L332,1660 L1080,1657.5",
+        "end": {
+          "x": 1080,
+          "y": 1657.5
+        },
+        "lastVector": {
+          "x": 11.9998779296875,
+          "y": -0.0401611328125
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#6689ce&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from scratch to absmax_quant",
+        "path": "M1080,1657.5 L1080,1273 L362,1273 L362,974 L327,974 L327,563 L1413,563 L1413,530 L2050,532.5",
+        "end": {
+          "x": 2050,
+          "y": 532.5
+        },
+        "lastVector": {
+          "x": 11.9998779296875,
+          "y": 0.047119140625
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#6689ce&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from absmax_quant to quant_core",
+        "path": "M2182.5 407.5L2342.5 407.5",
+        "end": {
+          "x": 2342.5,
+          "y": 407.5
+        },
+        "lastVector": {
+          "x": 12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#9370cc&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from scratch to quant_core",
+        "path": "M1212.5,1782.5 L1210,947 L3243,947 L3243,548 L2762,548 L2762,407.5 L2342.5,407.5",
+        "end": {
+          "x": 2342.5,
+          "y": 407.5
+        },
+        "lastVector": {
+          "x": -12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#6689ce&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from quant_core to event-pack",
+        "path": "M2607.5 407.5L2792.5 407.5",
+        "end": {
+          "x": 2792.5,
+          "y": 407.5
+        },
+        "lastVector": {
+          "x": 12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#168f89&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from event-pack to event",
+        "path": "M3057.5,407.5 L3055,472.5 L3347.5,472.5",
+        "end": {
+          "x": 3347.5,
+          "y": 472.5
+        },
+        "lastVector": {
+          "x": 12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#168f89&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from aps to aps-read",
+        "path": "M262.5,1212.5 L260,1102.5 L372.5,1102.5",
+        "end": {
+          "x": 372.5,
+          "y": 1102.5
+        },
+        "lastVector": {
+          "x": 12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#ce8b30&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from aps-read to resize",
+        "path": "M637.5 1102.5L857.5 1102.5",
+        "end": {
+          "x": 857.5,
+          "y": 1102.5
+        },
+        "lastVector": {
+          "x": 12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#ce8b30&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from resize to aps-roi",
+        "path": "M1122.5 1102.5L1387.5 1102.5",
+        "end": {
+          "x": 1387.5,
+          "y": 1102.5
+        },
+        "lastVector": {
+          "x": 12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#ce8b30&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from aps-roi to aps-rgb",
+        "path": "M1652.5 1102.5L1917.5 1102.5",
+        "end": {
+          "x": 1917.5,
+          "y": 1102.5
+        },
+        "lastVector": {
+          "x": 12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#ce8b30&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from aps-rgb to ldr_path",
+        "path": "M2182.5 1102.5L2447.5 1102.5",
+        "end": {
+          "x": 2447.5,
+          "y": 1102.5
+        },
+        "lastVector": {
+          "x": 12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#ce8b30&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from ldr_path to ldr",
+        "path": "M2712.5,1102.5 L2710,1222.5 L3347.5,1222.5",
+        "end": {
+          "x": 3347.5,
+          "y": 1222.5
+        },
+        "lastVector": {
+          "x": 12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#ce8b30&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from event to npu",
+        "path": "M3612.5,472.5 L3610,700 L3910,697.5",
+        "end": {
+          "x": 3910,
+          "y": 697.5
+        },
+        "lastVector": {
+          "x": 11.99951171875,
+          "y": -0.0999755859375
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#168f89&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from ldr to npu",
+        "path": "M3612.5,1222.5 L3610,945 L3910,947.5",
+        "end": {
+          "x": 3910,
+          "y": 947.5
+        },
+        "lastVector": {
+          "x": 11.99951171875,
+          "y": 0.0999755859375
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#ce8b30&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from control to evt_reader",
+        "path": "M540,1357.5 L540,1263 L337,1263 L337,942 L302,942 L302,515 L505,517.5",
+        "end": {
+          "x": 505,
+          "y": 517.5
+        },
+        "lastVector": {
+          "x": 11.99908447265625,
+          "y": 0.14776611328125
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#9370cc&height=16&type=arrowclosed&width=16')"
+      },
+      {
+        "edge": "Edge from scratch_clear to scratch",
+        "path": "M1867.5,1425 L1870,1782.5 L1212.5,1782.5",
+        "end": {
+          "x": 1212.5,
+          "y": 1782.5
+        },
+        "lastVector": {
+          "x": -12,
+          "y": 0
+        },
+        "stroke": "2px",
+        "marker": "url('#1__color=#6689ce&height=16&type=arrowclosed&width=16')"
+      }
+    ],
+    "markers": [
+      {
+        "width": "16",
+        "height": "16",
+        "units": "strokeWidth"
+      },
+      {
+        "width": "16",
+        "height": "16",
+        "units": "strokeWidth"
+      },
+      {
+        "width": "12.5",
+        "height": "12.5",
+        "units": "strokeWidth"
+      },
+      {
+        "width": "16",
+        "height": "16",
+        "units": "strokeWidth"
+      },
+      {
+        "width": "16",
+        "height": "16",
+        "units": "strokeWidth"
+      }
+    ]
+  }
+]

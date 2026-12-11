@@ -1,0 +1,540 @@
+[
+  {
+    "route": "/",
+    "edges": 6,
+    "labels": 6,
+    "markers": 6,
+    "npu": [
+      {
+        "source": "event",
+        "handle": "event-input",
+        "side": "left",
+        "y": 813.921875,
+        "color": "rgb(22, 143, 137)"
+      },
+      {
+        "source": "ldr",
+        "handle": "ldr-input",
+        "side": "left",
+        "y": 913.921875,
+        "color": "rgb(206, 139, 48)"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "route": "/",
+    "edges": 19,
+    "labels": 18,
+    "markers": 20,
+    "npu": [
+      {
+        "source": "event",
+        "handle": "event-input",
+        "side": "left",
+        "y": 2098.140625,
+        "color": "rgb(22, 143, 137)"
+      },
+      {
+        "source": "ldr",
+        "handle": "ldr-input",
+        "side": "left",
+        "y": 2196.140625,
+        "color": "rgb(206, 139, 48)"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "route": "/flow",
+    "edges": 10,
+    "labels": 10,
+    "markers": 10,
+    "npu": [
+      {
+        "source": "event",
+        "handle": "event-input",
+        "side": "left",
+        "y": 858.25,
+        "color": "rgb(22, 143, 137)"
+      },
+      {
+        "source": "ldr",
+        "handle": "ldr-input",
+        "side": "left",
+        "y": 958.25,
+        "color": "rgb(206, 139, 48)"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "route": "/flow",
+    "edges": 19,
+    "labels": 18,
+    "markers": 20,
+    "npu": [
+      {
+        "source": "event",
+        "handle": "event-input",
+        "side": "left",
+        "y": 2160.71875,
+        "color": "rgb(22, 143, 137)"
+      },
+      {
+        "source": "ldr",
+        "handle": "ldr-input",
+        "side": "left",
+        "y": 2258.71875,
+        "color": "rgb(206, 139, 48)"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "route": "/flow",
+    "edges": 14,
+    "labels": 14,
+    "markers": 14,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/system",
+    "edges": 10,
+    "labels": 6,
+    "markers": 12,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/system",
+    "edges": 16,
+    "labels": 16,
+    "markers": 19,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip",
+    "edges": 8,
+    "labels": 5,
+    "markers": 8,
+    "npu": [
+      {
+        "source": "event",
+        "handle": "event-input",
+        "side": "left",
+        "y": 743.25,
+        "color": "rgb(22, 143, 137)"
+      },
+      {
+        "source": "ldr",
+        "handle": "ldr-input",
+        "side": "left",
+        "y": 843.25,
+        "color": "rgb(206, 139, 48)"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "route": "/ip",
+    "edges": 19,
+    "labels": 18,
+    "markers": 20,
+    "npu": [
+      {
+        "source": "event",
+        "handle": "event-input",
+        "side": "left",
+        "y": 2150.71875,
+        "color": "rgb(22, 143, 137)"
+      },
+      {
+        "source": "ldr",
+        "handle": "ldr-input",
+        "side": "left",
+        "y": 2248.71875,
+        "color": "rgb(206, 139, 48)"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "route": "/ip",
+    "edges": 15,
+    "labels": 1,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip",
+    "edges": 15,
+    "labels": 4,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/memory",
+    "edges": 8,
+    "labels": 4,
+    "markers": 9,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/memory",
+    "edges": 11,
+    "labels": 11,
+    "markers": 13,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/algorithms?lab=q12",
+    "edges": 2,
+    "labels": 2,
+    "markers": 2,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/algorithms?lab=q12",
+    "edges": 5,
+    "labels": 5,
+    "markers": 5,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/rtl?module=absmax_quant",
+    "edges": 5,
+    "labels": 0,
+    "markers": 5,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=evt_reader",
+    "edges": 2,
+    "labels": 2,
+    "markers": 2,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=evt_reader",
+    "edges": 5,
+    "labels": 5,
+    "markers": 5,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=evt_reader",
+    "edges": 15,
+    "labels": 1,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=evt_reader",
+    "edges": 15,
+    "labels": 4,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=q12_weight",
+    "edges": 2,
+    "labels": 2,
+    "markers": 2,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=q12_weight",
+    "edges": 5,
+    "labels": 5,
+    "markers": 5,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=q12_weight",
+    "edges": 15,
+    "labels": 1,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=q12_weight",
+    "edges": 15,
+    "labels": 4,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=accum_engine",
+    "edges": 2,
+    "labels": 2,
+    "markers": 2,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=accum_engine",
+    "edges": 6,
+    "labels": 6,
+    "markers": 6,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=accum_engine",
+    "edges": 15,
+    "labels": 1,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=accum_engine",
+    "edges": 15,
+    "labels": 4,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=absmax_quant",
+    "edges": 2,
+    "labels": 2,
+    "markers": 2,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=absmax_quant",
+    "edges": 7,
+    "labels": 7,
+    "markers": 7,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=absmax_quant",
+    "edges": 15,
+    "labels": 1,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=absmax_quant",
+    "edges": 15,
+    "labels": 4,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=quant_core",
+    "edges": 2,
+    "labels": 2,
+    "markers": 2,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=quant_core",
+    "edges": 5,
+    "labels": 5,
+    "markers": 5,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=quant_core",
+    "edges": 15,
+    "labels": 1,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=quant_core",
+    "edges": 15,
+    "labels": 4,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=ldr_path",
+    "edges": 2,
+    "labels": 2,
+    "markers": 2,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=ldr_path",
+    "edges": 6,
+    "labels": 6,
+    "markers": 6,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=ldr_path",
+    "edges": 15,
+    "labels": 1,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=ldr_path",
+    "edges": 15,
+    "labels": 4,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=axi_master_mux_multi",
+    "edges": 2,
+    "labels": 2,
+    "markers": 2,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=axi_master_mux_multi",
+    "edges": 5,
+    "labels": 5,
+    "markers": 5,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=axi_master_mux_multi",
+    "edges": 15,
+    "labels": 1,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=axi_master_mux_multi",
+    "edges": 15,
+    "labels": 4,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=scratch_channel",
+    "edges": 2,
+    "labels": 2,
+    "markers": 2,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=scratch_channel",
+    "edges": 5,
+    "labels": 5,
+    "markers": 5,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=scratch_channel",
+    "edges": 15,
+    "labels": 1,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=scratch_channel",
+    "edges": 15,
+    "labels": 4,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=ui_async_bridge",
+    "edges": 2,
+    "labels": 2,
+    "markers": 2,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=ui_async_bridge",
+    "edges": 6,
+    "labels": 6,
+    "markers": 6,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=ui_async_bridge",
+    "edges": 15,
+    "labels": 1,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=ui_async_bridge",
+    "edges": 15,
+    "labels": 4,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=mig_ui_master",
+    "edges": 2,
+    "labels": 2,
+    "markers": 2,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=mig_ui_master",
+    "edges": 5,
+    "labels": 5,
+    "markers": 5,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=mig_ui_master",
+    "edges": 15,
+    "labels": 1,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  },
+  {
+    "route": "/ip?module=mig_ui_master",
+    "edges": 15,
+    "labels": 4,
+    "markers": 15,
+    "npu": [],
+    "issues": []
+  }
+]

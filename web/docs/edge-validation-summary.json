@@ -1,0 +1,67 @@
+{
+  "verified_at_utc": "2026-12-11T15:13:51.304088+00:00",
+  "url": "http://127.0.0.1:5175",
+  "http_status": 200,
+  "build": {
+    "command": "npm run build -- --logLevel warn",
+    "exit_code": 0
+  },
+  "unit_tests": {
+    "command": "npm test",
+    "passed": 94,
+    "failed": 0
+  },
+  "browser_tests": {
+    "command": "npm run test:e2e -- --workers=2",
+    "startTime": "2026-12-11T14:55:18.756Z",
+    "duration": 531222.607,
+    "expected": 46,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "actual_dom_geometry": {
+    "page_variants": 17,
+    "diagrams": 56,
+    "edges": 557,
+    "visible_labels": 263,
+    "issues": 0
+  },
+  "zoom_percentages": [
+    50,
+    75,
+    100,
+    125,
+    150,
+    200
+  ],
+  "npu_levels": [
+    1,
+    2
+  ],
+  "preview_types": [
+    "dvs",
+    "aps",
+    "q12",
+    "cdc",
+    "datamover",
+    "mig"
+  ],
+  "supplementary_layout_audit": {
+    "pages": 8,
+    "issues": 0,
+    "runtime_errors": []
+  },
+  "outside_web_changes": [],
+  "git_head": "279ced34afe01587940783c48b4f7feaa0e417cb",
+  "git_commit_or_push_performed": false,
+  "screenshots_directory": "docs/screenshots/edge-fix",
+  "screenshots_reviewed": [
+    "after/npu-l2-100.png",
+    "after/npu-l1-200.png",
+    "after/npu-l2-200.png",
+    "after/system-l2-fit.png",
+    "after/ip-l2-fit.png",
+    "after/preview-q12.png"
+  ]
+}

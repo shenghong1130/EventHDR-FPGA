@@ -136,9 +136,18 @@ export interface GraphItem {
   formula?: string;
   preview?: string;
   compact?: boolean;
-  ports?: { id: string; direction: "input" | "output"; side: "left" | "right" | "top" | "bottom"; offset?: number; label?: string }[];
+  ports?: GraphPort[];
   evidence?: Evidence[];
   algorithm?: string;
+}
+export interface GraphPort {
+  id: string;
+  direction: "input" | "output";
+  side: "left" | "right" | "top" | "bottom";
+  /** Fraction of the node's side, shared by DOM Handles and routing. */
+  offset?: number;
+  label?: string;
+  kind?: string;
 }
 export interface GraphLink {
   source: string;
@@ -154,4 +163,9 @@ export interface GraphLink {
   bidirectional?: boolean;
   logicalSource?: string;
   logicalTarget?: string;
+  routePoints?: { x: number; y: number }[];
+  labelText?: string;
+  labelWidth?: number;
+  labelHeight?: number;
+  labelHidden?: boolean;
 }
