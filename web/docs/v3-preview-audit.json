@@ -1,0 +1,218 @@
+[
+  {
+    "width": 1920,
+    "height": 1080,
+    "name": "dvs",
+    "bounds": {
+      "x": 83,
+      "y": 525.046875,
+      "width": 960,
+      "height": 461.5625
+    },
+    "footerVisible": true
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "name": "aps",
+    "bounds": {
+      "x": 83,
+      "y": 634,
+      "width": 960,
+      "height": 430
+    },
+    "footerVisible": true
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "name": "q12",
+    "bounds": {
+      "x": 745,
+      "y": 634,
+      "width": 960,
+      "height": 430
+    },
+    "footerVisible": true
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "name": "cdc",
+    "bounds": {
+      "x": 745,
+      "y": 634,
+      "width": 960,
+      "height": 430
+    },
+    "footerVisible": true
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "name": "datamover",
+    "bounds": {
+      "x": 858.3125,
+      "y": 582.796875,
+      "width": 960,
+      "height": 461.5625
+    },
+    "footerVisible": true
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "name": "mig",
+    "bounds": {
+      "x": 944,
+      "y": 634,
+      "width": 960,
+      "height": 430
+    },
+    "footerVisible": true
+  },
+  {
+    "width": 1600,
+    "height": 900,
+    "name": "dvs",
+    "bounds": {
+      "x": 71,
+      "y": 440.765625,
+      "width": 960,
+      "height": 443.21875
+    },
+    "footerVisible": true
+  },
+  {
+    "width": 1600,
+    "height": 900,
+    "name": "aps",
+    "bounds": {
+      "x": 71,
+      "y": 454,
+      "width": 960,
+      "height": 430
+    },
+    "footerVisible": true
+  },
+  {
+    "width": 1600,
+    "height": 900,
+    "name": "q12",
+    "bounds": {
+      "x": 585,
+      "y": 454,
+      "width": 960,
+      "height": 430
+    },
+    "footerVisible": true
+  },
+  {
+    "width": 1600,
+    "height": 900,
+    "name": "cdc",
+    "bounds": {
+      "x": 585,
+      "y": 454,
+      "width": 960,
+      "height": 430
+    },
+    "footerVisible": true
+  },
+  {
+    "width": 1600,
+    "height": 900,
+    "name": "datamover",
+    "bounds": {
+      "x": 624,
+      "y": 454,
+      "width": 960,
+      "height": 430
+    },
+    "footerVisible": true
+  },
+  {
+    "width": 1600,
+    "height": 900,
+    "name": "mig",
+    "bounds": {
+      "x": 624,
+      "y": 454,
+      "width": 960,
+      "height": 430
+    },
+    "footerVisible": true
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "name": "dvs",
+    "bounds": {
+      "x": 62,
+      "y": 322,
+      "width": 960,
+      "height": 430
+    },
+    "footerVisible": true
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "name": "aps",
+    "bounds": {
+      "x": 62,
+      "y": 322,
+      "width": 960,
+      "height": 430
+    },
+    "footerVisible": true
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "name": "q12",
+    "bounds": {
+      "x": 390,
+      "y": 322,
+      "width": 960,
+      "height": 430
+    },
+    "footerVisible": true
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "name": "cdc",
+    "bounds": {
+      "x": 390,
+      "y": 322,
+      "width": 960,
+      "height": 430
+    },
+    "footerVisible": true
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "name": "datamover",
+    "bounds": {
+      "x": 390,
+      "y": 322,
+      "width": 960,
+      "height": 430
+    },
+    "footerVisible": true
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "name": "mig",
+    "bounds": {
+      "x": 390,
+      "y": 322,
+      "width": 960,
+      "height": 430
+    },
+    "footerVisible": true
+  }
+]

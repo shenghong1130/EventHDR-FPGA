@@ -1,0 +1,7 @@
+[gen] 输出目录: experiments/03_python/outputs/demo_probe
+[gen]   voxel_q12_hwc.bin        int32    [600, 800, 5] 9600000 B  sha256=81bc94e637e91fe4
+[gen]   event_int8_hwc.bin       int8     [600, 800, 5] 2400000 B  sha256=1fd499695f095da5
+[gen] absmax=3745  kept=7/16  saturated=False
+[check-demo] SKIP: 未找到 d:/1.Project/3DGS/DVS_camera/rehdr06_cpu_run/golden_demo 下的 golden 产物
+
+STDERR:

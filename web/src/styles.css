@@ -501,19 +501,19 @@ textarea::placeholder {
 .metrics > div:last-child {
   border: 0;
 }
-.metrics span {
+.metrics > div > span {
   display: block;
   font-size: 12px;
   color: var(--muted);
   margin-bottom: 5px;
 }
-.metrics strong {
+.metrics > div > strong {
   font-family: "IBM Plex Mono", Consolas, monospace;
   font-size: 18px;
   font-weight: 500;
   white-space: normal;
 }
-.metrics small {
+.metrics > div > small {
   font-family: inherit;
   font-size: 12px;
   margin-left: 4px;
@@ -768,11 +768,11 @@ textarea::placeholder {
   gap: 7px;
   min-height: 66px;
 }
-.calculated span {
+.calculated > span {
   font-size: 14px;
   color: var(--muted);
 }
-.calculated strong {
+.calculated > strong {
   font-family: "IBM Plex Mono", Consolas, monospace;
   font-size: 16px;
   color: var(--teal);
@@ -791,20 +791,20 @@ textarea::placeholder {
   border-radius: 6px;
   overflow-wrap: anywhere;
 }
-.result-grid span {
+.result-grid > div > span {
   display: block;
   color: var(--muted);
   font-size: 14px;
   margin-bottom: 8px;
 }
-.result-grid strong {
+.result-grid > div > strong {
   display: block;
   font-family: "IBM Plex Mono", Consolas, monospace;
   font-size: 17px;
   line-height: 1.7;
   font-weight: 500;
 }
-.result-grid small {
+.result-grid > div > small {
   font-size: 12px;
   display: block;
 }
@@ -2454,10 +2454,10 @@ canvas {
   .flow-canvas {
     min-height: 420px;
   }
-  .metrics span {
+  .metrics > div > span {
     font-size: 14px;
   }
-  .metrics strong {
+  .metrics > div > strong {
     font-size: 21px;
   }
   .sidebar nav strong {
@@ -2660,7 +2660,7 @@ canvas {
   .page-intro > .button {
     font-size: 14px;
   }
-  .metrics strong {
+  .metrics > div > strong {
     font-size: 17px;
   }
   .metrics > div {

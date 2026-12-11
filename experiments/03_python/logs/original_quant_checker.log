@@ -1,0 +1,7 @@
+
+[数据级] experiments/03_python/outputs/gold_4k/voxel_q12_hwc.bin
+  元素 2,400,000  ABSMAX(M) 45,175,851  K=2^38/M 6084
+  [tie_even] 现实现 vs 精确公式差异 0   （自检：精确公式 vs 金标不一致 0）
+  [legacy  ] 现实现 vs 精确公式差异 0   （自检：精确公式 vs 金标不一致 0）
+
+STDERR:

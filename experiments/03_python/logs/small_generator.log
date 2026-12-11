@@ -1,0 +1,5 @@
+wrote experiments/03_python/outputs/evt_small_512.bin: 512 条 × 16 B = 8192 B
+t 范围 [0, 511] µs（跨度 0.511 ms）
+坐标 x∈[240, 1039]，y∈[60, 659] ⇒ 全部在 ROI 内
+
+STDERR:

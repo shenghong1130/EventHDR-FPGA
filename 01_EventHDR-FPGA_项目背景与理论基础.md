@@ -5,7 +5,19 @@
 > 学习目标：从成像原理出发，理解 DVS、APS、HDR、NPU、FPGA IP、PS/PL、AXI、DDR 之间的关系，建立整个项目的系统级认识。  
 > 阅读前提：了解基本数字电路、二进制与计算机组成即可。本章不要求先掌握 SystemVerilog 或 Vivado。
 
-本文是基于 `graduation_project.zip` 编写的独立学习笔记，不是原项目设计文档的逐字复述。通用理论与项目中的具体实现分别说明；项目需求采用 `docs/需求基线与预算_v2.md`（2026-10-16），硬件实现结合包内后续 RTL、Tcl 和交接资料。旧版文档中与其冲突的描述不作为当前默认需求。本文的框图为教学简图，不是实际 Vivado BD 的完整网表。
+本文是基于当前 `graduation_project/` 资料包编写的独立学习笔记，不是原项目设计文档的逐字复述。通用理论与项目中的具体实现分别说明；项目需求采用 `docs/需求基线与预算_v2.md`（2026-10-16），硬件实现结合包内后续 RTL、Tcl 和交接资料。旧版文档中与其冲突的描述不作为当前默认需求。本文的框图为教学简图，不是实际 Vivado BD 的完整网表。
+
+## 七阶段学习路线
+
+| 阶段 | 文档 | 核心任务 |
+|---|---|---|
+| **01 理论学习（当前章节）** | **[01_EventHDR-FPGA_项目背景与理论基础.md](01_EventHDR-FPGA_项目背景与理论基础.md)** | **理解成像、算法、硬件与系统概念** |
+| 02 工程学习 | [02_项目目录结构与代码框架.md](02_项目目录结构与代码框架.md) | 定位目录、数据、源码职责与工程连接 |
+| 03 软件算法复现 | [03_Python算法原理与复现.md](03_Python算法原理与复现.md) | 执行原 Python、检查中间结果与 Golden |
+| 04 硬件算法复现 | 04_RTL模块原理与功能仿真.md | 理解 RTL 并运行模块与顶层功能仿真 |
+| 05 FPGA工程复现 | 05_IP核封装与Vivado工程构建.md | 封装 IP、修复构建依赖并生成 Vivado 工程 |
+| 06 系统复现 | 06_PS与PL软硬件协同及板级复现.md | 完成 PS/PL 接口、缓存管理与板级验证 |
+| 07 研究与创新 | 07_性能分析与优化.md | 在正确性基线上测量并优化性能 |
 
 ## 目录
 
@@ -25,7 +37,10 @@
 - [13. 实时性、带宽和性能优化](#13-实时性带宽和性能优化)
 - [14. 如何设计并验证一个 FPGA IP](#14-如何设计并验证一个-fpga-ip)
 - [15. 概念总结与自测](#15-概念总结与自测)
-- [16. 参考资料与下一步阅读](#16-参考资料与下一步阅读)
+- [本章总结](#本章总结)
+- [本章学习验收](#本章学习验收)
+- [下一阶段](#下一阶段)
+- [参考资料](#参考资料)
 
 ---
 
@@ -73,6 +88,16 @@
 注意：原 EFHI-2 参考资料曾包含 FPGA EVT3 解码、旧 gamma 校正和 Zynq-7020 方案。本包 EFHI-03 已发展为 AXU15EG 上的预处理 IP，不能把旧方案中所有功能直接视为现有 RTL 的功能。
 
 ---
+
+### 0.3 理论数据来源与本地验证边界（2026-12-11 核查）
+
+实际应用中，DVS 来自事件传感器，APS 来自配对的帧相机；采集服务负责解码、时间配对、空间配准及 DDR 缓冲管理。当前 EFHI-03 IP 的输入是已解码的 **Event2D 记录**，不是 EVT3 编码流。PS 配置输入物理地址、全帧记录数与 WINDOW_END；默认顺流过滤时间窗，EVT_SEEK 是可选定位优化。预处理输出供外部 NPU 消费，仓库不包含完整的相机服务或 NPU 部署系统（`sw/` 为空）。
+
+本地有明确可再生成的合成事件、512 条冒烟事件、720p/4K APS 镜像和既有 Golden。文档把 `frame/frame1` 的事件称为“真实相机数据”，部分现存事件文件的 SHA256 与清单的源文件 SHA256 一致；但原始 `data/frame*/format_info.txt`、采集配置、时间配对索引和六窗配套 APS 文件缺失，无法独立确认采集过程、公共数据集身份及相机配对关系。4K 目录也没有完整生成配置；图像内容看起来像照片不构成采集溯源证明。
+
+没有找到必须下载的公开数据集名称和可核实下载地址。现有 CPU 算法复现可以直接使用仓库内文件，不需要购买相机或寻找未经确认的数据集。具体文件、格式、生成入口见 [02 的数据索引](02_项目目录结构与代码框架.md#数据索引)；真实执行命令、图片及逐元素结果见 [03](03_Python算法原理与复现.md)。
+
+要区分“算法可运行”“与某份 Golden 一致”“RTL 仿真通过”“上板达标”和“相机到 NPU 端到端通过”。本次仅执行软件实验：原回归 9/9、切窗自检及生成器自检通过；两组 Golden 首轮按全帧默认窗口比较不一致，追溯交付说明后，按 case2 记录前缀、case3 中心窗与热点配置适配均得到匹配（见 03）。六窗 APS/LDR 缺失、旧清单过期，外部 demo 检查跳过。历史文档的性能及 PASS 不能当作本次实测。
 
 ## 1. 图像成像、LDR 与 HDR
 
@@ -356,11 +381,11 @@ w_R   = u_Q & 0xFFF            # 小数部分对应的整数
 w_L   = 4096 - w_R
 ```
 
-硬件权重守恒：`w_L + w_R = 4096`。Q12 是小数精度约定，不代表累加结果总宽度仅为 12 bit。体素累加区用有符号 int32 保存，允许多个事件在同一节点叠加，并需要溢出检测/饱和处理。
+硬件权重守恒：`w_L + w_R = 4096`。Q12 是小数精度约定，不代表累加结果总宽度仅为 12 bit。体素累加区用有符号 int32 保存，允许多个事件在同一节点叠加，并需要溢出检测/饱和处理。注意原 Python 实际先用 int64 累加、最后 clip 为 int32；RTL `accum_engine` 每次更新调用 `sat_add32`。溢出后反极性抵消时两者可能不同，不能仅凭函数注释宣称所有输入逐位等价；03 给出反例。
 
 举例：`T=10000 µs`，事件位于 `t0+3125 µs`，极性为正。得到 `u=1.25`，`u_Q=5120`，于是向 bin 1 加 3072，向 bin 2 加 1024。若极性为负，则分别减去对应权重。
 
-实际硬件使用倒数乘法与移位等方法降低除法代价；关于系数精度与舍入的精确实现，应查看 `rtl/q12_weight.sv` 和 `rtl/efhi_preprocess_defs.svh`，不要仅按早期高吞吐文档中的旧系数实现。
+当前 `q12_weight.sv` 的有效代码只有 B=28 倒数乘法，系数为 T=5000 时 879609302、T=10000 时 439804651，舍入项为 2^27；文件头仍有旧精确除法注释。03 对两档全部 15002 个 dt（含端点）检查表达式等价性。实际硬件使用倒数乘法与移位等方法降低除法代价；关于系数精度与舍入的精确实现，应查看 `rtl/q12_weight.sv` 和 `rtl/efhi_preprocess_defs.svh`，不要仅按早期高吞吐文档中的旧系数实现。
 
 ### 4.5 Absmax 归一化和 INT8 量化
 
@@ -403,7 +428,7 @@ $$I_{out}(x,y,c)=\operatorname{round}\left(\frac{1}{9}\sum_{i=0}^2\sum_{j=0}^2 I
 
 最终只输出中心 800×600 ROI，可以只计算对应的 2400×1800 原图区域（坐标从 `(720,180)` 开始），不必形成完整的 720P 中间帧再裁剪。实际 DDR 读流量可能仍包含对齐和整行读取等开销。若输入为 BGR888，还需按配置重排为 RGB888。现行算法不做 gamma 校正。
 
-注意 `model/preprocess_ref.py` 的 `ldr_prepare()` 仅实现裁剪及颜色重排，不包含 4K resize；学习完整缩放应进一步对照 `rtl/ldr_path.sv` 与 `sim/tb_ldr_resize.sv`。
+注意 `model/preprocess_ref.py` 的 `ldr_prepare()` 仅实现裁剪及颜色重排，不包含 4K resize；完整原 Python 路径已在 `model/gen_golden_from_events.py::resize3x3_area()` 实现，再调用 `ldr_prepare()`。精确式为 `((sum9+4)*1821)>>14`；本次穷举 0..2295，证实它在合法 UINT8 九点和范围内与 `(sum9+4)//9` 相同，与直接 `sum9//9` 不同。继续对照 `rtl/ldr_path.sv` 与 `sim/tb_ldr_resize.sv`。
 
 ---
 
@@ -1166,9 +1191,25 @@ EventHDR-FPGA 是事件辅助 HDR 成像系统中的 FPGA 预处理加速 IP。�
 
 ---
 
-## 16. 参考资料与下一步阅读
+## 本章总结
 
-### 16.1 工程资料（均为压缩包内实际相对路径）
+本章保留成像、事件表示、定点算法、FPGA/IP、PS/PL、总线与性能预算的理论框架。项目当前承担两路预处理；采集、配准及 HDR 网络推理是外部系统责任。需求、源码、既有数据清单和本次实测属于不同证据层次。
+
+## 本章学习验收
+
+- [ ] 能解释 DVS 与 APS 的互补信息，以及 IP 与 NPU 的边界。
+- [ ] 能说清 Event2D、时间窗、ROI、Q12、Absmax 与 INT8 的关系。
+- [ ] 能区分 AXI-Lite 控制、AXI 数据主口、DDR、DataMover、MIG 与 CDC。
+- [ ] 能区分 v1/v2、当前实现与历史性能报告。
+- [ ] 能解释当前数据哪些可再生成，哪些缺少采集溯源证据。
+
+## 下一阶段
+
+阅读 [02：项目目录结构与代码框架](02_项目目录结构与代码框架.md)，先找到数据、Python 入口、RTL 模块、TB 与构建脚本，再进入 03 的软件实验。04～07 尚未创建。
+
+## 参考资料
+
+### 工程资料（下表短路径相对于 graduation_project/）
 
 | 编号 | 文件 | 本章主要依据 |
 |---|---|---|
@@ -1188,7 +1229,7 @@ EventHDR-FPGA 是事件辅助 HDR 成像系统中的 FPGA 预处理加速 IP。�
 
 版本阅读原则：P2 为需求权威口径；P8/P9/P10 等源码与构建脚本用于判断本包的具体实现。历史文档中的 DDR 容量、控制口基址、性能数据、架构状态等未必属于同一次构建，应依据当前硬件配置和实测报告核对，不从不同版本拼接出未经验证的结论。
 
-### 16.2 外部理论参考
+### 外部理论参考（原笔记保留，未用于本次运行判据）
 
 以下公开资料用于通用理论概念的补充，不用于替代本项目的输入输出规格。
 
@@ -1196,16 +1237,3 @@ EventHDR-FPGA 是事件辅助 HDR 成像系统中的 FPGA 预处理加速 IP。�
 - T2. AMD, [Zynq UltraScale+ MPSoC Technical Reference Manual (UG1085): Application Overview](https://docs.amd.com/r/en-US/ug1085-zynq-ultrascale-trm/Application-Overview)；[PS-PL AXI interfaces](https://docs.amd.com/r/en-US/ug1085-zynq-ultrascale-trm/Functional-Description?section=hnv1741000116790__table_vts_bnx_32c)。理解 Zynq 器件及 PS-PL 接口角色。
 - T3. Arm, [Learn the architecture — An introduction to AMBA AXI: Channel signals](https://support.arm.com/documentation/102202/0300/Channel-signals)；[AMBA 4](https://www.arm.com/architecture/system-architectures/amba/amba-4)。了解 AXI 通道、burst、接口协议。
 - T4. AMD, [AXI Interface, UG1483 (2025.2)](https://docs.amd.com/r/2025.2-English/ug1483-model-composer-sys-gen-user-guide/AXI-Interface)。AXI4、AXI4-Lite、AXI4-Stream 基本区别。
-
-### 16.3 下一阶段建议
-
-本章学完后，建议按以下顺序继续，而不是马上修改原工程：
-
-1. 打开 `model/preprocess_ref.py`，重点看 `events_to_voxel_q12()`、`quantize_int8()`，手算几个事件的权重和结果。
-2. 阅读 `docs/窗口切分与定位方案.md` 与 `model/window_slicer.py`，理解时间窗定位。
-3. 阅读 `rtl/q12_weight.sv` 与 `rtl/quant_core.sv`，将数学公式映射成定点硬件。
-4. 阅读 `rtl/efhi_preprocess_top.sv` 的状态机与模块连接，对照本章架构图。
-5. 再深入 AXI MUX、DDR scratch 的 RMW、并行和流控，以及 Testbench 和真实工程验证。
-
-建议将本文件独立保存于 `EventHDR-FPGA/notes/01_项目背景与理论基础.md`，不覆盖原工程资料。
-

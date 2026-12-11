@@ -1,0 +1,63 @@
+{
+  "sample": "external(events_event2d.bin)",
+  "geometry": {
+    "sensor": [
+      1280,
+      720
+    ],
+    "roi": [
+      240,
+      60,
+      800,
+      600
+    ],
+    "out_hw": [
+      600,
+      800
+    ]
+  },
+  "rules": {
+    "weight": "u_q12 = round_half_even((t-t0)*4*4096/T); w_R = u_q12 & 0xFFF; w_L = 4096 - w_R",
+    "accum": "event order, int32, saturate",
+    "quant": "round_half_even(127*V/M), clip[-128,127]",
+    "ldr": "no gamma, center ROI crop, BGR->RGB, uint8",
+    "window": "[t0, t0+10000us), 5 bins"
+  },
+  "stats": {
+    "events_total": 512,
+    "events_kept": 512,
+    "absmax": 4096,
+    "saturated": false,
+    "t0_us": 0,
+    "T_us": 10000,
+    "t_min_us": 0,
+    "t_max_us": 511
+  },
+  "files": {
+    "voxel_q12_hwc.bin": {
+      "dtype": "int32",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "bytes": 9600000,
+      "sha256": "121490e6712185f64eac32fff0d839cd305cb948ee21da84f1aac6ae9b1c6bf4"
+    },
+    "event_int8_hwc.bin": {
+      "dtype": "int8",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "bytes": 2400000,
+      "sha256": "fd2e207da81567c6c8f60e857ab60bb9e23fff13be99d36b44a5dd86fad5cf28"
+    }
+  },
+  "events_file": {
+    "path": "events_event2d.bin",
+    "bytes": 8192,
+    "sha256": "d6ee242455fea50a06c99b091f35abc051ba4dd90a85bec4b4ed0b0336926d70"
+  }
+}

@@ -1,0 +1,447 @@
+{
+  "protected": {
+    "graduation_project": {
+      "before_count": 467,
+      "current_count": 467,
+      "changed_existing_files": [],
+      "missing_since_snapshot": [],
+      "new_files": []
+    },
+    "web": {
+      "before_count": 509,
+      "current_count": 489,
+      "changed_existing_files": [],
+      "missing_since_snapshot": [
+        "web/docs/screenshots/after/absmax-principle.png",
+        "web/docs/screenshots/after/code-dark.png",
+        "web/docs/screenshots/after/data-flow.png",
+        "web/docs/screenshots/after/ip.png",
+        "web/docs/screenshots/after/math-dark.png",
+        "web/docs/screenshots/after/math.png",
+        "web/docs/screenshots/after/overview.png",
+        "web/docs/screenshots/after/source-workspace.png",
+        "web/docs/screenshots/after/system-dark-1366.png",
+        "web/docs/screenshots/after/system-dark-1600.png",
+        "web/docs/screenshots/after/system-dark-1920.png",
+        "web/docs/screenshots/after/system-dark-820.png",
+        "web/docs/screenshots/after/system-focused.png",
+        "web/docs/screenshots/after/system.png",
+        "web/docs/screenshots/after/workspace-resized.png",
+        "web/docs/screenshots/before/data-flow.png",
+        "web/docs/screenshots/before/ip.png",
+        "web/docs/screenshots/before/math.png",
+        "web/docs/screenshots/before/overview.png",
+        "web/docs/screenshots/before/system.png"
+      ],
+      "new_files": []
+    }
+  },
+  "notes": [
+    {
+      "path": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "bytes": 77086,
+      "lines": 1239,
+      "utf8": true,
+      "bom": false,
+      "replacement_character": false,
+      "unclosed_fence": null,
+      "link_errors": [],
+      "last_four_h2": [
+        "本章总结",
+        "本章学习验收",
+        "下一阶段",
+        "参考资料"
+      ],
+      "mermaid_count": 1,
+      "current_roadmap_row_all_bold": true
+    },
+    {
+      "path": "02_项目目录结构与代码框架.md",
+      "bytes": 64935,
+      "lines": 649,
+      "utf8": true,
+      "bom": false,
+      "replacement_character": false,
+      "unclosed_fence": null,
+      "link_errors": [],
+      "last_four_h2": [
+        "本章总结",
+        "本章学习验收",
+        "下一阶段",
+        "参考资料"
+      ],
+      "mermaid_count": 6,
+      "current_roadmap_row_all_bold": true
+    },
+    {
+      "path": "03_Python算法原理与复现.md",
+      "bytes": 60685,
+      "lines": 1012,
+      "utf8": true,
+      "bom": false,
+      "replacement_character": false,
+      "unclosed_fence": null,
+      "link_errors": [],
+      "last_four_h2": [
+        "本章总结",
+        "本章学习验收",
+        "下一阶段",
+        "参考资料"
+      ],
+      "mermaid_count": 2,
+      "current_roadmap_row_all_bold": true
+    }
+  ],
+  "python_scripts": [
+    {
+      "path": "build_note03.py",
+      "ast_parse": "PASS"
+    },
+    {
+      "path": "build_notes.py",
+      "ast_parse": "PASS"
+    },
+    {
+      "path": "check_additional.py",
+      "ast_parse": "PASS"
+    },
+    {
+      "path": "legacy_teaching.py",
+      "ast_parse": "PASS"
+    },
+    {
+      "path": "plot_results.py",
+      "ast_parse": "PASS"
+    },
+    {
+      "path": "reproduce.py",
+      "ast_parse": "PASS"
+    },
+    {
+      "path": "validate_delivery.py",
+      "ast_parse": "PASS"
+    }
+  ],
+  "output_contracts": [
+    {
+      "path": "experiments/03_python/outputs/synth/voxel_q12_hwc.bin",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "dtype": "<i4",
+      "layout": "HWC",
+      "bytes": 9600000,
+      "sha256": "b7c0f3361eaa83b2ed80229e05d787e3a952511a09ea6a8a39c9eea3f2557997"
+    },
+    {
+      "path": "experiments/03_python/outputs/synth/event_int8_hwc.bin",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "dtype": "i1",
+      "layout": "HWC",
+      "bytes": 2400000,
+      "sha256": "34826ed8159404d3350d14f0be2aa7e4ac73f4a74e7035dbcc9d70c2703d87fa"
+    },
+    {
+      "path": "experiments/03_python/outputs/gold_4k/voxel_q12_hwc.bin",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "dtype": "<i4",
+      "layout": "HWC",
+      "bytes": 9600000,
+      "sha256": "0200c52d3dee9744b7dbad23b3319f1c361ee4ba6e2497bec4d5d2d3f1014cbc"
+    },
+    {
+      "path": "experiments/03_python/outputs/gold_4k/event_int8_hwc.bin",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "dtype": "i1",
+      "layout": "HWC",
+      "bytes": 2400000,
+      "sha256": "33c5bb64d6895ab488d348b995216877ebfbcb726dff6f161b7229caa371cdee"
+    },
+    {
+      "path": "experiments/03_python/outputs/gold_4k/ldr_uint8_hwc.bin",
+      "shape": [
+        600,
+        800,
+        3
+      ],
+      "dtype": "u1",
+      "layout": "HWC",
+      "bytes": 1440000,
+      "sha256": "41a13e2e9acedc40b9f69258ba2be003463a30f1d3cca5c953c86ce81e2aa2c0"
+    },
+    {
+      "path": "experiments/03_python/outputs/case2_configured/voxel_q12_hwc.bin",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "dtype": "<i4",
+      "layout": "HWC",
+      "bytes": 9600000,
+      "sha256": "9ca9beafa23556222dc2b0c20219b75b21f98d1659a3acf3a3c8fe07028e7580"
+    },
+    {
+      "path": "experiments/03_python/outputs/case2_configured/event_int8_hwc.bin",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "dtype": "i1",
+      "layout": "HWC",
+      "bytes": 2400000,
+      "sha256": "806aa805d1b11ac7b80884a77b6854636ea87260e27f802bef975d0064967efa"
+    },
+    {
+      "path": "experiments/03_python/outputs/case2_configured/ldr_uint8_hwc.bin",
+      "shape": [
+        600,
+        800,
+        3
+      ],
+      "dtype": "u1",
+      "layout": "HWC",
+      "bytes": 1440000,
+      "sha256": "41a13e2e9acedc40b9f69258ba2be003463a30f1d3cca5c953c86ce81e2aa2c0"
+    },
+    {
+      "path": "experiments/03_python/outputs/case3_configured/voxel_q12_hwc.bin",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "dtype": "<i4",
+      "layout": "HWC",
+      "bytes": 9600000,
+      "sha256": "5f7a61cf8a63fcc1900187ee2cdb3ea010327b3a691903bc54dc8eefd1a8c945"
+    },
+    {
+      "path": "experiments/03_python/outputs/case3_configured/event_int8_hwc.bin",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "dtype": "i1",
+      "layout": "HWC",
+      "bytes": 2400000,
+      "sha256": "edcee36b3a057300113b0f4357b887636777db432fc9f44f1e01928ae7c057a2"
+    },
+    {
+      "path": "experiments/03_python/outputs/case3_configured/ldr_uint8_hwc.bin",
+      "shape": [
+        600,
+        800,
+        3
+      ],
+      "dtype": "u1",
+      "layout": "HWC",
+      "bytes": 1440000,
+      "sha256": "41a13e2e9acedc40b9f69258ba2be003463a30f1d3cca5c953c86ce81e2aa2c0"
+    }
+  ],
+  "case2_cli_comparison": {
+    "voxel_q12_hwc.bin": {
+      "result": "PASS",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "dtype": "int32",
+      "elements": 2400000,
+      "mismatch": 0,
+      "max_error": 0,
+      "first_index": null,
+      "actual": null,
+      "expected": null
+    },
+    "event_int8_hwc.bin": {
+      "result": "PASS",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "dtype": "int8",
+      "elements": 2400000,
+      "mismatch": 0,
+      "max_error": 0,
+      "first_index": null,
+      "actual": null,
+      "expected": null
+    }
+  },
+  "quant_boundary_examples": [
+    {
+      "case": "int32_min",
+      "input": [
+        -2147483648,
+        2147483647,
+        -1,
+        0,
+        1
+      ],
+      "mode": "tie_even",
+      "absmax": 2147483648,
+      "output": [
+        -127,
+        127,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "int32_min",
+      "input": [
+        -2147483648,
+        2147483647,
+        -1,
+        0,
+        1
+      ],
+      "mode": "legacy",
+      "absmax": 2147483648,
+      "output": [
+        -126,
+        127,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "half_ties",
+      "input": [
+        8192,
+        -8192,
+        4096,
+        -4096,
+        0
+      ],
+      "mode": "tie_even",
+      "absmax": 8192,
+      "output": [
+        127,
+        -127,
+        64,
+        -64,
+        0
+      ]
+    },
+    {
+      "case": "half_ties",
+      "input": [
+        8192,
+        -8192,
+        4096,
+        -4096,
+        0
+      ],
+      "mode": "legacy",
+      "absmax": 8192,
+      "output": [
+        127,
+        -126,
+        64,
+        -63,
+        0
+      ]
+    },
+    {
+      "case": "zero",
+      "input": [
+        0,
+        0
+      ],
+      "mode": "tie_even",
+      "absmax": 0,
+      "output": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "zero",
+      "input": [
+        0,
+        0
+      ],
+      "mode": "legacy",
+      "absmax": 0,
+      "output": [
+        0,
+        0
+      ]
+    }
+  ],
+  "note_loading_example": {
+    "result": "PASS",
+    "voxel_shape": [
+      5,
+      600,
+      800
+    ],
+    "absmax": 10236,
+    "sat": false,
+    "ldr4k_shape": [
+      600,
+      800,
+      3
+    ]
+  },
+  "not_created_04_07": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "png_files": [
+    {
+      "path": "experiments/03_python/images/01_dvs_input.png",
+      "bytes": 1167308
+    },
+    {
+      "path": "experiments/03_python/images/02_window.png",
+      "bytes": 45806
+    },
+    {
+      "path": "experiments/03_python/images/03_bins_q12_int8.png",
+      "bytes": 418349
+    },
+    {
+      "path": "experiments/03_python/images/04_quant_hist.png",
+      "bytes": 47265
+    },
+    {
+      "path": "experiments/03_python/images/05_resize_rounding.png",
+      "bytes": 28904
+    },
+    {
+      "path": "experiments/03_python/images/06_aps_pipeline.png",
+      "bytes": 2124970
+    }
+  ],
+  "notes_passed": true,
+  "original_protected": true,
+  "web_existing_content_unchanged": true,
+  "external_workspace_observation": "20 pre-existing web screenshots disappeared after the initial snapshot. This task issued no write/delete commands against web. No restoration attempted because web edits are outside scope.",
+  "passed": false
+}

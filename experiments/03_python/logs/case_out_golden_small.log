@@ -1,0 +1,6 @@
+[gen] 输出目录: experiments/03_python/outputs/out_golden_small
+[gen]   voxel_q12_hwc.bin        int32    [600, 800, 5] 9600000 B  sha256=121490e6712185f6
+[gen]   event_int8_hwc.bin       int8     [600, 800, 5] 2400000 B  sha256=fd2e207da81567c6
+[gen] t0=0 T=10000us kept=512/512 absmax=4096 saturated=False
+
+STDERR:

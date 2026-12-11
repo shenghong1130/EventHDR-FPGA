@@ -1,3 +1,5 @@
+import { HierarchyViewer } from "../components/HierarchyViewer";
+import { BlockMath, algorithmMath } from "../components/Math";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Plus, RotateCcw } from "lucide-react";
@@ -176,7 +178,14 @@ function WindowLab() {
         />
         <label className="field">
           <span>WINDOW_US / µs</span>
-          <select value={T} onChange={(e) => {const next=Number(e.target.value);setT(next);setEnd(current=>Math.max(current,next));}}>
+          <select
+            value={T}
+            onChange={(e) => {
+              const next = Number(e.target.value);
+              setT(next);
+              setEnd((current) => Math.max(current, next));
+            }}
+          >
             <option>5000</option>
             <option>10000</option>
           </select>
@@ -424,7 +433,14 @@ function Q12Lab() {
           </strong>
         </div>
       </div>
-      <pre className="formula">{`K_Q = ${r.k}; B = 28\nuQ_RTL = min(16384, (dt × K_Q + 134217728) >> 28)\nleft = ${r.left}; right = ${r.right}\n左贡献 = ${p * r.wl}; 右贡献 = ${r.right < 5 ? p * r.wr : 0}`}</pre>
+      <div className="formula">
+        <BlockMath
+          tex={String.raw`K_Q=${r.k},\quad B=28,\quad u_{\mathrm{RTL}}=\min\!\left(16384,\left\lfloor\frac{\Delta tK_Q+2^{27}}{2^{28}}\right\rfloor\right)`}
+        />
+        <BlockMath
+          tex={String.raw`b_L=${r.left},\quad b_R=${r.right},\quad p w_L=${p * r.wl},\quad p w_R\mathbf1_{b_R<5}=${r.right < 5 ? p * r.wr : 0}`}
+        />
+      </div>
       <Notice>
         当前 RTL 已删除 use_exact 组合除法分支，源码头部部分注释仍旧。这里只对
         T=5000/10000 的合法窗口计算。dt=T
@@ -845,11 +861,14 @@ export function AlgorithmLab() {
           </button>
         ))}
       </div>
+      <HierarchyViewer module={lab.rtl} />
       <Section
         title={lab.name}
         aside={<SourceLink path={RTL + lab.rtl + ".sv"} line={m?.line ?? 1} />}
       >
-        <div className="formula">{lab.formula}</div>
+        <div className="formula">
+          <BlockMath tex={algorithmMath[lab.id]} />
+        </div>
         <div key={lab.id}>
           {lab.id === "event2d" ? (
             <EventLab />

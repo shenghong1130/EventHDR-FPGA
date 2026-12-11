@@ -1,0 +1,281 @@
+{
+  "diagrams": [
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "index": 28,
+      "code": "flowchart TD\n    A[T_IDLE 等待 START] --> B{启用硬件清零?}\n    B -->|是| C[T_CLEAR 清零本窗 scratch]\n    B -->|否| D[T_EVT 读取事件和累加]\n    C --> D\n    D --> E[T_SCANQUANT 扫描和量化]\n    E --> F[T_LDR 图像处理]\n    F --> G[T_DRAIN 排空事务]\n    G --> H[T_DONE 完成并通知]\n    H --> A"
+    },
+    {
+      "file": "02_项目目录结构与代码框架.md",
+      "index": 6,
+      "code": "flowchart TD\n  S[原 synth_events 或已存在 Event2D] --> I[输入 bin 与显式窗口参数]\n  P[随包 APS 镜像] --> G[原 gen_from_events 或 ldr_prepare]\n  I --> G\n  G --> N[独立实验目录的新软件参考输出]\n  B[保持原状的既有 Golden] --> C[逐元素比较与 hash 审计]\n  N --> C\n  I --> T[下一阶段 TB 加载到 DDR 模型]\n  P --> T\n  T --> R[RTL 结果与寄存器统计]\n  N --> V[下一阶段比对]\n  R --> V"
+    },
+    {
+      "file": "02_项目目录结构与代码框架.md",
+      "index": 7,
+      "code": "flowchart TD\n  A[gen_golden.py main] --> B[gen]\n  B --> S[eio.synth_events / pack_records]\n  D[gen_golden_from_events.py main] --> E[gen_from_events]\n  E --> R[eio.read_records / unpack_records]\n  S --> V[ref.events_to_voxel_q12]\n  R --> V\n  V --> Q[ref.quantize_int8]\n  V --> L[ref.chw_to_hwc]\n  Q --> L\n  E --> AP[APS raw load / resize3x3_area]\n  AP --> LP[ref.ldr_prepare]\n  L --> W[write_bin / manifest / SHA256SUMS]\n  LP --> W\n  RG[regression.main 的 9 个用例] --> V\n  RG --> Q\n  WS[window_slicer.selftest] --> SL[eio.slice_by_trigger / slice_by_grid]\n  WS --> IP[ip_side_filter]"
+    },
+    {
+      "file": "02_项目目录结构与代码框架.md",
+      "index": 9,
+      "code": "flowchart LR\n  E[Event2D] --> ER[evt_reader 时间与 ROI]\n  ER --> Q[q12_weight]\n  Q --> A[accum_engine 与 scratch RMW]\n  A --> S[scratch Q12]\n  S --> M[absmax_quant 全局 M]\n  M --> QC[quant_core INT8]\n  P[APS BGR] --> LP[ldr_path 缩放与裁剪换色]\n  QC --> O[Event HWC]\n  LP --> L[LDR RGB HWC]"
+    },
+    {
+      "file": "02_项目目录结构与代码框架.md",
+      "index": 10,
+      "code": "flowchart LR\n  PS[PS M_AXI_HPM0_FPD] --> CTRL[控制 SmartConnect]\n  CTRL --> REG[IP S_AXI AXI-Lite]\n  IP[IP M_AXI 普通读写] --> SMC[数据 SmartConnect 三 SI]\n  EV[IP 内事件 DataMover M_AXI_EV] --> SMC\n  APS[IP 内 APS DataMover M_AXI_APS] --> SMC\n  SMC --> HP[PS S_AXI_HP0_FPD]\n  HP --> DDR[PS DDR 输入与输出]\n  SC[可选 native scratch 请求] --> CDC[IP 内 ui_async_bridge]\n  CDC --> MIG[IP 外 vendor MIG native UI]\n  MIG --> PLDDR[PL DDR scratch]"
+    },
+    {
+      "file": "02_项目目录结构与代码框架.md",
+      "index": 14,
+      "code": "flowchart TD\n  REQ[v2需求与数值约定] --> PY[CPU执行原Python模型]\n  REQ --> RTL[人工编写SystemVerilog]\n  PY --> GOLD[软件参考数据与配置/hash]\n  RTL --> SIM[TB与DDR/厂商IP模型]\n  GOLD --> COMP[逐元素比较及协议/状态检查]\n  SIM --> COMP\n  COMP --> BUILD[补齐资产后Vivado封装/综合/实现]\n  BUILD --> BOARD[板级PS配置与DDR缓存管理]\n  BOARD --> EXT[相机采集与NPU外部系统联调]"
+    },
+    {
+      "file": "02_项目目录结构与代码框架.md",
+      "index": 15,
+      "code": "flowchart TD\n  CAM[外部DVS/APS采集与配准] --> PS[PS解码/配对/准备输入DDR]\n  PS --> CONF[配置物理地址/全帧条数/WINDOW_END/FLAGS]\n  CONF --> IP[PL预处理IP]\n  MEM[DDR Event2D与APS输入] --> IP\n  IP <--> SCR[Q12 scratch 默认PS DDR 可选PL DDR]\n  IP --> EVT[Event INT8 HWC]\n  IP --> LDR[LDR UINT8 RGB HWC]\n  EVT --> OUT[PS DDR输出缓冲]\n  LDR --> OUT\n  IP --> IRQ[状态/完成中断]\n  IRQ --> CPU[PS确认并维护缓存]\n  OUT --> NPU[外部NPU HDR重建]\n  CPU --> NPU"
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "index": 3,
+      "code": "flowchart LR\n  R[Event2D N条16B] --> U[unpack_records]\n  U --> K[voxel内时间与ROI过滤]\n  K --> W[rint_div_half_even Q12权重]\n  W --> V[int64累加 最后clip成CHW int32]\n  V --> M[absmax全局M]\n  M --> Q[quantize_int8 CHW]\n  V --> H[chw_to_hwc]\n  Q --> H\n  H --> O[HWC bin与manifest]"
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "index": 4,
+      "code": "flowchart LR\n  A[raw BGR 2160x3840x3] --> B[gen_from_events stride解包]\n  B --> C[显式resize3x3_area]\n  C --> D[720x1280x3 BGR]\n  P[已有720p BGR] --> L[ldr_prepare]\n  D --> L\n  L --> F[600x800x3 RGB uint8连续输出]"
+    }
+  ],
+  "math": [
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "I_{max}/I_{min}",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "3840\\times2160\\times3=24,883,200\\;\\text{B}",
+      "display": true
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "L(x,y,t)=\\ln I(x,y,t)",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "I",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "L(x,y,t_k)-L(x,y,t_{k-1})\\approx p_k C",
+      "display": true
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "C",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "p_k\\in\\{-1,+1\\}",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "e_k=(x_k,y_k,t_k,p_k)",
+      "display": true
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "t_{end}",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "t_0=t_{end}-T,\\qquad t_0\\le t<t_{end}",
+      "display": true
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "T",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "T/2",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "x_0=(1280-800)/2=240,\\qquad y_0=(720-600)/2=60",
+      "display": true
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "240\\le x<1040",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "60\\le y<660",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "x'=x-240,\\qquad y'=y-60",
+      "display": true
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "B=5",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "u=\\frac{(t-t_0)(B-1)}{T}=\\frac{4(t-t_0)}{T}",
+      "display": true
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "c_L=\\lfloor u\\rfloor",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "c_R=c_L+1",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "\\alpha=u-c_L",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "p",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "V[y',x',c_L]\\mathrel{+}=p(1-\\alpha)",
+      "display": true
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "V[y',x',c_R]\\mathrel{+}=p\\alpha",
+      "display": true
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "V(y,x,b)=\\sum_i p_i\\max(0,1-|b-u_i|)",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "Q=2^{12}=4096,\\qquad \\text{实际值}=\\frac{\\text{存储整数}}{4096}",
+      "display": true
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "u_Q=\\operatorname{round}_{even}\\left(\\frac{(t-t_0)\\times4\\times4096}{T}\\right)",
+      "display": true
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "M=\\max_{y,x,b}|V[y,x,b]|",
+      "display": true
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "q=\\operatorname{clip}_{[-128,127]}\\left(\\operatorname{round}_{even}\\left(127\\frac{V}{M}\\right)\\right)",
+      "display": true
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "M=0",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "M=8192",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "V=4096",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "V=-4096",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "I_{out}(x,y,c)=\\operatorname{round}\\left(\\frac{1}{9}\\sum_{i=0}^2\\sum_{j=0}^2 I_{in}(3x+i,3y+j,c)\\right)",
+      "display": true
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "600\\times800\\times5=2,400,000",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "S=2,400,000\\times4=9,600,000\\;\\text{B}",
+      "display": true
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "T_{budget}=\\frac{1}{15}\\;s\\approx66.667\\;ms",
+      "display": true
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "10^8",
+      "display": false
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "BW_{ideal}=\\frac{\\text{位宽}}8\\times f",
+      "display": true
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "code": "u_Q=\\operatorname{round}_{even}\\left(\\frac{(t-t_0)16384}{T}\\right)",
+      "display": true
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "code": "u_Q=round_{even}(dt\\cdot16384/T)",
+      "display": false
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "code": "V[c,y,x]=\\sum_i s_iw_{i,c}",
+      "display": false
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "code": "M=\\max_{c,y,x}|V[c,y,x]|",
+      "display": false
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "code": "q=clip_{[-128,127]}(round_{even}(127V/M))",
+      "display": false
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "code": "S=\\sum_{dy=0}^2\\sum_{dx=0}^2 I(3y+dy,3x+dx,c)",
+      "display": false
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "code": "O=clip_{[0,255]}(\\lfloor (S+4)1821/16384\\rfloor)",
+      "display": false
+    }
+  ]
+}

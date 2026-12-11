@@ -1,0 +1,8 @@
+[gen] resize3x3 -> (720, 1280, 3)
+[gen] 输出目录: experiments/03_python/outputs/case3_configured
+[gen]   voxel_q12_hwc.bin        int32    [600, 800, 5] 9600000 B  sha256=5f7a61cf8a63fcc1
+[gen]   event_int8_hwc.bin       int8     [600, 800, 5] 2400000 B  sha256=edcee36b3a057300
+[gen]   ldr_uint8_hwc.bin        uint8    [600, 800, 3] 1440000 B  sha256=41a13e2e9acedc40
+[gen] t0=2831373 T=10000us kept=4400/354876 absmax=5894 saturated=False
+
+STDERR:

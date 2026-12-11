@@ -1,0 +1,346 @@
+{
+  "math": [
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "I_{max}/I_{min}",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "3840\\times2160\\times3=24,883,200\\;\\text{B}",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "L(x,y,t)=\\ln I(x,y,t)",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "I",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "L(x,y,t_k)-L(x,y,t_{k-1})\\approx p_k C",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "C",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "p_k\\in\\{-1,+1\\}",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "e_k=(x_k,y_k,t_k,p_k)",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "t_{end}",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "t_0=t_{end}-T,\\qquad t_0\\le t<t_{end}",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "T",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "T/2",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "x_0=(1280-800)/2=240,\\qquad y_0=(720-600)/2=60",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "240\\le x<1040",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "60\\le y<660",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "x'=x-240,\\qquad y'=y-60",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "B=5",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "u=\\frac{(t-t_0)(B-1)}{T}=\\frac{4(t-t_0)}{T}",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "c_L=\\lfloor u\\rfloor",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "c_R=c_L+1",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "\\alpha=u-c_L",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "p",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "V[y',x',c_L]\\mathrel{+}=p(1-\\alpha)",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "V[y',x',c_R]\\mathrel{+}=p\\alpha",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "V(y,x,b)=\\sum_i p_i\\max(0,1-|b-u_i|)",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "Q=2^{12}=4096,\\qquad \\text{实际值}=\\frac{\\text{存储整数}}{4096}",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "u_Q=\\operatorname{round}_{even}\\left(\\frac{(t-t_0)\\times4\\times4096}{T}\\right)",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "M=\\max_{y,x,b}|V[y,x,b]|",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "q=\\operatorname{clip}_{[-128,127]}\\left(\\operatorname{round}_{even}\\left(127\\frac{V}{M}\\right)\\right)",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "M=0",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "M=8192",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "V=4096",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "V=-4096",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "I_{out}(x,y,c)=\\operatorname{round}\\left(\\frac{1}{9}\\sum_{i=0}^2\\sum_{j=0}^2 I_{in}(3x+i,3y+j,c)\\right)",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "600\\times800\\times5=2,400,000",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "S=2,400,000\\times4=9,600,000\\;\\text{B}",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "T_{budget}=\\frac{1}{15}\\;s\\approx66.667\\;ms",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "10^8",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "code": "BW_{ideal}=\\frac{\\text{位宽}}8\\times f",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "code": "u_Q=\\operatorname{round}_{even}\\left(\\frac{(t-t_0)16384}{T}\\right)",
+      "display": true,
+      "result": "PASS"
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "code": "u_Q=round_{even}(dt\\cdot16384/T)",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "code": "V[c,y,x]=\\sum_i s_iw_{i,c}",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "code": "M=\\max_{c,y,x}|V[c,y,x]|",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "code": "q=clip_{[-128,127]}(round_{even}(127V/M))",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "code": "S=\\sum_{dy=0}^2\\sum_{dx=0}^2 I(3y+dy,3x+dx,c)",
+      "display": false,
+      "result": "PASS"
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "code": "O=clip_{[0,255]}(\\lfloor (S+4)1821/16384\\rfloor)",
+      "display": false,
+      "result": "PASS"
+    }
+  ],
+  "mermaid": [
+    {
+      "file": "01_EventHDR-FPGA_项目背景与理论基础.md",
+      "index": 28,
+      "result": "PASS",
+      "width": 384.0625,
+      "height": 925.15625
+    },
+    {
+      "file": "02_项目目录结构与代码框架.md",
+      "index": 6,
+      "result": "PASS",
+      "width": 863.453125,
+      "height": 558
+    },
+    {
+      "file": "02_项目目录结构与代码框架.md",
+      "index": 7,
+      "result": "PASS",
+      "width": 1349.34375,
+      "height": 813.984375
+    },
+    {
+      "file": "02_项目目录结构与代码框架.md",
+      "index": 9,
+      "result": "PASS",
+      "width": 1484,
+      "height": 151.671875
+    },
+    {
+      "file": "02_项目目录结构与代码框架.md",
+      "index": 10,
+      "result": "PASS",
+      "width": 1106.078125,
+      "height": 534
+    },
+    {
+      "file": "02_项目目录结构与代码框架.md",
+      "index": 14,
+      "result": "PASS",
+      "width": 525.546875,
+      "height": 741.984375
+    },
+    {
+      "file": "02_项目目录结构与代码框架.md",
+      "index": 15,
+      "result": "PASS",
+      "width": 990.0625,
+      "height": 741.984375
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "index": 3,
+      "result": "PASS",
+      "width": 1484,
+      "height": 76.5625
+    },
+    {
+      "file": "03_Python算法原理与复现.md",
+      "index": 4,
+      "result": "PASS",
+      "width": 1484,
+      "height": 171.09375
+    }
+  ],
+  "passed": true
+}

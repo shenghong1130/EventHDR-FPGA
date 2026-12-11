@@ -1,3 +1,4 @@
+import { BlockMath, EngineeringUnit } from "../components/Math";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -322,7 +323,7 @@ export function Performance() {
     [burst, setBurst] = useState(64),
     [depth, setDepth] = useState(4),
     [latency, setLatency] = useState(30);
-  useEffect(() => setAccepted(value => Math.min(value, n)), [n]);
+  useEffect(() => setAccepted((value) => Math.min(value, n)), [n]);
   const elapsed = cycles / (clock * 1e3),
     budget = 1000 / fps,
     volumes = [
@@ -350,6 +351,9 @@ export function Performance() {
         <Badge tone="amber">交互数值均为教学估算</Badge>
       </div>
       <Section title="周期 / 带宽计算器">
+        <BlockMath
+          tex={String.raw`t_{\mathrm{ms}}=\frac{C}{f_{\mathrm{MHz}}\cdot10^3},\quad \mathrm{FPS}=\frac{10^3}{t_{\mathrm{ms}}},\quad B_{\mathrm{peak}}=f\frac{W_{\mathrm{bits}}}{8}`}
+        />
         <div className="form-grid">
           <NumberField
             label="主时钟 / MHz"
@@ -417,12 +421,16 @@ export function Performance() {
         <div className="result-grid">
           <div>
             <span>单帧时间</span>
-            <strong>{elapsed.toFixed(3)} ms</strong>
+            <strong>
+              <EngineeringUnit value={elapsed.toFixed(3)} unit="ms" />
+            </strong>
             <small>{((clock * 1e6) / cycles).toFixed(2)} 理论 FPS</small>
           </div>
           <div>
             <span>预算 / 余量</span>
-            <strong>{budget.toFixed(3)} ms</strong>
+            <strong>
+              <EngineeringUnit value={budget.toFixed(3)} unit="ms" />
+            </strong>
             <small>
               {(budget - elapsed).toFixed(3)} ms{" "}
               {elapsed <= budget ? "预算内" : "超预算"}

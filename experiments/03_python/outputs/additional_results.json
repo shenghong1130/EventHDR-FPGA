@@ -1,0 +1,345 @@
+{
+  "original_quant_checker": {
+    "name": "original_quant_checker",
+    "argv": [
+      "C:\\Users\\scsm11\\miniconda3\\python.exe",
+      "-B",
+      "graduation_project/tools/check_kq_equiv.py",
+      "--data",
+      "experiments/03_python/outputs/gold_4k/voxel_q12_hwc.bin",
+      "experiments/03_python/outputs/gold_4k/event_int8_hwc.bin"
+    ],
+    "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+    "seconds": 1.110963,
+    "returncode": 0,
+    "log": "experiments/03_python/logs/original_quant_checker.log"
+  },
+  "preserved_teaching": {
+    "read": {
+      "result": "PASS",
+      "shape": [
+        512
+      ],
+      "dtype": "uint64",
+      "elements": 512,
+      "mismatch": 0,
+      "max_error": 0,
+      "first_index": null,
+      "actual": null,
+      "expected": null
+    },
+    "voxel": {
+      "result": "PASS",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "dtype": "int32",
+      "elements": 2400000,
+      "mismatch": 0,
+      "max_error": 0,
+      "first_index": null,
+      "actual": null,
+      "expected": null
+    },
+    "quant": {
+      "result": "PASS",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "dtype": "int8",
+      "elements": 2400000,
+      "mismatch": 0,
+      "max_error": 0,
+      "first_index": null,
+      "actual": null,
+      "expected": null
+    },
+    "ldr": {
+      "result": "PASS",
+      "shape": [
+        600,
+        800,
+        3
+      ],
+      "dtype": "uint8",
+      "elements": 1440000,
+      "mismatch": 0,
+      "max_error": 0,
+      "first_index": null,
+      "actual": null,
+      "expected": null
+    },
+    "selected": 512,
+    "accepted": 512,
+    "absmax": 4096
+  },
+  "frame_w1_prefix_probe": {
+    "records": 97532,
+    "accepted": 270,
+    "absmax": 988750,
+    "voxel": {
+      "result": "PASS",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "dtype": "int32",
+      "elements": 2400000,
+      "mismatch": 0,
+      "max_error": 0,
+      "first_index": null,
+      "actual": null,
+      "expected": null
+    },
+    "int8": {
+      "result": "PASS",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "dtype": "int8",
+      "elements": 2400000,
+      "mismatch": 0,
+      "max_error": 0,
+      "first_index": null,
+      "actual": null,
+      "expected": null
+    }
+  },
+  "case2_configured_command": {
+    "name": "case2_configured",
+    "argv": [
+      "C:\\Users\\scsm11\\miniconda3\\python.exe",
+      "-B",
+      "graduation_project/model/gen_golden_from_events.py",
+      "--events",
+      "experiments/03_python/outputs/case2_first97532.bin",
+      "--out",
+      "experiments/03_python/outputs/case2_configured",
+      "--t0",
+      "2796335",
+      "--T-us",
+      "10000",
+      "--aps-bgr",
+      "graduation_project/test_data/gold_4k/aps_frame_0000.bin",
+      "--resize3x3"
+    ],
+    "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+    "seconds": 2.175745,
+    "returncode": 0,
+    "log": "experiments/03_python/logs/case2_configured.log"
+  },
+  "case3_document_formula_probe": {
+    "center": 2836374,
+    "t0": 2831374,
+    "T_us": 10000,
+    "input_records": 649764,
+    "filtered_records": 354876,
+    "hot_local": [
+      65,
+      95
+    ],
+    "hot_sensor": [
+      305,
+      155
+    ],
+    "configuration_source": "graduation_project/docs/测试流程_软件侧_20261028.md section 6",
+    "manifest": {
+      "events_total": 354876,
+      "events_kept": 4402,
+      "absmax": 5899,
+      "saturated": false,
+      "t0_us": 2831374,
+      "T_us": 10000,
+      "t_min_us": 2786335,
+      "t_max_us": 2853338
+    },
+    "comparisons": {
+      "voxel_q12_hwc.bin": {
+        "result": "FAIL",
+        "shape": [
+          600,
+          800,
+          5
+        ],
+        "dtype": "int32",
+        "elements": 2400000,
+        "mismatch": 7724,
+        "max_error": 4094,
+        "first_index": [
+          0,
+          42,
+          0
+        ],
+        "actual": 2132,
+        "expected": 2130
+      },
+      "event_int8_hwc.bin": {
+        "result": "FAIL",
+        "shape": [
+          600,
+          800,
+          5
+        ],
+        "dtype": "int8",
+        "elements": 2400000,
+        "mismatch": 362,
+        "max_error": 88,
+        "first_index": [
+          1,
+          736,
+          4
+        ],
+        "actual": 62,
+        "expected": 63
+      },
+      "ldr_golden_0000.bin": {
+        "result": "PASS",
+        "shape": [
+          600,
+          800,
+          3
+        ],
+        "dtype": "uint8",
+        "elements": 1440000,
+        "mismatch": 0,
+        "max_error": 0,
+        "first_index": null,
+        "actual": null,
+        "expected": null
+      }
+    }
+  },
+  "case3_document_formula_command": {
+    "name": "case3_configured",
+    "argv": [
+      "C:\\Users\\scsm11\\miniconda3\\python.exe",
+      "-B",
+      "graduation_project/model/gen_golden_from_events.py",
+      "--events",
+      "experiments/03_python/outputs/case3_hot_filtered.bin",
+      "--out",
+      "experiments/03_python/outputs/case3_configured",
+      "--t0",
+      "2831374",
+      "--T-us",
+      "10000",
+      "--aps-bgr",
+      "graduation_project/test_data/gold_4k_c3/aps_frame_0000.bin",
+      "--resize3x3"
+    ],
+    "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+    "seconds": 2.10747,
+    "returncode": 0,
+    "log": "experiments/03_python/logs/case3_document_formula.log"
+  },
+  "case3_configured_command": {
+    "name": "case3_configured",
+    "argv": [
+      "C:\\Users\\scsm11\\miniconda3\\python.exe",
+      "-B",
+      "graduation_project/model/gen_golden_from_events.py",
+      "--events",
+      "experiments/03_python/outputs/case3_hot_filtered.bin",
+      "--out",
+      "experiments/03_python/outputs/case3_configured",
+      "--t0",
+      "2831373",
+      "--T-us",
+      "10000",
+      "--aps-bgr",
+      "graduation_project/test_data/gold_4k_c3/aps_frame_0000.bin",
+      "--resize3x3"
+    ],
+    "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+    "seconds": 2.057578,
+    "returncode": 0,
+    "log": "experiments/03_python/logs/case3_configured.log"
+  },
+  "case3_configured": {
+    "center": 2836373,
+    "t0": 2831373,
+    "T_us": 10000,
+    "input_records": 649764,
+    "filtered_records": 354876,
+    "hot_local": [
+      65,
+      95
+    ],
+    "hot_sensor": [
+      305,
+      155
+    ],
+    "configuration_source": "efhi_preprocess_top.sv:592-594; 测试流程_软件侧_20261028.md section 6 numeric example",
+    "manifest": {
+      "events_total": 354876,
+      "events_kept": 4400,
+      "absmax": 5894,
+      "saturated": false,
+      "t0_us": 2831373,
+      "T_us": 10000,
+      "t_min_us": 2786335,
+      "t_max_us": 2853338
+    },
+    "comparisons": {
+      "voxel_q12_hwc.bin": {
+        "result": "PASS",
+        "shape": [
+          600,
+          800,
+          5
+        ],
+        "dtype": "int32",
+        "elements": 2400000,
+        "mismatch": 0,
+        "max_error": 0,
+        "first_index": null,
+        "actual": null,
+        "expected": null
+      },
+      "event_int8_hwc.bin": {
+        "result": "PASS",
+        "shape": [
+          600,
+          800,
+          5
+        ],
+        "dtype": "int8",
+        "elements": 2400000,
+        "mismatch": 0,
+        "max_error": 0,
+        "first_index": null,
+        "actual": null,
+        "expected": null
+      },
+      "ldr_golden_0000.bin": {
+        "result": "PASS",
+        "shape": [
+          600,
+          800,
+          3
+        ],
+        "dtype": "uint8",
+        "elements": 1440000,
+        "mismatch": 0,
+        "max_error": 0,
+        "first_index": null,
+        "actual": null,
+        "expected": null
+      }
+    }
+  },
+  "external_assets": {
+    "D:/1.Project/3DGS/DVS_camera/data/frame/format_info.txt": false,
+    "D:/1.Project/3DGS/DVS_camera/data/frame/dvs_events.bin": false,
+    "D:/1.Project/3DGS/DVS_camera/data/frame/aps_frame.raw": false,
+    "D:/1.Project/3DGS/DVS_camera/data/frame1/aps_frame.raw": false,
+    "d:/1.Project/3DGS/DVS_camera/rehdr06_cpu_run/golden_demo": false
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "unit_tests": {
+    "passed": 50,
+    "failed": 0
+  },
+  "browser_full_run": {
+    "passed": 40,
+    "timed_out": 1,
+    "skipped": 0
+  },
+  "browser_serial_retest": {
+    "passed": 3,
+    "failed": 0,
+    "inspector_seconds": 15.6
+  },
+  "browser_distinct_cases_verified": 41,
+  "geometry_graphs": 22,
+  "geometry_problems": 0,
+  "preview_cases": 18,
+  "build": {
+    "command": "npm run build -- --logLevel warn",
+    "exit_code": 0
+  },
+  "protection": {
+    "checked": 623,
+    "changed": [],
+    "original_project_files": 467
+  }
+}

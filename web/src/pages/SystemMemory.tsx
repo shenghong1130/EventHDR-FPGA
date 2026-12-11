@@ -1,3 +1,4 @@
+import { HierarchyViewer } from "../components/HierarchyViewer";
 import { useEffect, useState } from "react";
 import { useProject, fmt } from "../context";
 import {
@@ -10,6 +11,8 @@ import {
 import { Diagram } from "../components/Diagram";
 import { RTL, DOC } from "../data/catalog";
 import type { GraphItem, GraphLink } from "../types";
+import { systemGraph } from "../data/engineeringGraphs";
+import { BlockMath, EngineeringUnit } from "../components/Math";
 import { splitBurst, transactionSchedule } from "../utils/algorithms";
 
 export function SystemArchitecture() {
@@ -17,329 +20,7 @@ export function SystemArchitecture() {
     [focus, setFocus] = useState("all"),
     [query, setQuery] = useState("");
   const { registers } = useProject();
-  const all: GraphItem[] = [
-    {
-      id: "ps",
-      title: "PS / ARM CPU",
-      subtitle: "软件配置 / 缓存维护 / IRQ",
-      tag: "PROCESSING SYSTEM",
-      kind: "control",
-      x: 0,
-      y: 0,
-    },
-    {
-      id: "ctrlsc",
-      title: "AXI SmartConnect",
-      subtitle: "HPM0_FPD → S_AXI",
-      tag: "CONTROL INTERCONNECT",
-      kind: "control",
-      x: 350,
-      y: 0,
-    },
-    {
-      id: "ctrl_regs_axi_lite",
-      module: "ctrl_regs_axi_lite",
-      title: "AXI4-Lite Registers",
-      subtitle: "START / STATUS / ERROR / IRQ",
-      tag: "PREPROCESS IP · 100 MHz",
-      kind: "control",
-      x: 700,
-      y: 0,
-    },
-    {
-      id: "irq",
-      module: "ctrl_regs_axi_lite",
-      title: "IRQ → PS",
-      subtitle: "W1C 锁存状态 · pl_ps_irq0",
-      tag: "INTERRUPT",
-      kind: "control",
-      x: 1050,
-      y: 0,
-    },
-    {
-      id: "dvs",
-      title: "PS DDR / Event2D",
-      subtitle: "输入记录 · 16N B",
-      tag: "EVENT BUFFER",
-      kind: "event",
-      x: 0,
-      y: 210,
-    },
-    {
-      id: "dmev",
-      module: "axi_datamover_mm2s",
-      title: "EV DataMover MM2S",
-      subtitle: "独立 M_AXI_EV · 256-bit AXIS",
-      tag: "READ PATH · INSIDE IP",
-      kind: "event",
-      x: 350,
-      y: 210,
-    },
-    {
-      id: "evt_reader",
-      module: "evt_reader",
-      title: "Event Processing",
-      subtitle: "Filter → Q12 → accum_engine",
-      tag: "PREPROCESS IP",
-      kind: "event",
-      x: 700,
-      y: 210,
-    },
-    {
-      id: "event",
-      title: "PS DDR / Event Tensor",
-      subtitle: "INT8 HWC · 2.4MB",
-      tag: "OUTPUT BUFFER",
-      kind: "output",
-      x: 1050,
-      y: 210,
-    },
-    {
-      id: "aps",
-      title: "PS DDR / APS",
-      subtitle: "4K BGR888 · 24.8832MB",
-      tag: "FRAME BUFFER",
-      kind: "aps",
-      x: 0,
-      y: 420,
-    },
-    {
-      id: "dmaps",
-      module: "axi_datamover_mm2s",
-      title: "APS DataMover MM2S",
-      subtitle: "独立 M_AXI_APS · 256-bit AXIS",
-      tag: "READ PATH · INSIDE IP",
-      kind: "aps",
-      x: 350,
-      y: 420,
-    },
-    {
-      id: "ldr_path",
-      module: "ldr_path",
-      title: "LDR Processing",
-      subtitle: "三行读取 / Resize / 换色",
-      tag: "PREPROCESS IP",
-      kind: "aps",
-      x: 700,
-      y: 420,
-    },
-    {
-      id: "ldr",
-      title: "PS DDR / LDR Tensor",
-      subtitle: "UINT8 RGB HWC · 1.44MB",
-      tag: "OUTPUT BUFFER",
-      kind: "output",
-      x: 1050,
-      y: 420,
-    },
-    {
-      id: "axi_master_mux_multi",
-      module: "axi_master_mux_multi",
-      title: native ? "u_mux_ui / native" : "u_axi_mux / AXI",
-      subtitle: "Scratch 清零 / RMW / 两遍扫描",
-      tag: "SCRATCH ROUTING",
-      kind: "scratch",
-      x: 0,
-      y: 650,
-    },
-    {
-      id: native ? "ui_async_bridge" : "datasc",
-      module: native ? "ui_async_bridge" : undefined,
-      title: native ? "ui_async_bridge" : "Data SmartConnect",
-      subtitle: native
-        ? "4 条 Gray FIFO · 100 ↔ 300MHz"
-        : "M_AXI → S00_AXI → HP0_FPD",
-      tag: native ? "CDC" : "AXI MEMORY MAPPED",
-      kind: native ? "clock" : "scratch",
-      x: 350,
-      y: 650,
-    },
-    {
-      id: "memcontroller",
-      module: native ? "mig_ui_master" : undefined,
-      title: native ? "mig_ui_master / MIG" : "PS DDR Controller",
-      subtitle: native
-        ? "app_* native UI · 校准完成后启动"
-        : "HP0_FPD · 128-bit PS 接口",
-      tag: "MEMORY CONTROLLER",
-      kind: "scratch",
-      x: 700,
-      y: 650,
-    },
-    {
-      id: native ? "plddr" : "ddr",
-      title: native ? "PL DDR4 / Scratch" : "PS DDR / Scratch",
-      subtitle: "A / B · 9.6MB 每面",
-      tag: "SCRATCH MEMORY",
-      kind: "scratch",
-      x: 1050,
-      y: 650,
-    },
-    {
-      id: "clock",
-      title: "pl_clk0 / resetn",
-      subtitle: "100MHz · proc_sys_reset",
-      tag: "CLOCK / RESET",
-      kind: "clock",
-      x: 0,
-      y: 860,
-    },
-    {
-      id: "ui_clock",
-      title: "MIG ui_clk / ready",
-      subtitle: native
-        ? "300MHz · init_calib_complete"
-        : "native 模式关闭 · 无 MIG 依赖",
-      tag: "CLOCK / CALIBRATION",
-      kind: "clock",
-      x: 350,
-      y: 860,
-    },
-  ];
-  const summary = all
-    .filter((i) =>
-      [
-        "ps",
-        "ctrlsc",
-        "ctrl_regs_axi_lite",
-        "irq",
-        "dvs",
-        "dmev",
-        "evt_reader",
-        "event",
-        "axi_master_mux_multi",
-        "ui_async_bridge",
-        "datasc",
-        "memcontroller",
-        "plddr",
-        "ddr",
-      ].includes(i.id),
-    )
-    .map((i) =>
-      i.id === "dvs"
-        ? {
-            ...i,
-            id: "ddrinputs",
-            title: "PS DDR / 双路输入",
-            subtitle: "Event2D + 4K BGR888",
-            y: 240,
-          }
-        : i.id === "dmev"
-          ? {
-              ...i,
-              id: "dmreads",
-              title: "EV / APS DataMover",
-              subtitle: "独立 MM2S × 2 · 三个 SC SI",
-              y: 240,
-            }
-          : i.id === "evt_reader"
-            ? {
-                ...i,
-                id: "efhi_preprocess_top",
-                module: "efhi_preprocess_top",
-                title: "双路预处理数据通路",
-                subtitle: "事件 / Q12 / Voxel / 量化 / Resize",
-                y: 240,
-              }
-            : i.id === "event"
-              ? {
-                  ...i,
-                  id: "outputs",
-                  title: "PS DDR / 双张量输出",
-                  subtitle: "Event INT8 + LDR UINT8",
-                  y: 240,
-                }
-              : i.y === 650
-                ? { ...i, y: 480 }
-                : i,
-    );
-  const route =
-    focus === "all"
-      ? summary
-      : focus === "control"
-        ? all.filter((i) => i.kind === "control")
-        : focus === "dvs"
-          ? all.filter((i) => i.kind === "event" || i.id === "event")
-          : focus === "aps"
-            ? all.filter((i) => i.kind === "aps" || i.id === "ldr")
-            : focus === "clock"
-              ? all.filter(
-                  (i) => i.kind === "clock" || i.id === "memcontroller",
-                )
-              : focus === "axi"
-                ? all.filter((i) =>
-                    [
-                      "dmev",
-                      "dmaps",
-                      "datasc",
-                      "axi_master_mux_multi",
-                      "memcontroller",
-                    ].includes(i.id),
-                  )
-                : all.filter((i) =>
-                    ["scratch", "clock"].includes(i.kind ?? ""),
-                  );
-  const links: GraphLink[] = [
-    { source: "ps", target: "ctrlsc", label: "AXI4-Lite", kind: "control" },
-    {
-      source: "ctrlsc",
-      target: "ctrl_regs_axi_lite",
-      label: "寄存器",
-      kind: "control",
-    },
-    {
-      source: "ctrl_regs_axi_lite",
-      target: "irq",
-      label: "IRQ level",
-      kind: "control",
-    },
-    { source: "dvs", target: "dmev", label: "SC S01 / HP0" },
-    { source: "dmev", target: "evt_reader", label: "AXIS VALID/READY" },
-    { source: "evt_reader", target: "event", label: "量化输出经 M_AXI" },
-    { source: "aps", target: "dmaps", label: "SC S02 / HP0", kind: "aps" },
-    { source: "dmaps", target: "ldr_path", label: "AXIS + 反压", kind: "aps" },
-    { source: "ldr_path", target: "ldr", label: "输出经 M_AXI", kind: "aps" },
-    {
-      source: "axi_master_mux_multi",
-      target: native ? "ui_async_bridge" : "datasc",
-      label: native ? "ui_*" : "AXI4",
-      kind: "scratch",
-    },
-    {
-      source: native ? "ui_async_bridge" : "datasc",
-      target: "memcontroller",
-      label: native ? "clk_ui 域" : "HP0_FPD",
-      kind: "scratch",
-    },
-    {
-      source: "memcontroller",
-      target: native ? "plddr" : "ddr",
-      label: native ? "DDR4 native" : "PS DDR",
-      kind: "scratch",
-    },
-    {
-      source: "clock",
-      target: "ui_clock",
-      label: native ? "异步域 / 不作同步假设" : "100MHz 同域",
-      kind: "clock",
-    },
-  ];
-  const overviewLinks: GraphLink[] = [
-    ...links.filter((l) => l.kind === "control"),
-    { source: "ddrinputs", target: "dmreads", label: "SmartConnect / HP0" },
-    {
-      source: "dmreads",
-      target: "efhi_preprocess_top",
-      label: "EV / APS AXIS",
-    },
-    {
-      source: "efhi_preprocess_top",
-      target: "outputs",
-      label: "输出写回经 M_AXI",
-    },
-    ...links.filter((l) => l.kind === "scratch"),
-  ];
-  const ids = new Set(route.map((i) => i.id));
+  const { items: route, links: systemLinks } = systemGraph(native, focus);
   return (
     <>
       <div className="page-intro">
@@ -386,14 +67,7 @@ export function SystemArchitecture() {
           ))}
         </select>
       </div>
-      <Diagram
-        items={route}
-        links={(focus === "all" ? overviewLinks : links).filter(
-          (l) => ids.has(l.source) && ids.has(l.target),
-        )}
-        height={focus === "all" ? 560 : 510}
-        caption="系统连接 / 按通路分行展示 · DataMover 位于 IP 内部"
-      />
+      <HierarchyViewer page="system" native={native} emphasis={focus==="all"?undefined:route.map(n=>n.id)} />
       <Notice>
         {native
           ? "双 DDR 选项对应已交付 RTL 的条件路由和增量 MIG 脚本，不代表当前缺失的 XSA/BD 已按此构建。输入/输出仍在 PS DDR，只有 Scratch 改走 PL DDR。"
@@ -590,6 +264,7 @@ export function MemoryArchitecture() {
         </div>
         <Badge tone="amber">教学时序 · 不代表项目实测</Badge>
       </div>
+      <HierarchyViewer page="memory" />
       <Section title="AXI 五通道与 VALID / READY">
         <div className="channel-grid">
           {[
@@ -663,6 +338,9 @@ export function MemoryArchitecture() {
         <SourceLink path={RTL + "axi_master_mux_multi.sv"} />
       </Section>
       <Section title="Burst 与 4KB 边界">
+        <BlockMath
+          tex={String.raw`\mathrm{AWLEN}=\mathrm{ARLEN}=n_{\mathrm{beats}}-1,\quad \left\lfloor\frac{A}{4096}\right\rfloor=\left\lfloor\frac{A+n_{\mathrm{beats}}s-1}{4096}\right\rfloor`}
+        />
         <div className="form-grid">
           <NumberField
             label="起始字节地址（十进制）"

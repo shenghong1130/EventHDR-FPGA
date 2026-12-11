@@ -129,6 +129,16 @@ export interface GraphItem {
   width?: number;
   height?: number;
   description?: string;
+  parentId?: string;
+  visual?: string;
+  math?: string;
+  partitions?: string[];
+  formula?: string;
+  preview?: string;
+  compact?: boolean;
+  ports?: { id: string; direction: "input" | "output"; side: "left" | "right" | "top" | "bottom"; offset?: number; label?: string }[];
+  evidence?: Evidence[];
+  algorithm?: string;
 }
 export interface GraphLink {
   source: string;
@@ -137,4 +147,11 @@ export interface GraphLink {
   kind?: string;
   sourceHandle?: string;
   targetHandle?: string;
+  description?: string;
+  points?: { x: number; y: number }[];
+  labelX?: number;
+  labelY?: number;
+  bidirectional?: boolean;
+  logicalSource?: string;
+  logicalTarget?: string;
 }

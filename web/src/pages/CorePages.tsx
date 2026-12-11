@@ -1,3 +1,4 @@
+import { HierarchyViewer } from "../components/HierarchyViewer";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
@@ -29,95 +30,15 @@ import {
 } from "../data/catalog";
 import type { GraphItem, GraphLink } from "../types";
 import { dataVolumes } from "../utils/algorithms";
+import {
+  overviewItems,
+  overviewLinks,
+  dataFlowGraph,
+  ipFunctionalGraph,
+} from "../data/engineeringGraphs";
+import { moduleSchematic } from "../data/moduleSchematics";
+import { MathText, TensorShape, EngineeringUnit } from "../components/Math";
 
-const overviewItems: GraphItem[] = [
-  {
-    id: "dvs",
-    title: "DVS Event Camera",
-    subtitle: "1280 × 720 坐标范围\nEvent2D · 16 B / record",
-    tag: "EVENT INPUT",
-    kind: "event",
-    x: 0,
-    y: 30,
-  },
-  {
-    id: "aps",
-    title: "APS Image",
-    subtitle: "3840 × 2160 · BGR888\n24,883,200 B / frame",
-    tag: "FRAME INPUT",
-    kind: "aps",
-    x: 0,
-    y: 240,
-  },
-  {
-    id: "ipgroup",
-    title: "FPGA PREPROCESSING IP",
-    tag: "PL · 100 MHz · 源码逻辑分组",
-    kind: "event",
-    x: 325,
-    y: -28,
-    width: 350,
-    height: 460,
-    group: true,
-  },
-  {
-    id: "eventpath",
-    module: "efhi_preprocess_top",
-    title: "Event Processing",
-    subtitle: "窗口 / ROI → Q12 → Voxel → INT8",
-    tag: "EVENT PATH",
-    kind: "event",
-    x: 355,
-    y: 45,
-    width: 290,
-  },
-  {
-    id: "apspath",
-    module: "ldr_path",
-    title: "APS Processing",
-    subtitle: "3×3 Resize → ROI → BGR / RGB",
-    tag: "APS PATH",
-    kind: "aps",
-    x: 355,
-    y: 245,
-    width: 290,
-  },
-  {
-    id: "event",
-    title: "Event INT8 Tensor",
-    subtitle: "600 × 800 × 5 · HWC\n2,400,000 B",
-    tag: "EVENT OUTPUT",
-    kind: "event",
-    x: 790,
-    y: 30,
-  },
-  {
-    id: "ldr",
-    title: "LDR UINT8 Tensor",
-    subtitle: "600 × 800 × 3 · RGB / HWC\n1,440,000 B",
-    tag: "FRAME OUTPUT",
-    kind: "aps",
-    x: 790,
-    y: 240,
-  },
-  {
-    id: "npu",
-    title: "NPU / HDR Network",
-    subtitle: "消费双路预处理张量\n下游边界 · 当前工程未包含",
-    tag: "DOWNSTREAM",
-    kind: "output",
-    x: 1150,
-    y: 135,
-  },
-];
-const overviewLinks: GraphLink[] = [
-  { source: "dvs", target: "eventpath", label: "N records" },
-  { source: "aps", target: "apspath", label: "BGR888", kind: "aps" },
-  { source: "eventpath", target: "event", label: "INT8" },
-  { source: "apspath", target: "ldr", label: "UINT8", kind: "aps" },
-  { source: "event", target: "npu" },
-  { source: "ldr", target: "npu", kind: "aps" },
-];
 export function Overview() {
   const { project, select } = useProject();
   const navigate = useNavigate();
@@ -144,13 +65,16 @@ export function Overview() {
         <div>
           <span>输出 ROI / 时间通道</span>
           <strong>
-            800 × 600 <small>5 bins</small>
+            <TensorShape dimensions={[800, 600]} /> <small>5 bins</small>
           </strong>
         </div>
         <div>
           <span>目标帧率 / 预算</span>
           <strong>
-            15 FPS <small>66.67 ms</small>
+            <EngineeringUnit value={15} unit="FPS" />{" "}
+            <small>
+              <EngineeringUnit value="66.67" unit="ms" />
+            </small>
           </strong>
         </div>
         <div>
@@ -164,25 +88,7 @@ export function Overview() {
         title="系统数据通路"
         aside={<Badge tone="gray">逻辑功能关系 · 非 Vivado 网表</Badge>}
       >
-        <Diagram
-          items={overviewItems}
-          links={overviewLinks}
-          height={475}
-          caption="双路输入 / 双路输出"
-          onPick={(id) => {
-            if (id.startsWith("edge:"))
-              select(
-                ["dvs", "aps", "event", "ldr", "npu", "npu"][
-                  Number(id.slice(5))
-                ],
-              );
-          }}
-          onExpand={(id) => {
-            if (id === "eventpath" || id === "ipgroup") navigate("/ip");
-            else if (id === "apspath") navigate("/ip?module=ldr_path");
-            else navigate("/data");
-          }}
-        />
+        <HierarchyViewer page="overview" />
       </Section>
       <div className="two-col">
         <Section title="从这里继续">
@@ -245,13 +151,15 @@ export function Overview() {
 }
 
 export function DataFlow() {
-  const [lane, setLane] = useState<"dvs" | "aps">("dvs"),
+  const [lane, setLane] = useState<"dvs" | "aps">(new URLSearchParams(window.location.search).get("lane")==="aps"?"aps":"dvs"),
     [step, setStep] = useState(0),
     [playing, setPlaying] = useState(false),
     [speed, setSpeed] = useState(1),
     [events, setEvents] = useState(97000),
     [fps, setFps] = useState(15),
-    [windowUs, setWindow] = useState(10000);
+    [windowUs, setWindow] = useState(10000),
+    [flowView, setFlowView] = useState("all"),
+    [orientation, setOrientation] = useState("horizontal");
   const { select } = useProject();
   const data = stages[lane];
   const v = dataVolumes(events, fps);
@@ -270,29 +178,15 @@ export function DataFlow() {
     );
     return () => clearInterval(t);
   }, [playing, speed, data.length]);
-  const items = data.map((d, i) => ({
-    id: "stage" + i,
-    module: d[2],
-    title: d[0],
-    subtitle: d[1],
-    kind: lane === "dvs" ? "event" : "aps",
-    tag: `STAGE ${i + 1} / ${data.length}`,
-    x: (Math.floor(i / 3) % 2 === 0 ? i % 3 : 2 - (i % 3)) * 350,
-    y: Math.floor(i / 3) * 230,
-  }));
-  const links = items
-    .slice(1)
-    .map((d, i) => ({
-      source: "stage" + i,
-      target: d.id,
-      label: i === 0 ? "读取 / 筛选" : i === 3 ? "DDR" : "数据",
-      kind: lane === "aps" ? "aps" : "event",
-      ...(items[i].y !== d.y
-        ? { sourceHandle: "bottom", targetHandle: "top" }
-        : items[i].x > d.x
-          ? { sourceHandle: "left", targetHandle: "right" }
-          : {}),
-    }));
+  const { items, links } = dataFlowGraph(
+    lane,
+    flowView === "all" ||
+      flowView === "formats" ||
+      flowView === "rtl" ||
+      flowView === "ddr",
+    orientation === "vertical",
+    flowView,
+  );
   return (
     <>
       <div className="page-intro">
@@ -312,6 +206,7 @@ export function DataFlow() {
               className={lane === l ? "active" : ""}
               onClick={() => {
                 setLane(l);
+                setFlowView(l);
                 setStep(0);
                 setPlaying(false);
               }}
@@ -362,16 +257,51 @@ export function DataFlow() {
           </select>
         </div>
       </div>
-      <Diagram
-        items={items}
-        links={links}
-        height={490}
-        active={"stage" + step}
-        caption="教学动画 · 非 RTL 逐周期波形"
-        onPick={(id) => {
-          if (id.startsWith("stage")) setStep(Number(id.slice(5)));
-        }}
-      />
+      <div className="flow-view-options">
+        <label>
+          查看模式{" "}
+          <select
+            aria-label="数据流查看模式"
+            value={flowView}
+            onChange={(e) => {
+              setFlowView(e.target.value);
+              if (e.target.value === "dvs" || e.target.value === "aps") {
+                setLane(e.target.value);
+                setStep(0);
+                setPlaying(false);
+              }
+            }}
+          >
+            <option value="all">全部数据流</option>
+            <option value="dvs">仅 DVS 通路</option>
+            <option value="aps">仅 APS 通路</option>
+            <option value="formats">数据格式与大小</option>
+            <option value="rtl">RTL 映射</option>
+            <option value="ddr">DDR 访问路径</option>
+          </select>
+        </label>
+        <label>
+          方向{" "}
+          <select
+            aria-label="数据流方向"
+            value={orientation}
+            onChange={(e) => setOrientation(e.target.value)}
+          >
+            <option value="horizontal">从左到右</option>
+            <option value="vertical">从上到下</option>
+          </select>
+        </label>
+      </div>
+      {flowView === "ddr" && (
+        <Notice>
+          输入从 PS DDR 经独立 MM2S 读取；RMW / Scan 通过主口或 native
+          Scratch。图中蓝色分支分别标出 RMW 读旧值及量化第二遍重读。
+        </Notice>
+      )}
+      <HierarchyViewer page="flow" active={(lane === "dvs" ? ["dvs","evt_reader","q12_weight","accum_engine","scratch","absmax_quant","quant_core","event"] : ["aps","aps-read","resize","aps-roi","aps-rgb","ldr"])[step]} onPick={id=>{const ids=lane==="dvs"?["dvs","evt_reader","q12_weight","accum_engine","scratch","absmax_quant","quant_core","event"]:["aps","aps-read","resize","aps-roi","aps-rgb","ldr"];const at=ids.indexOf(id);if(at>=0)setStep(at);}} />
+      <Section title="当前通路演示 / 视图过滤">
+        <div className="flow-teaching-view"><Diagram items={items} links={links} active={"stage"+step} caption="单通路教学动画 · 方向与过滤应用于此图" onPick={id=>{if(id.startsWith("stage"))setStep(Number(id.slice(5)));}} /></div>
+      </Section>
       <div className="stage-detail">
         <Badge tone={lane === "aps" ? "amber" : "teal"}>
           当前阶段 {step + 1}
@@ -407,7 +337,9 @@ export function DataFlow() {
                     <small>{f.note}</small>
                   </td>
                   <td>
-                    {f.shape}
+                    <MathText
+                      tex={f.shape.replaceAll("×", String.raw`\times `)}
+                    />
                     <small>{f.dtype}</small>
                   </td>
                   <td>
@@ -415,7 +347,9 @@ export function DataFlow() {
                     <small>{mb(f.bytes || events * 16)}</small>
                   </td>
                   <td>
-                    <code>{f.formula}</code>
+                    <MathText
+                      tex={f.formula.replaceAll("×", String.raw`\times `)}
+                    />
                     <small>{f.memory}</small>
                   </td>
                 </tr>
@@ -510,7 +444,8 @@ export function IPArchitecture() {
   const [mode, setMode] = useState("functional"),
     [native, setNative] = useState(false),
     [childPage, setChildPage] = useState(0),
-    [configuration, setConfiguration] = useState("default");
+    [configuration, setConfiguration] = useState("default"),
+    [moduleView, setModuleView] = useState("principle");
   const { modules, select } = useProject();
   const top = modules.find((m) => m.id === "efhi_preprocess_top")!;
   const mod = modules.find((m) => m.id === module);
@@ -541,7 +476,7 @@ export function IPArchitecture() {
         kind: "event",
         tag: "LEXICAL INSTANCE · 含条件/循环",
         x: 420,
-        y: i * 180,
+        y: i * 275,
       });
       links.push({ source: mod.id, target: s.name + i, label: "实例化" });
     });
@@ -577,7 +512,7 @@ export function IPArchitecture() {
         tag: "CODE FUNCTION",
         kind: "event",
         x: (i % 3) * 350,
-        y: Math.floor(i / 3) * 220,
+        y: Math.floor(i / 3) * 290,
       }));
       links = items
         .slice(1)
@@ -595,7 +530,7 @@ export function IPArchitecture() {
         ? "CURRENT SOURCE"
         : "配置 / 兼容 / 独立",
       x: (i % 3) * 350,
-      y: Math.floor(i / 3) * 190,
+      y: Math.floor(i / 3) * 280,
     }));
     if (group === "事件通路")
       links = [
@@ -637,7 +572,7 @@ export function IPArchitecture() {
         tag: "源码实例 · 宏条件保留",
         kind: moduleInfo[i.module]?.category === "APS 通路" ? "aps" : "event",
         x: 480,
-        y: n * 165,
+        y: n * 275,
       });
       links.push({
         source: top.id,
@@ -646,24 +581,26 @@ export function IPArchitecture() {
       });
     });
   } else {
-    items = categories.map((c, i) => ({
-      id: c,
-      title: c,
-      subtitle:
-        modules.filter((m) => moduleInfo[m.id]?.category === c).length +
-        " 个 RTL modules · 点击进入模块层",
-      tag: "FUNCTIONAL GROUP · 非实例",
-      kind: c === "APS 通路" ? "aps" : c === "控制平面" ? "control" : "event",
-      x: (i % 3) * 390,
-      y: Math.floor(i / 3) * 220,
-      width: 310,
-      height: 165,
-    }));
+    const graph = ipFunctionalGraph(native);
+    items = graph.items;
+    links = graph.links;
+  }
+  const schematic =
+    mod && moduleView === "principle" ? moduleSchematic(mod.id) : null;
+  if (schematic) {
+    items = schematic.items;
+    links = schematic.links;
   }
   const expand = (id: string) => {
     if (id.startsWith("edge:")) return;
-    if (!mod && !group && mode === "functional") setParams({ group: id });
-    else {
+    if (!mod && !group && mode === "functional") {
+      const target = items.find((i) => i.id === id)?.module;
+      if (target) {
+        select(target);
+        setChildPage(0);
+        setParams({ module: target });
+      } else if (categories.includes(id)) setParams({ group: id });
+    } else {
       const target = items.find((i) => i.id === id)?.module;
       if (target) {
         select(target);
@@ -834,13 +771,29 @@ export function IPArchitecture() {
           </span>
         </div>
       )}
-      <Diagram
+      {mod && moduleSchematic(mod.id) && (
+        <div className="tabs module-view-switch">
+          <button
+            className={moduleView === "principle" ? "active" : ""}
+            onClick={() => setModuleView("principle")}
+          >
+            教学原理图
+          </button>
+          <button
+            className={moduleView === "rtl" ? "active" : ""}
+            onClick={() => setModuleView("rtl")}
+          >
+            真实 RTL 子实例 / 源码状态
+          </button>
+        </div>
+      )}
+      {!mod && !group && mode === "functional" ? <HierarchyViewer page="ip" native={native} /> : mod && schematic && moduleView === "principle" ? <HierarchyViewer module={mod.id} /> : (<Diagram
         items={items}
         links={links}
         height={480}
         caption={
           mod
-            ? `${mod.name} / ${mod.instances.length ? "子实例" : "源码功能步骤"}`
+            ? `${mod.name} / ${schematic ? "教学原理 · 非展开网表" : mod.instances.length ? "真实子实例" : "源码功能步骤"}`
             : (group ??
               (mode === "functional"
                 ? "Level 1 / 功能分组"
@@ -850,7 +803,7 @@ export function IPArchitecture() {
         onPick={(id) => {
           if (!mod && !group && mode === "functional") expand(id);
         }}
-      />
+      />)}
       {mod && (
         <Section title="实例参数与端口绑定">
           <SourceLink path={mod.sourcePath} line={mod.line} />
@@ -899,15 +852,7 @@ export function IPArchitecture() {
         title="顶层任务状态机"
         aside={<SourceLink path={top.sourcePath} line={380} />}
       >
-        <Diagram
-          items={stateItems}
-          links={stateLinks}
-          height={490}
-          caption="真实状态 / 转移条件 · 按正常阶段排列，含跳过与中止分支"
-          onPick={(id) => {
-            if (stateNotes[id]) select("efhi_preprocess_top");
-          }}
-        />
+        <HierarchyViewer page="state" />
         <div className="two-col">
           {Object.entries(stateNotes).map(([s, n]) => (
             <div className="state-note" key={s}>

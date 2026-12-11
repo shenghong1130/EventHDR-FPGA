@@ -1,0 +1,241 @@
+{
+  "description": "Software baseline, not RTL sign-off. Original files remain unchanged.",
+  "cases": [
+    {
+      "name": "synth",
+      "input": "graduation_project/test_data/out_golden/events_event2d.bin",
+      "input_sha256": "7f05d212b54b2d69db50c7702e1f523e254b58ff8a84294e49cb893b079f67a4",
+      "records_used": 200000,
+      "t0_us": 0,
+      "T_us": 10000,
+      "roi": [
+        240,
+        60,
+        800,
+        600
+      ],
+      "weight_mode": "q12",
+      "quant_mode": "tie_even",
+      "outputs": [
+        {
+          "path": "experiments/03_python/outputs/synth/voxel_q12_hwc.bin",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "<i4",
+          "layout": "HWC",
+          "bytes": 9600000,
+          "sha256": "b7c0f3361eaa83b2ed80229e05d787e3a952511a09ea6a8a39c9eea3f2557997"
+        },
+        {
+          "path": "experiments/03_python/outputs/synth/event_int8_hwc.bin",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "i1",
+          "layout": "HWC",
+          "bytes": 2400000,
+          "sha256": "34826ed8159404d3350d14f0be2aa7e4ac73f4a74e7035dbcc9d70c2703d87fa"
+        }
+      ],
+      "existing_golden_matched": true
+    },
+    {
+      "name": "gold_4k",
+      "input": "graduation_project/test_data/gold_4k/events_event2d.bin",
+      "input_sha256": "b7397712e5e6ee099bd05100d5286b6977db075e3a21268ed0c20f54c164031c",
+      "records_used": 649764,
+      "t0_us": 2786335,
+      "T_us": 10000,
+      "roi": [
+        240,
+        60,
+        800,
+        600
+      ],
+      "weight_mode": "q12",
+      "quant_mode": "tie_even",
+      "outputs": [
+        {
+          "path": "experiments/03_python/outputs/gold_4k/voxel_q12_hwc.bin",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "<i4",
+          "layout": "HWC",
+          "bytes": 9600000,
+          "sha256": "0200c52d3dee9744b7dbad23b3319f1c361ee4ba6e2497bec4d5d2d3f1014cbc"
+        },
+        {
+          "path": "experiments/03_python/outputs/gold_4k/event_int8_hwc.bin",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "i1",
+          "layout": "HWC",
+          "bytes": 2400000,
+          "sha256": "33c5bb64d6895ab488d348b995216877ebfbcb726dff6f161b7229caa371cdee"
+        },
+        {
+          "path": "experiments/03_python/outputs/gold_4k/ldr_uint8_hwc.bin",
+          "shape": [
+            600,
+            800,
+            3
+          ],
+          "dtype": "u1",
+          "layout": "HWC",
+          "bytes": 1440000,
+          "sha256": "41a13e2e9acedc40b9f69258ba2be003463a30f1d3cca5c953c86ce81e2aa2c0"
+        }
+      ],
+      "existing_golden_matched": true,
+      "aps_input": "graduation_project/test_data/gold_4k/aps_frame_0000.bin",
+      "aps_sha256": "44900aee07b8286f9aaed8a8de02023cbef0c9746fde4359b98c35ab595e36c1",
+      "aps_stride": 11520,
+      "resize3x3": true
+    },
+    {
+      "name": "case2_configured",
+      "input": "experiments/03_python/outputs/case2_first97532.bin",
+      "input_sha256": "50214db4f8aac670dfeda676a1746dbd41df7029c2950ce600f6c700deee7f4b",
+      "records_used": 97532,
+      "t0_us": 2796335,
+      "T_us": 10000,
+      "roi": [
+        240,
+        60,
+        800,
+        600
+      ],
+      "weight_mode": "q12",
+      "quant_mode": "tie_even",
+      "outputs": [
+        {
+          "path": "experiments/03_python/outputs/case2_configured/voxel_q12_hwc.bin",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "<i4",
+          "layout": "HWC",
+          "bytes": 9600000,
+          "sha256": "9ca9beafa23556222dc2b0c20219b75b21f98d1659a3acf3a3c8fe07028e7580"
+        },
+        {
+          "path": "experiments/03_python/outputs/case2_configured/event_int8_hwc.bin",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "i1",
+          "layout": "HWC",
+          "bytes": 2400000,
+          "sha256": "806aa805d1b11ac7b80884a77b6854636ea87260e27f802bef975d0064967efa"
+        },
+        {
+          "path": "experiments/03_python/outputs/case2_configured/ldr_uint8_hwc.bin",
+          "shape": [
+            600,
+            800,
+            3
+          ],
+          "dtype": "u1",
+          "layout": "HWC",
+          "bytes": 1440000,
+          "sha256": "41a13e2e9acedc40b9f69258ba2be003463a30f1d3cca5c953c86ce81e2aa2c0"
+        }
+      ],
+      "existing_golden_matched": true,
+      "aps_input": "graduation_project/test_data/gold_4k/aps_frame_0000.bin",
+      "aps_sha256": "44900aee07b8286f9aaed8a8de02023cbef0c9746fde4359b98c35ab595e36c1",
+      "aps_stride": 11520,
+      "resize3x3": true,
+      "rtl_config": {
+        "REC_COUNT": 97532,
+        "FLAGS": "0x26",
+        "WINDOW_END": 2806335,
+        "HOT_EN": 0
+      }
+    },
+    {
+      "name": "case3_configured",
+      "input": "experiments/03_python/outputs/case3_hot_filtered.bin",
+      "input_sha256": "cf38963fdfed09ef674a61f3441609cc484c0f65d0b94188f741355eb6c06255",
+      "records_used": 354876,
+      "t0_us": 2831373,
+      "T_us": 10000,
+      "roi": [
+        240,
+        60,
+        800,
+        600
+      ],
+      "weight_mode": "q12",
+      "quant_mode": "tie_even",
+      "outputs": [
+        {
+          "path": "experiments/03_python/outputs/case3_configured/voxel_q12_hwc.bin",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "<i4",
+          "layout": "HWC",
+          "bytes": 9600000,
+          "sha256": "5f7a61cf8a63fcc1900187ee2cdb3ea010327b3a691903bc54dc8eefd1a8c945"
+        },
+        {
+          "path": "experiments/03_python/outputs/case3_configured/event_int8_hwc.bin",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "i1",
+          "layout": "HWC",
+          "bytes": 2400000,
+          "sha256": "edcee36b3a057300113b0f4357b887636777db432fc9f44f1e01928ae7c057a2"
+        },
+        {
+          "path": "experiments/03_python/outputs/case3_configured/ldr_uint8_hwc.bin",
+          "shape": [
+            600,
+            800,
+            3
+          ],
+          "dtype": "u1",
+          "layout": "HWC",
+          "bytes": 1440000,
+          "sha256": "41a13e2e9acedc40b9f69258ba2be003463a30f1d3cca5c953c86ce81e2aa2c0"
+        }
+      ],
+      "existing_golden_matched": true,
+      "aps_input": "graduation_project/test_data/gold_4k_c3/aps_frame_0000.bin",
+      "aps_sha256": "44900aee07b8286f9aaed8a8de02023cbef0c9746fde4359b98c35ab595e36c1",
+      "aps_stride": 11520,
+      "resize3x3": true,
+      "adapter": "Software input already hot-filtered; original RTL test must use full unfiltered 649764 records and HOT_EN/HOT0.",
+      "original_input": "graduation_project/test_data/gold_4k_c3/events_event2d.bin",
+      "rtl_config": {
+        "REC_COUNT": 649764,
+        "FLAGS": "0x66",
+        "EXP_END": 2853339,
+        "FRAME_SPAN": 33931,
+        "HOT_EN": 1,
+        "HOT0": "0x005F0041"
+      }
+    }
+  ]
+}

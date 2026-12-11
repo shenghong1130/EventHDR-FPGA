@@ -1,0 +1,1725 @@
+{
+  "environment": {
+    "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+    "executable": "C:\\Users\\scsm11\\miniconda3\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "dependencies": {
+      "numpy": "2.5.2",
+      "matplotlib": "3.11.2",
+      "Pillow": "12.3.0",
+      "opencv-python": "5.0.0.93"
+    }
+  },
+  "commands": [
+    {
+      "name": "regression",
+      "argv": [
+        "C:\\Users\\scsm11\\miniconda3\\python.exe",
+        "-B",
+        "graduation_project/model/regression.py"
+      ],
+      "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+      "seconds": 1.706448,
+      "returncode": 0,
+      "log": "experiments/03_python/logs/regression.log"
+    },
+    {
+      "name": "window_slicer",
+      "argv": [
+        "C:\\Users\\scsm11\\miniconda3\\python.exe",
+        "-B",
+        "graduation_project/model/window_slicer.py",
+        "--selftest"
+      ],
+      "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+      "seconds": 1.260956,
+      "returncode": 0,
+      "log": "experiments/03_python/logs/window_slicer.log"
+    },
+    {
+      "name": "generator_self_check",
+      "argv": [
+        "C:\\Users\\scsm11\\miniconda3\\python.exe",
+        "-B",
+        "graduation_project/model/gen_golden_from_events.py",
+        "--self-check"
+      ],
+      "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+      "seconds": 3.024257,
+      "returncode": 0,
+      "log": "experiments/03_python/logs/generator_self_check.log"
+    },
+    {
+      "name": "synth_cli",
+      "argv": [
+        "C:\\Users\\scsm11\\miniconda3\\python.exe",
+        "-B",
+        "graduation_project/model/gen_golden.py",
+        "--out",
+        "experiments/03_python/outputs/synth",
+        "--n",
+        "200000",
+        "--seed",
+        "0",
+        "--T-us",
+        "10000"
+      ],
+      "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+      "seconds": 2.68896,
+      "returncode": 0,
+      "log": "experiments/03_python/logs/synth_cli.log"
+    },
+    {
+      "name": "synth_repeat",
+      "argv": [
+        "C:\\Users\\scsm11\\miniconda3\\python.exe",
+        "-B",
+        "graduation_project/model/gen_golden.py",
+        "--out",
+        "experiments/03_python/outputs/synth_repeat",
+        "--n",
+        "200000",
+        "--seed",
+        "0",
+        "--T-us",
+        "10000"
+      ],
+      "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+      "seconds": 2.115174,
+      "returncode": 0,
+      "log": "experiments/03_python/logs/synth_repeat.log"
+    },
+    {
+      "name": "demo_check",
+      "argv": [
+        "C:\\Users\\scsm11\\miniconda3\\python.exe",
+        "-B",
+        "graduation_project/model/gen_golden.py",
+        "--out",
+        "experiments/03_python/outputs/demo_probe",
+        "--n",
+        "16",
+        "--check-demo"
+      ],
+      "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+      "seconds": 2.033065,
+      "returncode": 1,
+      "log": "experiments/03_python/logs/demo_check.log"
+    },
+    {
+      "name": "small_generator",
+      "argv": [
+        "C:\\Users\\scsm11\\miniconda3\\python.exe",
+        "-B",
+        "graduation_project/tools/gen_evt_small.py",
+        "experiments/03_python/outputs/evt_small_512.bin",
+        "512"
+      ],
+      "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+      "seconds": 0.6706,
+      "returncode": 0,
+      "log": "experiments/03_python/logs/small_generator.log"
+    },
+    {
+      "name": "case_out_golden",
+      "argv": [
+        "C:\\Users\\scsm11\\miniconda3\\python.exe",
+        "-B",
+        "graduation_project/model/gen_golden_from_events.py",
+        "--events",
+        "graduation_project/test_data/out_golden/events_event2d.bin",
+        "--out",
+        "experiments/03_python/outputs/from_existing_synth",
+        "--t0",
+        "0",
+        "--T-us",
+        "10000"
+      ],
+      "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+      "seconds": 2.354894,
+      "returncode": 0,
+      "log": "experiments/03_python/logs/case_out_golden.log"
+    },
+    {
+      "name": "case_out_golden_small",
+      "argv": [
+        "C:\\Users\\scsm11\\miniconda3\\python.exe",
+        "-B",
+        "graduation_project/model/gen_golden_from_events.py",
+        "--events",
+        "graduation_project/test_data/out_golden_small/events_event2d.bin",
+        "--out",
+        "experiments/03_python/outputs/out_golden_small",
+        "--t0",
+        "0",
+        "--T-us",
+        "10000"
+      ],
+      "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+      "seconds": 2.423903,
+      "returncode": 0,
+      "log": "experiments/03_python/logs/case_out_golden_small.log"
+    },
+    {
+      "name": "case_gold_4k",
+      "argv": [
+        "C:\\Users\\scsm11\\miniconda3\\python.exe",
+        "-B",
+        "graduation_project/model/gen_golden_from_events.py",
+        "--events",
+        "graduation_project/test_data/gold_4k/events_event2d.bin",
+        "--out",
+        "experiments/03_python/outputs/gold_4k",
+        "--t0",
+        "2786335",
+        "--T-us",
+        "10000",
+        "--aps-bgr",
+        "graduation_project/test_data/gold_4k/aps_frame_0000.bin",
+        "--resize3x3"
+      ],
+      "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+      "seconds": 4.903815,
+      "returncode": 0,
+      "log": "experiments/03_python/logs/case_gold_4k.log"
+    },
+    {
+      "name": "case_gold_4k_c3",
+      "argv": [
+        "C:\\Users\\scsm11\\miniconda3\\python.exe",
+        "-B",
+        "graduation_project/model/gen_golden_from_events.py",
+        "--events",
+        "graduation_project/test_data/gold_4k_c3/events_event2d.bin",
+        "--out",
+        "experiments/03_python/outputs/gold_4k_c3",
+        "--t0",
+        "2786335",
+        "--T-us",
+        "10000",
+        "--aps-bgr",
+        "graduation_project/test_data/gold_4k_c3/aps_frame_0000.bin",
+        "--resize3x3"
+      ],
+      "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+      "seconds": 5.002096,
+      "returncode": 0,
+      "log": "experiments/03_python/logs/case_gold_4k_c3.log"
+    },
+    {
+      "name": "case_frame1_w0",
+      "argv": [
+        "C:\\Users\\scsm11\\miniconda3\\python.exe",
+        "-B",
+        "graduation_project/model/gen_golden_from_events.py",
+        "--events",
+        "graduation_project/test_data/out_golden_real/frame1_w0/events_event2d.bin",
+        "--out",
+        "experiments/03_python/outputs/frame1_w0",
+        "--t0",
+        "2915303",
+        "--T-us",
+        "10000"
+      ],
+      "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+      "seconds": 3.539335,
+      "returncode": 0,
+      "log": "experiments/03_python/logs/case_frame1_w0.log"
+    },
+    {
+      "name": "case_frame1_w3",
+      "argv": [
+        "C:\\Users\\scsm11\\miniconda3\\python.exe",
+        "-B",
+        "graduation_project/model/gen_golden_from_events.py",
+        "--events",
+        "graduation_project/test_data/out_golden_real/frame1_w3/events_event2d.bin",
+        "--out",
+        "experiments/03_python/outputs/frame1_w3",
+        "--t0",
+        "2945303",
+        "--T-us",
+        "10000"
+      ],
+      "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+      "seconds": 3.973488,
+      "returncode": 0,
+      "log": "experiments/03_python/logs/case_frame1_w3.log"
+    },
+    {
+      "name": "case_frame1_w6",
+      "argv": [
+        "C:\\Users\\scsm11\\miniconda3\\python.exe",
+        "-B",
+        "graduation_project/model/gen_golden_from_events.py",
+        "--events",
+        "graduation_project/test_data/out_golden_real/frame1_w6/events_event2d.bin",
+        "--out",
+        "experiments/03_python/outputs/frame1_w6",
+        "--t0",
+        "2975303",
+        "--T-us",
+        "10000"
+      ],
+      "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+      "seconds": 4.59762,
+      "returncode": 0,
+      "log": "experiments/03_python/logs/case_frame1_w6.log"
+    },
+    {
+      "name": "case_frame_w0",
+      "argv": [
+        "C:\\Users\\scsm11\\miniconda3\\python.exe",
+        "-B",
+        "graduation_project/model/gen_golden_from_events.py",
+        "--events",
+        "graduation_project/test_data/out_golden_real/frame_w0/events_event2d.bin",
+        "--out",
+        "experiments/03_python/outputs/frame_w0",
+        "--t0",
+        "2786335",
+        "--T-us",
+        "10000"
+      ],
+      "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+      "seconds": 4.487685,
+      "returncode": 0,
+      "log": "experiments/03_python/logs/case_frame_w0.log"
+    },
+    {
+      "name": "case_frame_w1",
+      "argv": [
+        "C:\\Users\\scsm11\\miniconda3\\python.exe",
+        "-B",
+        "graduation_project/model/gen_golden_from_events.py",
+        "--events",
+        "graduation_project/test_data/out_golden_real/frame_w1/events_event2d.bin",
+        "--out",
+        "experiments/03_python/outputs/frame_w1",
+        "--t0",
+        "2796335",
+        "--T-us",
+        "10000"
+      ],
+      "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+      "seconds": 3.515993,
+      "returncode": 0,
+      "log": "experiments/03_python/logs/case_frame_w1.log"
+    },
+    {
+      "name": "case_frame_w6",
+      "argv": [
+        "C:\\Users\\scsm11\\miniconda3\\python.exe",
+        "-B",
+        "graduation_project/model/gen_golden_from_events.py",
+        "--events",
+        "graduation_project/test_data/out_golden_real/frame_w6/events_event2d.bin",
+        "--out",
+        "experiments/03_python/outputs/frame_w6",
+        "--t0",
+        "2846335",
+        "--T-us",
+        "10000"
+      ],
+      "cwd": "D:\\我\\大学\\program\\EventHDR-FPGA",
+      "seconds": 1.900663,
+      "returncode": 0,
+      "log": "experiments/03_python/logs/case_frame_w6.log"
+    }
+  ],
+  "determinism": {
+    "events_event2d.bin": {
+      "same_sha256": true,
+      "sha256": "7f05d212b54b2d69db50c7702e1f523e254b58ff8a84294e49cb893b079f67a4"
+    },
+    "event_int8_hwc.bin": {
+      "same_sha256": true,
+      "sha256": "34826ed8159404d3350d14f0be2aa7e4ac73f4a74e7035dbcc9d70c2703d87fa"
+    },
+    "manifest.json": {
+      "same_sha256": true,
+      "sha256": "b1e8a8338437bb2c236d6ce440f0e1d5cc29123533ad148bef03679965bf6a84"
+    },
+    "SHA256SUMS": {
+      "same_sha256": true,
+      "sha256": "b4f8d1b34b38fa65a6e51202f6c92b17f6c9a74ea9aedad92bda0a144ca8027f"
+    },
+    "voxel_q12_hwc.bin": {
+      "same_sha256": true,
+      "sha256": "b7c0f3361eaa83b2ed80229e05d787e3a952511a09ea6a8a39c9eea3f2557997"
+    }
+  },
+  "cases": [
+    {
+      "tag": "out_golden",
+      "source": "graduation_project/test_data/out_golden",
+      "output": "experiments/03_python/outputs/from_existing_synth",
+      "t0": 0,
+      "T_us": 10000,
+      "records": 200000,
+      "event_bytes": 3200000,
+      "time_kept": 199989,
+      "roi_only": 104310,
+      "accepted": 104303,
+      "t_min": 0,
+      "t_max": 10000,
+      "ordered": true,
+      "x_range": [
+        0,
+        1279
+      ],
+      "y_range": [
+        0,
+        719
+      ],
+      "polarities": [
+        0,
+        1
+      ],
+      "stats": {
+        "events_total": 200000,
+        "events_kept": 104303,
+        "absmax": 10236,
+        "saturated": false,
+        "t0_us": 0,
+        "T_us": 10000,
+        "t_min_us": 0,
+        "t_max_us": 10000
+      },
+      "comparisons": {
+        "voxel_q12_hwc.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int32",
+          "elements": 2400000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "event_int8_hwc.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int8",
+          "elements": 2400000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "ldr_golden_0000.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            3
+          ],
+          "dtype": "uint8",
+          "elements": 1440000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "ldr_golden_0001.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            3
+          ],
+          "dtype": "uint8",
+          "elements": 1440000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "ldr_golden_0002.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            3
+          ],
+          "dtype": "uint8",
+          "elements": 1440000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "ldr_golden_0003.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            3
+          ],
+          "dtype": "uint8",
+          "elements": 1440000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "ldr_golden_0004.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            3
+          ],
+          "dtype": "uint8",
+          "elements": 1440000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "manifest_absmax": {
+          "result": "PASS",
+          "shape": [],
+          "dtype": "int64",
+          "elements": 1,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        }
+      }
+    },
+    {
+      "tag": "out_golden_small",
+      "source": "graduation_project/test_data/out_golden_small",
+      "output": "experiments/03_python/outputs/out_golden_small",
+      "t0": 0,
+      "T_us": 10000,
+      "records": 512,
+      "event_bytes": 8192,
+      "time_kept": 512,
+      "roi_only": 512,
+      "accepted": 512,
+      "t_min": 0,
+      "t_max": 511,
+      "ordered": true,
+      "x_range": [
+        240,
+        1038
+      ],
+      "y_range": [
+        60,
+        659
+      ],
+      "polarities": [
+        0,
+        1
+      ],
+      "stats": {
+        "events_total": 512,
+        "events_kept": 512,
+        "absmax": 4096,
+        "saturated": false,
+        "t0_us": 0,
+        "T_us": 10000,
+        "t_min_us": 0,
+        "t_max_us": 511
+      },
+      "comparisons": {}
+    },
+    {
+      "tag": "gold_4k",
+      "source": "graduation_project/test_data/gold_4k",
+      "output": "experiments/03_python/outputs/gold_4k",
+      "t0": 2786335,
+      "T_us": 10000,
+      "records": 649764,
+      "event_bytes": 10396224,
+      "time_kept": 96996,
+      "roi_only": 325007,
+      "accepted": 48562,
+      "t_min": 2786335,
+      "t_max": 2853338,
+      "ordered": true,
+      "x_range": [
+        0,
+        1279
+      ],
+      "y_range": [
+        0,
+        719
+      ],
+      "polarities": [
+        0,
+        1
+      ],
+      "stats": {
+        "events_total": 649764,
+        "events_kept": 48562,
+        "absmax": 45175851,
+        "saturated": false,
+        "t0_us": 2786335,
+        "T_us": 10000,
+        "t_min_us": 2786335,
+        "t_max_us": 2853338
+      },
+      "comparisons": {
+        "voxel_q12_hwc.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int32",
+          "elements": 2400000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "event_int8_hwc.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int8",
+          "elements": 2400000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "ldr_golden_0000.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            3
+          ],
+          "dtype": "uint8",
+          "elements": 1440000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        }
+      }
+    },
+    {
+      "tag": "gold_4k_c3",
+      "source": "graduation_project/test_data/gold_4k_c3",
+      "output": "experiments/03_python/outputs/gold_4k_c3",
+      "t0": 2786335,
+      "T_us": 10000,
+      "records": 649764,
+      "event_bytes": 10396224,
+      "time_kept": 96996,
+      "roi_only": 325007,
+      "accepted": 48562,
+      "t_min": 2786335,
+      "t_max": 2853338,
+      "ordered": true,
+      "x_range": [
+        0,
+        1279
+      ],
+      "y_range": [
+        0,
+        719
+      ],
+      "polarities": [
+        0,
+        1
+      ],
+      "stats": {
+        "events_total": 649764,
+        "events_kept": 48562,
+        "absmax": 45175851,
+        "saturated": false,
+        "t0_us": 2786335,
+        "T_us": 10000,
+        "t_min_us": 2786335,
+        "t_max_us": 2853338
+      },
+      "comparisons": {
+        "voxel_q12_hwc.bin": {
+          "result": "FAIL",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int32",
+          "elements": 2400000,
+          "mismatch": 15809,
+          "max_error": 45175851,
+          "first_index": [
+            0,
+            42,
+            0
+          ],
+          "actual": 0,
+          "expected": 2130
+        },
+        "event_int8_hwc.bin": {
+          "result": "FAIL",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int8",
+          "elements": 2400000,
+          "mismatch": 7924,
+          "max_error": 127,
+          "first_index": [
+            0,
+            42,
+            0
+          ],
+          "actual": 0,
+          "expected": 46
+        },
+        "ldr_golden_0000.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            3
+          ],
+          "dtype": "uint8",
+          "elements": 1440000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        }
+      }
+    },
+    {
+      "tag": "frame1_w0",
+      "source": "graduation_project/test_data/out_golden_real/frame1_w0",
+      "output": "experiments/03_python/outputs/frame1_w0",
+      "t0": 2915303,
+      "T_us": 10000,
+      "records": 657154,
+      "event_bytes": 10514464,
+      "time_kept": 98068,
+      "roi_only": 256736,
+      "accepted": 38310,
+      "t_min": 2915303,
+      "t_max": 2982307,
+      "ordered": true,
+      "x_range": [
+        0,
+        1279
+      ],
+      "y_range": [
+        0,
+        719
+      ],
+      "polarities": [
+        0,
+        1
+      ],
+      "stats": {
+        "events_total": 657154,
+        "events_kept": 38310,
+        "absmax": 26893630,
+        "saturated": false,
+        "t0_us": 2915303,
+        "T_us": 10000,
+        "t_min_us": 2915303,
+        "t_max_us": 2982307
+      },
+      "comparisons": {
+        "voxel_q12_hwc.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int32",
+          "elements": 2400000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "event_int8_hwc.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int8",
+          "elements": 2400000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "manifest_absmax": {
+          "result": "PASS",
+          "shape": [],
+          "dtype": "int64",
+          "elements": 1,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        }
+      }
+    },
+    {
+      "tag": "frame1_w3",
+      "source": "graduation_project/test_data/out_golden_real/frame1_w3",
+      "output": "experiments/03_python/outputs/frame1_w3",
+      "t0": 2945303,
+      "T_us": 10000,
+      "records": 657154,
+      "event_bytes": 10514464,
+      "time_kept": 98076,
+      "roi_only": 256736,
+      "accepted": 38244,
+      "t_min": 2915303,
+      "t_max": 2982307,
+      "ordered": true,
+      "x_range": [
+        0,
+        1279
+      ],
+      "y_range": [
+        0,
+        719
+      ],
+      "polarities": [
+        0,
+        1
+      ],
+      "stats": {
+        "events_total": 657154,
+        "events_kept": 38244,
+        "absmax": 26893880,
+        "saturated": false,
+        "t0_us": 2945303,
+        "T_us": 10000,
+        "t_min_us": 2915303,
+        "t_max_us": 2982307
+      },
+      "comparisons": {
+        "voxel_q12_hwc.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int32",
+          "elements": 2400000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "event_int8_hwc.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int8",
+          "elements": 2400000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "manifest_absmax": {
+          "result": "PASS",
+          "shape": [],
+          "dtype": "int64",
+          "elements": 1,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        }
+      }
+    },
+    {
+      "tag": "frame1_w6",
+      "source": "graduation_project/test_data/out_golden_real/frame1_w6",
+      "output": "experiments/03_python/outputs/frame1_w6",
+      "t0": 2975303,
+      "T_us": 10000,
+      "records": 657154,
+      "event_bytes": 10514464,
+      "time_kept": 68671,
+      "roi_only": 256736,
+      "accepted": 27053,
+      "t_min": 2915303,
+      "t_max": 2982307,
+      "ordered": true,
+      "x_range": [
+        0,
+        1279
+      ],
+      "y_range": [
+        0,
+        719
+      ],
+      "polarities": [
+        0,
+        1
+      ],
+      "stats": {
+        "events_total": 657154,
+        "events_kept": 27053,
+        "absmax": 26651694,
+        "saturated": false,
+        "t0_us": 2975303,
+        "T_us": 10000,
+        "t_min_us": 2915303,
+        "t_max_us": 2982307
+      },
+      "comparisons": {
+        "voxel_q12_hwc.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int32",
+          "elements": 2400000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "event_int8_hwc.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int8",
+          "elements": 2400000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "manifest_absmax": {
+          "result": "PASS",
+          "shape": [],
+          "dtype": "int64",
+          "elements": 1,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        }
+      }
+    },
+    {
+      "tag": "frame_w0",
+      "source": "graduation_project/test_data/out_golden_real/frame_w0",
+      "output": "experiments/03_python/outputs/frame_w0",
+      "t0": 2786335,
+      "T_us": 10000,
+      "records": 649764,
+      "event_bytes": 10396224,
+      "time_kept": 96996,
+      "roi_only": 325007,
+      "accepted": 48562,
+      "t_min": 2786335,
+      "t_max": 2853338,
+      "ordered": true,
+      "x_range": [
+        0,
+        1279
+      ],
+      "y_range": [
+        0,
+        719
+      ],
+      "polarities": [
+        0,
+        1
+      ],
+      "stats": {
+        "events_total": 649764,
+        "events_kept": 48562,
+        "absmax": 45175851,
+        "saturated": false,
+        "t0_us": 2786335,
+        "T_us": 10000,
+        "t_min_us": 2786335,
+        "t_max_us": 2853338
+      },
+      "comparisons": {
+        "voxel_q12_hwc.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int32",
+          "elements": 2400000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "event_int8_hwc.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int8",
+          "elements": 2400000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "manifest_absmax": {
+          "result": "PASS",
+          "shape": [],
+          "dtype": "int64",
+          "elements": 1,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        }
+      }
+    },
+    {
+      "tag": "frame_w1",
+      "source": "graduation_project/test_data/out_golden_real/frame_w1",
+      "output": "experiments/03_python/outputs/frame_w1",
+      "t0": 2796335,
+      "T_us": 10000,
+      "records": 649764,
+      "event_bytes": 10396224,
+      "time_kept": 97019,
+      "roi_only": 325007,
+      "accepted": 48514,
+      "t_min": 2786335,
+      "t_max": 2853338,
+      "ordered": true,
+      "x_range": [
+        0,
+        1279
+      ],
+      "y_range": [
+        0,
+        719
+      ],
+      "polarities": [
+        0,
+        1
+      ],
+      "stats": {
+        "events_total": 649764,
+        "events_kept": 48514,
+        "absmax": 45212976,
+        "saturated": false,
+        "t0_us": 2796335,
+        "T_us": 10000,
+        "t_min_us": 2786335,
+        "t_max_us": 2853338
+      },
+      "comparisons": {
+        "voxel_q12_hwc.bin": {
+          "result": "FAIL",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int32",
+          "elements": 2400000,
+          "mismatch": 7997,
+          "max_error": 45212976,
+          "first_index": [
+            0,
+            18,
+            2
+          ],
+          "actual": -1768,
+          "expected": 0
+        },
+        "event_int8_hwc.bin": {
+          "result": "FAIL",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int8",
+          "elements": 2400000,
+          "mismatch": 31,
+          "max_error": 127,
+          "first_index": [
+            4,
+            560,
+            0
+          ],
+          "actual": 0,
+          "expected": -1
+        },
+        "manifest_absmax": {
+          "result": "PASS",
+          "shape": [],
+          "dtype": "int64",
+          "elements": 1,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        }
+      }
+    },
+    {
+      "tag": "frame_w6",
+      "source": "graduation_project/test_data/out_golden_real/frame_w6",
+      "output": "experiments/03_python/outputs/frame_w6",
+      "t0": 2846335,
+      "T_us": 10000,
+      "records": 649764,
+      "event_bytes": 10396224,
+      "time_kept": 67907,
+      "roi_only": 325007,
+      "accepted": 33978,
+      "t_min": 2786335,
+      "t_max": 2853338,
+      "ordered": true,
+      "x_range": [
+        0,
+        1279
+      ],
+      "y_range": [
+        0,
+        719
+      ],
+      "polarities": [
+        0,
+        1
+      ],
+      "stats": {
+        "events_total": 649764,
+        "events_kept": 33978,
+        "absmax": 45073325,
+        "saturated": false,
+        "t0_us": 2846335,
+        "T_us": 10000,
+        "t_min_us": 2786335,
+        "t_max_us": 2853338
+      },
+      "comparisons": {
+        "voxel_q12_hwc.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int32",
+          "elements": 2400000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "event_int8_hwc.bin": {
+          "result": "PASS",
+          "shape": [
+            600,
+            800,
+            5
+          ],
+          "dtype": "int8",
+          "elements": 2400000,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        },
+        "manifest_absmax": {
+          "result": "PASS",
+          "shape": [],
+          "dtype": "int64",
+          "elements": 1,
+          "mismatch": 0,
+          "max_error": 0,
+          "first_index": null,
+          "actual": null,
+          "expected": null
+        }
+      }
+    }
+  ],
+  "manifest_audit": [
+    {
+      "manifest": "graduation_project/test_data/out_golden/manifest.json",
+      "file": "voxel_q12_hwc.bin",
+      "exists": true,
+      "claimed_bytes": 9600000,
+      "actual_bytes": 9600000,
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden/manifest.json",
+      "file": "event_int8_hwc.bin",
+      "exists": true,
+      "claimed_bytes": 2400000,
+      "actual_bytes": 2400000,
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden/manifest.json",
+      "file": "events_event2d.bin",
+      "exists": true,
+      "claimed_bytes": 3200000,
+      "actual_bytes": 3200000,
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame1_w0/manifest.json",
+      "file": "events_event2d.bin",
+      "exists": true,
+      "claimed_bytes": 1577280,
+      "actual_bytes": 10514464,
+      "bytes_match": false,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame1_w0/manifest.json",
+      "file": "voxel_q12_hwc.bin",
+      "exists": true,
+      "claimed_bytes": 9600000,
+      "actual_bytes": 9600000,
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame1_w0/manifest.json",
+      "file": "event_int8_hwc.bin",
+      "exists": true,
+      "claimed_bytes": 2400000,
+      "actual_bytes": 2400000,
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame1_w0/manifest.json",
+      "file": "aps_frame_frame1.bin",
+      "exists": false,
+      "claimed_bytes": 2764800,
+      "actual_bytes": null,
+      "bytes_match": false,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame1_w0/manifest.json",
+      "file": "ldr_golden_frame1.bin",
+      "exists": false,
+      "claimed_bytes": 1440000,
+      "actual_bytes": null,
+      "bytes_match": false,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame1_w3/manifest.json",
+      "file": "events_event2d.bin",
+      "exists": true,
+      "claimed_bytes": 1577408,
+      "actual_bytes": 10514464,
+      "bytes_match": false,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame1_w3/manifest.json",
+      "file": "voxel_q12_hwc.bin",
+      "exists": true,
+      "claimed_bytes": 9600000,
+      "actual_bytes": 9600000,
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame1_w3/manifest.json",
+      "file": "event_int8_hwc.bin",
+      "exists": true,
+      "claimed_bytes": 2400000,
+      "actual_bytes": 2400000,
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame1_w3/manifest.json",
+      "file": "aps_frame_frame1.bin",
+      "exists": false,
+      "claimed_bytes": 2764800,
+      "actual_bytes": null,
+      "bytes_match": false,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame1_w3/manifest.json",
+      "file": "ldr_golden_frame1.bin",
+      "exists": false,
+      "claimed_bytes": 1440000,
+      "actual_bytes": null,
+      "bytes_match": false,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame1_w6/manifest.json",
+      "file": "events_event2d.bin",
+      "exists": true,
+      "claimed_bytes": 1098736,
+      "actual_bytes": 10514464,
+      "bytes_match": false,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame1_w6/manifest.json",
+      "file": "voxel_q12_hwc.bin",
+      "exists": true,
+      "claimed_bytes": 9600000,
+      "actual_bytes": 9600000,
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame1_w6/manifest.json",
+      "file": "event_int8_hwc.bin",
+      "exists": true,
+      "claimed_bytes": 2400000,
+      "actual_bytes": 2400000,
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame1_w6/manifest.json",
+      "file": "aps_frame_frame1.bin",
+      "exists": false,
+      "claimed_bytes": 2764800,
+      "actual_bytes": null,
+      "bytes_match": false,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame1_w6/manifest.json",
+      "file": "ldr_golden_frame1.bin",
+      "exists": false,
+      "claimed_bytes": 1440000,
+      "actual_bytes": null,
+      "bytes_match": false,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame_w0/manifest.json",
+      "file": "events_event2d.bin",
+      "exists": true,
+      "claimed_bytes": 1560128,
+      "actual_bytes": 10396224,
+      "bytes_match": false,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame_w0/manifest.json",
+      "file": "voxel_q12_hwc.bin",
+      "exists": true,
+      "claimed_bytes": 9600000,
+      "actual_bytes": 9600000,
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame_w0/manifest.json",
+      "file": "event_int8_hwc.bin",
+      "exists": true,
+      "claimed_bytes": 2400000,
+      "actual_bytes": 2400000,
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame_w0/manifest.json",
+      "file": "aps_frame_frame.bin",
+      "exists": false,
+      "claimed_bytes": 2764800,
+      "actual_bytes": null,
+      "bytes_match": false,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame_w0/manifest.json",
+      "file": "ldr_golden_frame.bin",
+      "exists": false,
+      "claimed_bytes": 1440000,
+      "actual_bytes": null,
+      "bytes_match": false,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame_w1/manifest.json",
+      "file": "events_event2d.bin",
+      "exists": true,
+      "claimed_bytes": 1560512,
+      "actual_bytes": 10396224,
+      "bytes_match": false,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame_w1/manifest.json",
+      "file": "voxel_q12_hwc.bin",
+      "exists": true,
+      "claimed_bytes": 9600000,
+      "actual_bytes": 9600000,
+      "bytes_match": true,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame_w1/manifest.json",
+      "file": "event_int8_hwc.bin",
+      "exists": true,
+      "claimed_bytes": 2400000,
+      "actual_bytes": 2400000,
+      "bytes_match": true,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame_w1/manifest.json",
+      "file": "aps_frame_frame.bin",
+      "exists": false,
+      "claimed_bytes": 2764800,
+      "actual_bytes": null,
+      "bytes_match": false,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame_w1/manifest.json",
+      "file": "ldr_golden_frame.bin",
+      "exists": false,
+      "claimed_bytes": 1440000,
+      "actual_bytes": null,
+      "bytes_match": false,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame_w6/manifest.json",
+      "file": "events_event2d.bin",
+      "exists": true,
+      "claimed_bytes": 1086512,
+      "actual_bytes": 10396224,
+      "bytes_match": false,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame_w6/manifest.json",
+      "file": "voxel_q12_hwc.bin",
+      "exists": true,
+      "claimed_bytes": 9600000,
+      "actual_bytes": 9600000,
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame_w6/manifest.json",
+      "file": "event_int8_hwc.bin",
+      "exists": true,
+      "claimed_bytes": 2400000,
+      "actual_bytes": 2400000,
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame_w6/manifest.json",
+      "file": "aps_frame_frame.bin",
+      "exists": false,
+      "claimed_bytes": 2764800,
+      "actual_bytes": null,
+      "bytes_match": false,
+      "sha_match": false
+    },
+    {
+      "manifest": "graduation_project/test_data/out_golden_real/frame_w6/manifest.json",
+      "file": "ldr_golden_frame.bin",
+      "exists": false,
+      "claimed_bytes": 1440000,
+      "actual_bytes": null,
+      "bytes_match": false,
+      "sha_match": false
+    }
+  ],
+  "hand": {
+    "records": [
+      {
+        "x": 240,
+        "y": 60,
+        "p": 1,
+        "t": 0
+      },
+      {
+        "x": 240,
+        "y": 60,
+        "p": 1,
+        "t": 1250
+      },
+      {
+        "x": 240,
+        "y": 60,
+        "p": 0,
+        "t": 1875
+      },
+      {
+        "x": 1039,
+        "y": 659,
+        "p": 1,
+        "t": 9999
+      },
+      {
+        "x": 1040,
+        "y": 60,
+        "p": 1,
+        "t": 5000
+      },
+      {
+        "x": 240,
+        "y": 60,
+        "p": 1,
+        "t": 10000
+      },
+      {
+        "x": 240,
+        "y": 59,
+        "p": 1,
+        "t": 5000
+      },
+      {
+        "x": 239,
+        "y": 60,
+        "p": 1,
+        "t": 5000
+      }
+    ],
+    "pixel_0_q12": [
+      5120,
+      -1024,
+      0,
+      0,
+      0
+    ],
+    "pixel_last_q12": [
+      0,
+      0,
+      0,
+      2,
+      4094
+    ],
+    "pixel_0_int8": [
+      127,
+      -25,
+      0,
+      0,
+      0
+    ],
+    "pixel_last_int8": [
+      0,
+      0,
+      0,
+      0,
+      102
+    ],
+    "absmax": 5120,
+    "sat": false
+  },
+  "teaching": {
+    "parse_matches": true,
+    "voxel": {
+      "result": "PASS",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "dtype": "int32",
+      "elements": 2400000,
+      "mismatch": 0,
+      "max_error": 0,
+      "first_index": null,
+      "actual": null,
+      "expected": null
+    },
+    "quant": {
+      "result": "PASS",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "dtype": "int8",
+      "elements": 2400000,
+      "mismatch": 0,
+      "max_error": 0,
+      "first_index": null,
+      "actual": null,
+      "expected": null
+    },
+    "hand": {
+      "result": "PASS",
+      "shape": [
+        600,
+        800,
+        5
+      ],
+      "dtype": "int32",
+      "elements": 2400000,
+      "mismatch": 0,
+      "max_error": 0,
+      "first_index": null,
+      "actual": null,
+      "expected": null
+    },
+    "resize": {
+      "result": "PASS",
+      "shape": [
+        720,
+        1280,
+        3
+      ],
+      "dtype": "uint8",
+      "elements": 2764800,
+      "mismatch": 0,
+      "max_error": 0,
+      "first_index": null,
+      "actual": null,
+      "expected": null
+    }
+  },
+  "q12_rtl_expression": [
+    {
+      "T_us": 5000,
+      "K": 879609302,
+      "result": "PASS",
+      "shape": [
+        5001
+      ],
+      "dtype": "int64",
+      "elements": 5001,
+      "mismatch": 0,
+      "max_error": 0,
+      "first_index": null,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "T_us": 10000,
+      "K": 439804651,
+      "result": "PASS",
+      "shape": [
+        10001
+      ],
+      "dtype": "int64",
+      "elements": 10001,
+      "mismatch": 0,
+      "max_error": 0,
+      "first_index": null,
+      "actual": null,
+      "expected": null
+    }
+  ],
+  "aps_formula": {
+    "clip_vs_rtl_8bit": {
+      "result": "PASS",
+      "shape": [
+        2296
+      ],
+      "dtype": "uint64",
+      "elements": 2296,
+      "mismatch": 0,
+      "max_error": 0,
+      "first_index": null,
+      "actual": null,
+      "expected": null
+    },
+    "fixed_vs_div9": {
+      "result": "PASS",
+      "shape": [
+        2296
+      ],
+      "dtype": "uint64",
+      "elements": 2296,
+      "mismatch": 0,
+      "max_error": 0,
+      "first_index": null,
+      "actual": null,
+      "expected": null
+    }
+  },
+  "overflow_counterexample": {
+    "positive_events": 524289,
+    "negative_events": 1,
+    "original_value": 2147483647,
+    "original_sat": true,
+    "sequential_sat_value": 2147479551,
+    "rtl_executed": false,
+    "explanation": "RTL value derived from sat_add32, not simulation"
+  },
+  "seconds_total": 58.47614
+}

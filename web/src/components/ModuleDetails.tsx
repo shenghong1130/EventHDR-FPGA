@@ -1,9 +1,18 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { ChevronRight, PanelRightClose, Cpu, FileText } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import {
+  ChevronRight,
+  PanelRightClose,
+  Cpu,
+  FileText,
+  Pin,
+  PinOff,
+  ExternalLink,
+} from "lucide-react";
 import { useProject } from "../context";
 import { moduleInfo, formats, DOC } from "../data/catalog";
 import { AlgorithmLinks, Badge, SourceLink } from "./common";
+import { MathText, BlockMath, algorithmMath } from "./Math";
 
 const special: Record<string, { title: string; description: string }> = {
   dvs: {
@@ -61,14 +70,35 @@ const special: Record<string, { title: string; description: string }> = {
       "add_dm_axim.tcl 将 NUM_SI 设为 3，M_AXI、M_AXI_EV、M_AXI_APS 分别接 S00/S01/S02，共享 HP0_FPD 到 PS DDR。AXI DataMover 是 MM2S 读通路，不是通用 AXI DMA。",
   },
 };
-export function ModuleDetails() {
-  const { selected, select, modules, functions, openSource } = useProject();
+export function ModuleDetails({
+  standalone = false,
+}: {
+  standalone?: boolean;
+}) {
+  const {
+    selected: currentSelected,
+    select,
+    modules,
+    functions,
+    openSource,
+    inspected,
+    locked,
+    toggleLock,
+  } = useProject();
+  const params = useParams();
+  const selected = standalone
+    ? (params.id ?? currentSelected)
+    : currentSelected;
   const [tab, setTab] = useState("概览");
-  const mod = modules.find((m) => m.id === selected),
+  useEffect(() => setTab("概览"), [selected, inspected]);
+  const edge =
+    !standalone && inspected && "source" in inspected ? inspected : null;
+  const node = !standalone && inspected && "id" in inspected ? inspected : null;
+  const mod = edge ? undefined : modules.find((m) => m.id === selected),
     info = mod ? moduleInfo[mod.id] : null;
   const object = special[selected ?? ""];
   return (
-    <aside className="details">
+    <aside className={`details ${standalone ? "details-standalone" : ""}`}>
       <div className="details-heading">
         <div>
           <span className="eyebrow">INSPECTOR</span>
@@ -76,13 +106,27 @@ export function ModuleDetails() {
         </div>
         <button
           className="icon-button"
-          aria-label="关闭详情"
-          onClick={() => select(null)}
+          aria-label={locked ? "解锁详情" : "锁定详情"}
+          onClick={toggleLock}
         >
-          <PanelRightClose size={18} />
+          {locked ? <Pin size={18} /> : <PinOff size={18} />}
         </button>
       </div>
-      {!selected ? (
+      {locked && (
+        <div className="inspector-lock-note">
+          已锁定当前对象 · 解锁后跟随页面与选择
+        </div>
+      )}
+      {selected && !standalone && (
+        <Link
+          className="detail-page-link"
+          to={`/details/${encodeURIComponent(selected)}`}
+        >
+          <ExternalLink size={14} />
+          独立详情页面
+        </Link>
+      )}
+      {!selected && !edge ? (
         <div className="empty-inspector">
           <Cpu size={32} />
           <h3>选择一个节点</h3>
@@ -113,7 +157,7 @@ export function ModuleDetails() {
             <SourceLink path={mod.sourcePath} line={mod.line} />
           </div>
           <div className="tabs small">
-            {["概览", "端口", "关联"].map((v) => (
+            {["概览", "数据", "端口", "算法", "源码", "关联"].map((v) => (
               <button
                 key={v}
                 onClick={() => setTab(v)}
@@ -195,6 +239,56 @@ export function ModuleDetails() {
                   </button>
                 ))}
               </>
+            ) : tab === "数据" ? (
+              <>
+                <h4>输入与输出</h4>
+                <p>{info.io}</p>
+                <h4>访存</h4>
+                <p>{info.memory}</p>
+                {node?.math && <BlockMath tex={node.math} />}
+                <h4>配置参数</h4>
+                {mod.parameters.map((p) => (
+                  <div className="param" key={p.name}>
+                    <code>{p.name}</code>
+                    <code>{p.default}</code>
+                  </div>
+                ))}
+              </>
+            ) : tab === "算法" ? (
+              <>
+                <AlgorithmLinks ids={info.algorithms} />
+                {info.algorithms
+                  .filter((a) => algorithmMath[a])
+                  .map((a) => (
+                    <div key={a}>
+                      <h4>{a}</h4>
+                      <BlockMath tex={algorithmMath[a]} />
+                    </div>
+                  ))}
+                <p>公式为默认模型；实际舍入、饱和及边界见算法实验与源码。</p>
+              </>
+            ) : tab === "源码" ? (
+              <>
+                <h4>RTL</h4>
+                <SourceLink path={mod.sourcePath} line={mod.line} />
+                <button onClick={() => openSource(mod.sourcePath, mod.line)}>
+                  打开源码与复制
+                </button>
+                <h4>Python 参考</h4>
+                {info.python.flatMap((name) =>
+                  functions
+                    .filter(
+                      (f) =>
+                        f.name === name &&
+                        f.path.startsWith("graduation_project/model/"),
+                    )
+                    .map((f) => (
+                      <SourceLink key={f.id} path={f.path} line={f.line}>
+                        {f.signature}
+                      </SourceLink>
+                    )),
+                )}
+              </>
             ) : (
               <>
                 <h4>父实例 · 词法关系</h4>
@@ -254,11 +348,36 @@ export function ModuleDetails() {
       ) : (
         <div className="details-scroll">
           <Badge tone="gray">系统 / 数据对象</Badge>
-          <h3>{object?.title ?? selected}</h3>
+          <h3>{edge?.title ?? node?.title ?? object?.title ?? selected}</h3>
+          {edge && (
+            <>
+              <h4>接口 / 数据格式</h4>
+              <p>{edge.label}</p>
+              <p>{edge.description}</p>
+              <code>
+                {edge.source} → {edge.target}
+              </code>
+              <p>
+                连线类别：{edge.kind ?? "DVS"}；箭头语义以标注为准，AXI
+                请求与返回数据方向分别说明。
+              </p>
+            </>
+          )}
+          {node?.math && <BlockMath tex={node.math} />}
+          {node?.partitions && (
+            <div className="node-partitions">
+              {node.partitions.map((p) => (
+                <div key={p}>{p}</div>
+              ))}
+            </div>
+          )}
           <p>
-            {object?.description ??
+            {node?.description ??
+              node?.subtitle ??
+              object?.description ??
               "这是系统级或算法功能节点，不应视为单独的 RTL 实例。请沿关联数据流继续查看。"}
           </p>
+          {node?.evidence?.map((e,i)=><SourceLink key={e.path+"-"+i} path={e.path} line={e.line} />)}
           {formats
             .filter(
               (f) =>
@@ -268,11 +387,18 @@ export function ModuleDetails() {
               <div key={f.id}>
                 <h4>数据规格</h4>
                 <p>
-                  {f.shape}
+                  <MathText
+                    tex={f.shape.replaceAll("×", String.raw`\times `)}
+                  />
                   <br />
                   {f.dtype}
                   <br />
-                  {f.formula} Bytes
+                  <MathText
+                    tex={
+                      f.formula.replaceAll("×", String.raw`\times `) +
+                      String.raw`\;\mathrm B`
+                    }
+                  />
                 </p>
                 <p>{f.note}</p>
               </div>

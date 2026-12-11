@@ -1,0 +1,7 @@
+[self] voxel_q12_hwc.bin        OK  n=2400000
+[self] event_int8_hwc.bin       OK  n=2400000
+[self] stats.events_kept  ref=104303 new=104303 OK
+[self] stats.absmax       ref=10236 new=10236 OK
+[self] SELF_CHECK_PASS
+
+STDERR:

@@ -1,0 +1,6 @@
+[gen] 输出目录: experiments/03_python/outputs/frame1_w3
+[gen]   voxel_q12_hwc.bin        int32    [600, 800, 5] 9600000 B  sha256=67beb93adf6752ba
+[gen]   event_int8_hwc.bin       int8     [600, 800, 5] 2400000 B  sha256=26cbcc7fe74b12a5
+[gen] t0=2945303 T=10000us kept=38244/657154 absmax=26893880 saturated=False
+
+STDERR:

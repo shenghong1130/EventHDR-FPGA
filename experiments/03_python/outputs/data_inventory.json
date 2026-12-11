@@ -1,0 +1,317 @@
+[
+  {
+    "path": "graduation_project/test_data/gold_4k/aps_frame_0000.bin",
+    "bytes": 24883200,
+    "sha256": "44900aee07b8286f9aaed8a8de02023cbef0c9746fde4359b98c35ab595e36c1"
+  },
+  {
+    "path": "graduation_project/test_data/gold_4k/event_int8_hwc.bin",
+    "bytes": 2400000,
+    "sha256": "33c5bb64d6895ab488d348b995216877ebfbcb726dff6f161b7229caa371cdee"
+  },
+  {
+    "path": "graduation_project/test_data/gold_4k/events_event2d.bin",
+    "bytes": 10396224,
+    "sha256": "b7397712e5e6ee099bd05100d5286b6977db075e3a21268ed0c20f54c164031c"
+  },
+  {
+    "path": "graduation_project/test_data/gold_4k/ldr_golden_0000.bin",
+    "bytes": 1440000,
+    "sha256": "41a13e2e9acedc40b9f69258ba2be003463a30f1d3cca5c953c86ce81e2aa2c0"
+  },
+  {
+    "path": "graduation_project/test_data/gold_4k/voxel_q12_hwc.bin",
+    "bytes": 9600000,
+    "sha256": "0200c52d3dee9744b7dbad23b3319f1c361ee4ba6e2497bec4d5d2d3f1014cbc"
+  },
+  {
+    "path": "graduation_project/test_data/gold_4k_c3/aps_frame_0000.bin",
+    "bytes": 24883200,
+    "sha256": "44900aee07b8286f9aaed8a8de02023cbef0c9746fde4359b98c35ab595e36c1"
+  },
+  {
+    "path": "graduation_project/test_data/gold_4k_c3/event_int8_hwc.bin",
+    "bytes": 2400000,
+    "sha256": "edcee36b3a057300113b0f4357b887636777db432fc9f44f1e01928ae7c057a2"
+  },
+  {
+    "path": "graduation_project/test_data/gold_4k_c3/events_event2d.bin",
+    "bytes": 10396224,
+    "sha256": "b7397712e5e6ee099bd05100d5286b6977db075e3a21268ed0c20f54c164031c"
+  },
+  {
+    "path": "graduation_project/test_data/gold_4k_c3/ldr_golden_0000.bin",
+    "bytes": 1440000,
+    "sha256": "41a13e2e9acedc40b9f69258ba2be003463a30f1d3cca5c953c86ce81e2aa2c0"
+  },
+  {
+    "path": "graduation_project/test_data/gold_4k_c3/voxel_q12_hwc.bin",
+    "bytes": 9600000,
+    "sha256": "5f7a61cf8a63fcc1900187ee2cdb3ea010327b3a691903bc54dc8eefd1a8c945"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/aps_128le.hex",
+    "bytes": 5702400,
+    "sha256": "012a091d1c3a235a0e7b421a6027524b3d52a59e9b65692f69331d069a1d4894"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/aps_frame_0000.bin",
+    "bytes": 2764800,
+    "sha256": "f0146faa625da9154b26e95190a4df9b5061f6b394629dba4e73596b667715e9"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/aps_frame_0001.bin",
+    "bytes": 2764800,
+    "sha256": "175a4886558669d8606ec8e13b2f2f12aee7d5d3cbf7346451a4e4cd7853f32f"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/aps_frame_0002.bin",
+    "bytes": 2764800,
+    "sha256": "29f7f4f40a9c6f314fb6c68ecf31bd69fba22e7f5ed0f560dedbdc1dc15ffbb1"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/aps_frame_0003.bin",
+    "bytes": 2764800,
+    "sha256": "c72ba79f4797862781c7d9009651e26078228fe759a5f5291e8e8f9abe2ba86c"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/aps_frame_0004.bin",
+    "bytes": 2764800,
+    "sha256": "f5a31fc72c75ad6a14f7919685b585b4222cec3845ff1553df3c7c049115cd4a"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/event_int8_hwc.bin",
+    "bytes": 2400000,
+    "sha256": "34826ed8159404d3350d14f0be2aa7e4ac73f4a74e7035dbcc9d70c2703d87fa"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/events_event2d.bin",
+    "bytes": 3200000,
+    "sha256": "7f05d212b54b2d69db50c7702e1f523e254b58ff8a84294e49cb893b079f67a4"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/events_event2d_128le.hex",
+    "bytes": 6600000,
+    "sha256": "8be6e4b1aee1c6c6a8ee6899fc999f61121c7c7148471709111fa95333944cc1"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/evt_small_512.bin",
+    "bytes": 8192,
+    "sha256": "d6ee242455fea50a06c99b091f35abc051ba4dd90a85bec4b4ed0b0336926d70"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/ldr_golden_0000.bin",
+    "bytes": 1440000,
+    "sha256": "9fc8eb968091f311e2c2ccd47b1dcf973ba683ba84178aba18a8225b5d78d484"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/ldr_golden_0001.bin",
+    "bytes": 1440000,
+    "sha256": "af239f8b3250812bd87125bcb0679372aa6593b51682b06e691fd97013fce9c0"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/ldr_golden_0002.bin",
+    "bytes": 1440000,
+    "sha256": "8de3abc75dc0159cc38fbe26526df63ee5c84f25d16b7b66ab2b70dbb098d299"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/ldr_golden_0003.bin",
+    "bytes": 1440000,
+    "sha256": "41c8cac7b0f2b1b33c24816d3fb27c6b85abf99033f8d6a32aec1d3088cce969"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/ldr_golden_0004.bin",
+    "bytes": 1440000,
+    "sha256": "dd484efd528092d991e15e0bfd94a8c9a8a9b477b0f10ba7ac39d00779319d73"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/manifest.json",
+    "bytes": 1371,
+    "sha256": "b1e8a8338437bb2c236d6ce440f0e1d5cc29123533ad148bef03679965bf6a84"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/SHA256SUMS",
+    "bytes": 171,
+    "sha256": "b4f8d1b34b38fa65a6e51202f6c92b17f6c9a74ea9aedad92bda0a144ca8027f"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden/voxel_q12_hwc.bin",
+    "bytes": 9600000,
+    "sha256": "b7c0f3361eaa83b2ed80229e05d787e3a952511a09ea6a8a39c9eea3f2557997"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame1_w0/event_int8_hwc.bin",
+    "bytes": 2400000,
+    "sha256": "69cf23beacc6b74553580c1bda886406fabfc1550d1a8ff01541cc6d089eafbb"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame1_w0/events_event2d.bin",
+    "bytes": 10514464,
+    "sha256": "3e21fb27be8d037da121763956c5c2db4f8337ba18ac7dec52f2ccd3c4f708e7"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame1_w0/manifest.json",
+    "bytes": 4152,
+    "sha256": "fe5a10dc83b3597226d252552fd8f84dd52d36cec0885cccc41161ce4200fd1d"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame1_w0/SHA256SUMS",
+    "bytes": 434,
+    "sha256": "a7749337bf79cecf2e0fd92d0376c065ef66434356f766f38a9f324bcecef800"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame1_w0/voxel_q12_hwc.bin",
+    "bytes": 9600000,
+    "sha256": "94eae0cfa3ed78477fdf94f1d3b868e3c1479b12a555bff3c65d892e99fa97d5"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame1_w3/event_int8_hwc.bin",
+    "bytes": 2400000,
+    "sha256": "26cbcc7fe74b12a51a20dca4e5e7ab24cb334201884946a69585ec6ab8c5dfcd"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame1_w3/events_event2d.bin",
+    "bytes": 10514464,
+    "sha256": "3e21fb27be8d037da121763956c5c2db4f8337ba18ac7dec52f2ccd3c4f708e7"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame1_w3/manifest.json",
+    "bytes": 4158,
+    "sha256": "cbf5418028ce5b935405c65b663e60176e98ce31b18f73e3dd5ec490984449ca"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame1_w3/SHA256SUMS",
+    "bytes": 434,
+    "sha256": "ff0222ef1d653163b7003dfac7a3e818528a660cb5d23a2300a138a7ed414029"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame1_w3/voxel_q12_hwc.bin",
+    "bytes": 9600000,
+    "sha256": "67beb93adf6752babbe8dff2900d8adc647d1bbf04a3030cf65cfefdddec88d6"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame1_w6/event_int8_hwc.bin",
+    "bytes": 2400000,
+    "sha256": "96c46ff7ef20195c9ed32b35f079d6a8bef0d37b6ca3b10d82d03f6956687774"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame1_w6/events_event2d.bin",
+    "bytes": 10514464,
+    "sha256": "3e21fb27be8d037da121763956c5c2db4f8337ba18ac7dec52f2ccd3c4f708e7"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame1_w6/manifest.json",
+    "bytes": 4156,
+    "sha256": "2e69adaca479bbb7de2363e59c7a4a8443c2da6bc5ccebfa3ee6d5b1e652fe89"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame1_w6/SHA256SUMS",
+    "bytes": 434,
+    "sha256": "199299eebd411dddb05101258eee108068d50405d3224ca9e9232380c208b8cf"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame1_w6/voxel_q12_hwc.bin",
+    "bytes": 9600000,
+    "sha256": "51c632b4c773cb59054acd8882d79711b8ed42328abf3f4bb193184b6fc0e58d"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame_w0/event_int8_hwc.bin",
+    "bytes": 2400000,
+    "sha256": "33c5bb64d6895ab488d348b995216877ebfbcb726dff6f161b7229caa371cdee"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame_w0/events_event2d.bin",
+    "bytes": 10396224,
+    "sha256": "b7397712e5e6ee099bd05100d5286b6977db075e3a21268ed0c20f54c164031c"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame_w0/manifest.json",
+    "bytes": 4140,
+    "sha256": "5b571291156be6cd7a5a9b8baf7415845ed99cc94ce780050fcc422be08167f2"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame_w0/SHA256SUMS",
+    "bytes": 432,
+    "sha256": "28891e6dd437cd46998c6e7971c9e11447038d50de0ee0bfa38eca8c5c1d3974"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame_w0/voxel_q12_hwc.bin",
+    "bytes": 9600000,
+    "sha256": "0200c52d3dee9744b7dbad23b3319f1c361ee4ba6e2497bec4d5d2d3f1014cbc"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame_w1/event_int8_hwc.bin",
+    "bytes": 2400000,
+    "sha256": "806aa805d1b11ac7b80884a77b6854636ea87260e27f802bef975d0064967efa"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame_w1/events_event2d.bin",
+    "bytes": 10396224,
+    "sha256": "b7397712e5e6ee099bd05100d5286b6977db075e3a21268ed0c20f54c164031c"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame_w1/manifest.json",
+    "bytes": 4146,
+    "sha256": "1a19972bb9fdb8a158e8b0d909f40db678589e013698e5983076cc27d7e2d44c"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame_w1/SHA256SUMS",
+    "bytes": 432,
+    "sha256": "f88e698e3314dd3a6ec48835cacbe6969b9c35b00f0abc6e4bf4760373608d8c"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame_w1/voxel_q12_hwc.bin",
+    "bytes": 9600000,
+    "sha256": "9ca9beafa23556222dc2b0c20219b75b21f98d1659a3acf3a3c8fe07028e7580"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame_w6/event_int8_hwc.bin",
+    "bytes": 2400000,
+    "sha256": "b0aee3f51de721cd709f075002b835fbf342549f5d4b598cf0bd7b3596af9efb"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame_w6/events_event2d.bin",
+    "bytes": 10396224,
+    "sha256": "b7397712e5e6ee099bd05100d5286b6977db075e3a21268ed0c20f54c164031c"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame_w6/manifest.json",
+    "bytes": 4145,
+    "sha256": "94a94647a985862d928c1372e87a2cfd6c512a938a0cebecd30c8b12cf3e159f"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame_w6/SHA256SUMS",
+    "bytes": 432,
+    "sha256": "849fa25fd864698ff3ae5b330c9ce2b55ccf0955fb87d72a14a10eaf7a6d6591"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/frame_w6/voxel_q12_hwc.bin",
+    "bytes": 9600000,
+    "sha256": "120823f2e7efc2280c36485678559c1ee3aca3fa8a24bf49d3ee4364b56abea6"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/README.md",
+    "bytes": 4594,
+    "sha256": "de093fe77162ff7380f0af69e6601394a549fa8586db23e9236c11b718ffe118"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/run_all.do",
+    "bytes": 1224,
+    "sha256": "b8bc8562ca9fa08cc668d82c1a8ac043f204710a91cde1c06c0090e9d5a78150"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_real/windows.json",
+    "bytes": 10050,
+    "sha256": "3fa67ee3dc5bc8dcbc01ec074f5b8937858d499c1219d26f5e8a54839681e19c"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_small/aps_frame_0000.bin",
+    "bytes": 2764800,
+    "sha256": "f0146faa625da9154b26e95190a4df9b5061f6b394629dba4e73596b667715e9"
+  },
+  {
+    "path": "graduation_project/test_data/out_golden_small/events_event2d.bin",
+    "bytes": 8192,
+    "sha256": "d6ee242455fea50a06c99b091f35abc051ba4dd90a85bec4b4ed0b0336926d70"
+  }
+]

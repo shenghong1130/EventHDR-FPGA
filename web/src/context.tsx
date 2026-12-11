@@ -1,10 +1,14 @@
 import { createContext, useContext } from "react";
-import type { ProjectData } from "./types";
+import type { ProjectData, GraphItem, GraphLink } from "./types";
 export interface ExplorerContext extends ProjectData {
   selected: string | null;
   select: (id: string | null) => void;
   openSource: (path: string, line?: number) => void;
   theme: string;
+  inspected: GraphItem | (GraphLink & { title: string }) | null;
+  inspect: (object: GraphItem | (GraphLink & { title: string }) | null) => void;
+  locked: boolean;
+  toggleLock: () => void;
 }
 export const Context = createContext<ExplorerContext | null>(null);
 export const useProject = () => {

@@ -1,0 +1,15 @@
+[regression] 边界与口径回归
+
+  [PASS] 空窗 → M=0 全零                      M=0 nonzero_vox=0 nonzero_ev8=0
+  [PASS] 单事件窗 → 权重分配                      bin2 值=4096（期望 4096），其他 bin 非零数=0
+  [PASS] u 恰为整数 → 单节点                     bin1=4096（期望 4096）, bin2=0（期望 0）
+  [PASS] u 接近 4 → 末节点不掉出                  总量=4096（期望 4096）, bin4=4093
+  [PASS] 同址高密度 → int32 饱和                 sat=True, bin1=2147483647（期望饱和到 2147483647）
+  [PASS] 累加正确性 N×4096                     bin1=4096000（期望 4096000）
+  [PASS] 舍入开关 tie_even vs legacy          tie_even vs legacy 差异字节=98359/2400000（absmax=13038）
+  [PASS] 权重模式 q12 vs float                q12 vs float 体素差异元素=0/2400000（0.00%）
+  [PASS] T=10000 设计点基线                    T=10000 基线: bin2=4096（期望 4096），非零元素=1
+
+  ==> 9/9 PASS
+
+STDERR:

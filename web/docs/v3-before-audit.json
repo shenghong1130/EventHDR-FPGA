@@ -1,0 +1,1122 @@
+{
+  "overview": [
+    {
+      "id": "ipgroup",
+      "classes": "hardware-node visual-container event  hardware-container diagram-group",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 602,
+      "clientHeight": 598
+    },
+    {
+      "id": "dvs",
+      "classes": "hardware-node visual-events event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "3px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 217,
+      "clientHeight": 213
+    },
+    {
+      "id": "aps",
+      "classes": "hardware-node visual-image aps  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "3px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 217,
+      "clientHeight": 213
+    },
+    {
+      "id": "eventpath",
+      "classes": "hardware-node visual-arithmetic event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "polygon(0px 0px, calc(100% - 12px) 0px, 100% 12px, 100% 100%, 12px 100%, 0px calc(100% - 12px))",
+      "overflow": "visible",
+      "scrollHeight": 217,
+      "clientHeight": 213
+    },
+    {
+      "id": "apspath",
+      "classes": "hardware-node visual-image aps  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "3px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 217,
+      "clientHeight": 213
+    },
+    {
+      "id": "event",
+      "classes": "hardware-node visual-tensor event  ",
+      "borders": [
+        "0px",
+        "0px",
+        "2px",
+        "0px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 217,
+      "clientHeight": 213
+    },
+    {
+      "id": "ldr",
+      "classes": "hardware-node visual-tensor aps  ",
+      "borders": [
+        "0px",
+        "0px",
+        "2px",
+        "0px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 217,
+      "clientHeight": 213
+    },
+    {
+      "id": "npu",
+      "classes": "hardware-node visual-npu output  ",
+      "borders": [
+        "2px",
+        "2px",
+        "2px",
+        "2px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 240,
+      "clientHeight": 236
+    }
+  ],
+  "flow": [
+    {
+      "id": "stage0",
+      "classes": "hardware-node visual-events event selected ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "3px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 227,
+      "clientHeight": 223
+    },
+    {
+      "id": "stage1",
+      "classes": "hardware-node visual-rtl event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 227,
+      "clientHeight": 223
+    },
+    {
+      "id": "stage2",
+      "classes": "hardware-node visual-arithmetic event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "polygon(0px 0px, calc(100% - 12px) 0px, 100% 12px, 100% 100%, 12px 100%, 0px calc(100% - 12px))",
+      "overflow": "visible",
+      "scrollHeight": 227,
+      "clientHeight": 223
+    },
+    {
+      "id": "stage3",
+      "classes": "hardware-node visual-rtl event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 227,
+      "clientHeight": 223
+    },
+    {
+      "id": "stage4",
+      "classes": "hardware-node visual-memory scratch  ",
+      "borders": [
+        "5px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 223,
+      "clientHeight": 219
+    },
+    {
+      "id": "stage5",
+      "classes": "hardware-node visual-arithmetic event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "polygon(0px 0px, calc(100% - 12px) 0px, 100% 12px, 100% 100%, 12px 100%, 0px calc(100% - 12px))",
+      "overflow": "visible",
+      "scrollHeight": 227,
+      "clientHeight": 223
+    },
+    {
+      "id": "stage6",
+      "classes": "hardware-node visual-arithmetic event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "polygon(0px 0px, calc(100% - 12px) 0px, 100% 12px, 100% 100%, 12px 100%, 0px calc(100% - 12px))",
+      "overflow": "visible",
+      "scrollHeight": 227,
+      "clientHeight": 223
+    },
+    {
+      "id": "stage7",
+      "classes": "hardware-node visual-tensor event  ",
+      "borders": [
+        "0px",
+        "0px",
+        "2px",
+        "0px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 227,
+      "clientHeight": 223
+    },
+    {
+      "id": "apsstage0",
+      "classes": "hardware-node visual-image aps  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "3px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 227,
+      "clientHeight": 223
+    },
+    {
+      "id": "apsstage1",
+      "classes": "hardware-node visual-dma aps  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 227,
+      "clientHeight": 223
+    },
+    {
+      "id": "apsstage2",
+      "classes": "hardware-node visual-arithmetic aps  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "polygon(0px 0px, calc(100% - 12px) 0px, 100% 12px, 100% 100%, 12px 100%, 0px calc(100% - 12px))",
+      "overflow": "visible",
+      "scrollHeight": 227,
+      "clientHeight": 223
+    },
+    {
+      "id": "apsstage3",
+      "classes": "hardware-node visual-rtl aps  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 227,
+      "clientHeight": 223
+    },
+    {
+      "id": "apsstage4",
+      "classes": "hardware-node visual-rtl aps  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 227,
+      "clientHeight": 223
+    },
+    {
+      "id": "apsstage5",
+      "classes": "hardware-node visual-tensor aps  ",
+      "borders": [
+        "0px",
+        "0px",
+        "2px",
+        "0px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 227,
+      "clientHeight": 223
+    }
+  ],
+  "system": [
+    {
+      "id": "soc",
+      "classes": "hardware-node visual-soc event  hardware-container diagram-group",
+      "borders": [
+        "3px",
+        "3px",
+        "3px",
+        "3px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 1528,
+      "clientHeight": 1524
+    },
+    {
+      "id": "ps-region",
+      "classes": "hardware-node visual-ps control  hardware-container diagram-group",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 322,
+      "clientHeight": 318
+    },
+    {
+      "id": "pl-region",
+      "classes": "hardware-node visual-pl event  hardware-container diagram-group",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 1102,
+      "clientHeight": 1098
+    },
+    {
+      "id": "ip-region",
+      "classes": "hardware-node visual-container event  hardware-container diagram-group",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 742,
+      "clientHeight": 738
+    },
+    {
+      "id": "ps",
+      "classes": "hardware-node visual-ip control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 207,
+      "clientHeight": 203
+    },
+    {
+      "id": "psddrc",
+      "classes": "hardware-node visual-memory axi  ",
+      "borders": [
+        "5px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 203,
+      "clientHeight": 199
+    },
+    {
+      "id": "hpm",
+      "classes": "hardware-node visual-bus control  ",
+      "borders": [
+        "1px",
+        "7px",
+        "1px",
+        "7px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 207,
+      "clientHeight": 203
+    },
+    {
+      "id": "hp0",
+      "classes": "hardware-node visual-bus axi  ",
+      "borders": [
+        "1px",
+        "7px",
+        "1px",
+        "7px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 207,
+      "clientHeight": 203
+    },
+    {
+      "id": "ctrlsc",
+      "classes": "hardware-node visual-bus control  ",
+      "borders": [
+        "1px",
+        "7px",
+        "1px",
+        "7px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 192,
+      "clientHeight": 188
+    },
+    {
+      "id": "ctrl_regs_axi_lite",
+      "classes": "hardware-node visual-rtl control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 222,
+      "clientHeight": 218
+    },
+    {
+      "id": "dmev",
+      "classes": "hardware-node visual-dma event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 222,
+      "clientHeight": 218
+    },
+    {
+      "id": "dmaps",
+      "classes": "hardware-node visual-dma aps  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 222,
+      "clientHeight": 218
+    },
+    {
+      "id": "mainaxi",
+      "classes": "hardware-node visual-rtl axi  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 222,
+      "clientHeight": 218
+    },
+    {
+      "id": "datasc",
+      "classes": "hardware-node visual-bus axi  ",
+      "borders": [
+        "1px",
+        "7px",
+        "1px",
+        "7px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 212,
+      "clientHeight": 208
+    },
+    {
+      "id": "scratch-route",
+      "classes": "hardware-node visual-bus scratch  ",
+      "borders": [
+        "1px",
+        "7px",
+        "1px",
+        "7px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 237,
+      "clientHeight": 233
+    },
+    {
+      "id": "ui_async_bridge",
+      "classes": "hardware-node visual-container clock  hardware-container diagram-group",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 302,
+      "clientHeight": 298
+    },
+    {
+      "id": "cdc-fifos",
+      "classes": "hardware-node visual-fifo clock  ",
+      "borders": [
+        "4px",
+        "1px",
+        "4px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 206,
+      "clientHeight": 202
+    },
+    {
+      "id": "mig_ui_master",
+      "classes": "hardware-node visual-rtl scratch  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 212,
+      "clientHeight": 208
+    },
+    {
+      "id": "vendor-mig",
+      "classes": "hardware-node visual-memory scratch  ",
+      "borders": [
+        "5px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 198,
+      "clientHeight": 194
+    },
+    {
+      "id": "ddr",
+      "classes": "hardware-node visual-memory axi  ",
+      "borders": [
+        "5px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 438,
+      "clientHeight": 434
+    },
+    {
+      "id": "plddr",
+      "classes": "hardware-node visual-memory scratch  ",
+      "borders": [
+        "5px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 278,
+      "clientHeight": 274
+    }
+  ],
+  "ip": [
+    {
+      "id": "ip-root",
+      "classes": "hardware-node visual-container event  hardware-container diagram-group",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 1062,
+      "clientHeight": 1058
+    },
+    {
+      "id": "控制平面",
+      "classes": "hardware-node visual-container control  hardware-container diagram-group",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 887,
+      "clientHeight": 883
+    },
+    {
+      "id": "事件通路",
+      "classes": "hardware-node visual-container event  hardware-container diagram-group",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 422,
+      "clientHeight": 418
+    },
+    {
+      "id": "APS 通路",
+      "classes": "hardware-node visual-container aps  hardware-container diagram-group",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 392,
+      "clientHeight": 388
+    },
+    {
+      "id": "访存",
+      "classes": "hardware-node visual-container scratch  hardware-container diagram-group",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 392,
+      "clientHeight": 388
+    },
+    {
+      "id": "absmax_quant",
+      "classes": "hardware-node visual-container event  hardware-container diagram-group",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 322,
+      "clientHeight": 318
+    },
+    {
+      "id": "ctrl_regs_axi_lite",
+      "classes": "hardware-node visual-rtl control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 237,
+      "clientHeight": 233
+    },
+    {
+      "id": "top-fsm",
+      "classes": "hardware-node visual-ip control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 237,
+      "clientHeight": 233
+    },
+    {
+      "id": "evt_reader",
+      "classes": "hardware-node visual-rtl event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 237,
+      "clientHeight": 233
+    },
+    {
+      "id": "q12_weight",
+      "classes": "hardware-node visual-arithmetic event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "polygon(0px 0px, calc(100% - 12px) 0px, 100% 12px, 100% 100%, 12px 100%, 0px calc(100% - 12px))",
+      "overflow": "visible",
+      "scrollHeight": 237,
+      "clientHeight": 233
+    },
+    {
+      "id": "accum_engine",
+      "classes": "hardware-node visual-rtl event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 237,
+      "clientHeight": 233
+    },
+    {
+      "id": "max-reduction",
+      "classes": "hardware-node visual-arithmetic event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "polygon(0px 0px, calc(100% - 12px) 0px, 100% 12px, 100% 100%, 12px 100%, 0px calc(100% - 12px))",
+      "overflow": "visible",
+      "scrollHeight": 237,
+      "clientHeight": 233
+    },
+    {
+      "id": "quant_core",
+      "classes": "hardware-node visual-arithmetic event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "polygon(0px 0px, calc(100% - 12px) 0px, 100% 12px, 100% 100%, 12px 100%, 0px calc(100% - 12px))",
+      "overflow": "visible",
+      "scrollHeight": 237,
+      "clientHeight": 233
+    },
+    {
+      "id": "dm-aps",
+      "classes": "hardware-node visual-dma aps  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 237,
+      "clientHeight": 233
+    },
+    {
+      "id": "ldr_path",
+      "classes": "hardware-node visual-image aps  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "3px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 237,
+      "clientHeight": 233
+    },
+    {
+      "id": "dm-ev",
+      "classes": "hardware-node visual-dma event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 237,
+      "clientHeight": 233
+    },
+    {
+      "id": "axi_master_mux_multi",
+      "classes": "hardware-node visual-bus scratch  ",
+      "borders": [
+        "1px",
+        "7px",
+        "1px",
+        "7px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 237,
+      "clientHeight": 233
+    },
+    {
+      "id": "scratch-memory",
+      "classes": "hardware-node visual-memory scratch  ",
+      "borders": [
+        "5px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 233,
+      "clientHeight": 229
+    },
+    {
+      "id": "T_IDLE",
+      "classes": "hardware-node visual-ip control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 187,
+      "clientHeight": 183
+    },
+    {
+      "id": "T_CLEAR",
+      "classes": "hardware-node visual-ip control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 204,
+      "clientHeight": 183
+    },
+    {
+      "id": "T_EVT",
+      "classes": "hardware-node visual-ip control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 204,
+      "clientHeight": 183
+    },
+    {
+      "id": "T_SCANQUANT",
+      "classes": "hardware-node visual-ip control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 187,
+      "clientHeight": 183
+    },
+    {
+      "id": "T_LDR",
+      "classes": "hardware-node visual-ip control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 204,
+      "clientHeight": 183
+    },
+    {
+      "id": "T_DRAIN",
+      "classes": "hardware-node visual-ip control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 204,
+      "clientHeight": 183
+    },
+    {
+      "id": "T_DONE",
+      "classes": "hardware-node visual-ip control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 204,
+      "clientHeight": 183
+    }
+  ],
+  "q12": [
+    {
+      "id": "q12_weight-principle-0",
+      "classes": "hardware-node visual-arithmetic event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "polygon(0px 0px, calc(100% - 12px) 0px, 100% 12px, 100% 100%, 12px 100%, 0px calc(100% - 12px))",
+      "overflow": "visible",
+      "scrollHeight": 247,
+      "clientHeight": 243
+    },
+    {
+      "id": "q12_weight-principle-1",
+      "classes": "hardware-node visual-arithmetic event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "polygon(0px 0px, calc(100% - 12px) 0px, 100% 12px, 100% 100%, 12px 100%, 0px calc(100% - 12px))",
+      "overflow": "visible",
+      "scrollHeight": 247,
+      "clientHeight": 243
+    },
+    {
+      "id": "q12_weight-principle-2",
+      "classes": "hardware-node visual-arithmetic event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "polygon(0px 0px, calc(100% - 12px) 0px, 100% 12px, 100% 100%, 12px 100%, 0px calc(100% - 12px))",
+      "overflow": "visible",
+      "scrollHeight": 247,
+      "clientHeight": 243
+    },
+    {
+      "id": "q12_weight-principle-3",
+      "classes": "hardware-node visual-arithmetic event  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "polygon(0px 0px, calc(100% - 12px) 0px, 100% 12px, 100% 100%, 12px 100%, 0px calc(100% - 12px))",
+      "overflow": "visible",
+      "scrollHeight": 247,
+      "clientHeight": 243
+    },
+    {
+      "id": "T_IDLE",
+      "classes": "hardware-node visual-ip control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 187,
+      "clientHeight": 183
+    },
+    {
+      "id": "T_CLEAR",
+      "classes": "hardware-node visual-ip control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 204,
+      "clientHeight": 183
+    },
+    {
+      "id": "T_EVT",
+      "classes": "hardware-node visual-ip control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 204,
+      "clientHeight": 183
+    },
+    {
+      "id": "T_SCANQUANT",
+      "classes": "hardware-node visual-ip control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 187,
+      "clientHeight": 183
+    },
+    {
+      "id": "T_LDR",
+      "classes": "hardware-node visual-ip control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 204,
+      "clientHeight": 183
+    },
+    {
+      "id": "T_DRAIN",
+      "classes": "hardware-node visual-ip control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 204,
+      "clientHeight": 183
+    },
+    {
+      "id": "T_DONE",
+      "classes": "hardware-node visual-ip control  ",
+      "borders": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "clipPath": "none",
+      "overflow": "visible",
+      "scrollHeight": 204,
+      "clientHeight": 183
+    }
+  ],
+  "wheel": {
+    "before": "transform: translate(24px, 56.4968px) scale(0.778344);",
+    "after": "transform: translate(24px, 56.4968px) scale(0.778344);"
+  }
+}

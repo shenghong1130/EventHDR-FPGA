@@ -1,0 +1,64 @@
+[
+  {
+    "file": "01_dvs_input.png",
+    "source": "graduation_project/test_data/out_golden/events_event2d.bin",
+    "shape": [
+      200000
+    ],
+    "dtype": "[('x', '<u2'), ('y', '<u2'), ('p', 'u1'), ('pad', 'V3'), ('t', '<u8')]",
+    "code": "event2d_io.read_records / roi_mask; preprocess_ref.events_to_voxel_q12",
+    "display": "spatial sampling every 13 records; no numeric normalization; histograms use all records"
+  },
+  {
+    "file": "02_window.png",
+    "source": "graduation_project\\test_data\\out_golden_real\\frame_w1/events_event2d.bin",
+    "shape": [
+      649764
+    ],
+    "dtype": "[('x', '<u2'), ('y', '<u2'), ('p', 'u1'), ('pad', 'V3'), ('t', '<u8')]",
+    "code": "preprocess_ref.events_to_voxel_q12 keep mask",
+    "display": "all timestamps; histogram counts; no amplitude normalization"
+  },
+  {
+    "file": "03_bins_q12_int8.png",
+    "source": "experiments/03_python/outputs/from_existing_synth/{voxel_q12_hwc,event_int8_hwc}.bin",
+    "shape": [
+      600,
+      800,
+      5
+    ],
+    "dtype": "Q12 <i4; INT8 i1",
+    "code": "preprocess_ref.events_to_voxel_q12 / quantize_int8 / chw_to_hwc",
+    "display": "blue=negative, white=0, red=positive; common Q12 limits +/-10236; INT8 +/-127; signed absolute peak per 8x8 block (75x100); same source pixel for both rows; color scaling only, no uint8 reinterpretation"
+  },
+  {
+    "file": "04_quant_hist.png",
+    "source": "same as 03_bins_q12_int8.png",
+    "shape": [
+      600,
+      800,
+      5
+    ],
+    "dtype": "int32 / int8",
+    "code": "preprocess_ref.quantize_int8; numpy.histogram",
+    "display": "all elements including zeros; log count axis; no value normalization"
+  },
+  {
+    "file": "05_resize_rounding.png",
+    "source": "exhaustive mathematical sums 0..2295, not a camera frame",
+    "shape": [
+      2296
+    ],
+    "dtype": "uint64",
+    "code": "gen_golden_from_events.resize3x3_area / ldr_path.sv rz_y0",
+    "display": "exact difference; no normalization; expression check only, not RTL simulation"
+  },
+  {
+    "file": "06_aps_pipeline.png",
+    "source": "graduation_project/test_data/gold_4k/aps_frame_0000.bin; outputs/gold_4k/ldr_uint8_hwc.bin",
+    "shape": "2160x3840x3 -> 720x1280x3 -> 600x800x3",
+    "dtype": "uint8",
+    "code": "gen_golden_from_events.resize3x3_area; preprocess_ref.ldr_prepare",
+    "display": "uint8 RGB display 0..255; BGR reversed for display except labeled incorrect-color teaching panel; no numeric normalization; downsampled by renderer only"
+  }
+]

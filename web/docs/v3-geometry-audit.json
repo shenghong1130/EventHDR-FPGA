@@ -1,0 +1,459 @@
+{
+  "overview": [
+    {
+      "labelOverlaps": [],
+      "level": "1",
+      "ids": [
+        "ipgroup",
+        "eventpath",
+        "apspath",
+        "dvs",
+        "aps",
+        "event",
+        "ldr",
+        "npu"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    },
+    {
+      "labelOverlaps": [],
+      "level": "2",
+      "ids": [
+        "ipgroup",
+        "eventpath",
+        "voxel",
+        "quantization",
+        "apspath",
+        "dvs",
+        "aps",
+        "evt_reader",
+        "q12_weight",
+        "accum_engine",
+        "scratch",
+        "absmax_quant",
+        "quant_core",
+        "event-pack",
+        "aps-read",
+        "resize",
+        "aps-roi",
+        "aps-rgb",
+        "ldr_path",
+        "event",
+        "ldr",
+        "npu",
+        "control",
+        "scratch_clear"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    }
+  ],
+  "flow": [
+    {
+      "labelOverlaps": [],
+      "level": "1",
+      "ids": [
+        "ipgroup",
+        "eventpath",
+        "voxel",
+        "quantization",
+        "apspath",
+        "dvs",
+        "aps",
+        "evt_reader",
+        "aps-read",
+        "resize",
+        "ldr_path",
+        "event",
+        "ldr",
+        "npu"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    },
+    {
+      "labelOverlaps": [],
+      "level": "2",
+      "ids": [
+        "ipgroup",
+        "eventpath",
+        "voxel",
+        "quantization",
+        "apspath",
+        "dvs",
+        "aps",
+        "evt_reader",
+        "q12_weight",
+        "accum_engine",
+        "scratch",
+        "absmax_quant",
+        "quant_core",
+        "event-pack",
+        "aps-read",
+        "resize",
+        "aps-roi",
+        "aps-rgb",
+        "ldr_path",
+        "event",
+        "ldr",
+        "npu",
+        "control",
+        "scratch_clear"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    }
+  ],
+  "system": [
+    {
+      "labelOverlaps": [],
+      "level": "1",
+      "ids": [
+        "soc",
+        "ps-region",
+        "pl-region",
+        "ip-region",
+        "ps",
+        "psddrc",
+        "ctrlsc",
+        "datasc",
+        "vendor-mig",
+        "ddr",
+        "plddr"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    },
+    {
+      "labelOverlaps": [],
+      "level": "2",
+      "ids": [
+        "soc",
+        "ps-region",
+        "pl-region",
+        "ip-region",
+        "ps",
+        "psddrc",
+        "hpm",
+        "hp0",
+        "ctrlsc",
+        "ctrl_regs_axi_lite",
+        "dmev",
+        "dmaps",
+        "mainaxi",
+        "datasc",
+        "scratch-route",
+        "ui_async_bridge",
+        "cdc-fifos",
+        "mig_ui_master",
+        "vendor-mig",
+        "ddr",
+        "plddr",
+        "clock-reset"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    }
+  ],
+  "ip": [
+    {
+      "labelOverlaps": [],
+      "level": "1",
+      "ids": [
+        "ipgroup",
+        "eventpath",
+        "apspath",
+        "dvs",
+        "aps",
+        "event",
+        "ldr",
+        "npu",
+        "control",
+        "scratch_clear"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    },
+    {
+      "labelOverlaps": [],
+      "level": "2",
+      "ids": [
+        "ipgroup",
+        "eventpath",
+        "voxel",
+        "quantization",
+        "apspath",
+        "dvs",
+        "aps",
+        "evt_reader",
+        "q12_weight",
+        "accum_engine",
+        "scratch",
+        "absmax_quant",
+        "quant_core",
+        "event-pack",
+        "aps-read",
+        "resize",
+        "aps-roi",
+        "aps-rgb",
+        "ldr_path",
+        "event",
+        "ldr",
+        "npu",
+        "control",
+        "scratch_clear"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    },
+    {
+      "labelOverlaps": [],
+      "level": "1",
+      "ids": [
+        "task-fsm",
+        "T_IDLE",
+        "T_CLEAR",
+        "T_EVT",
+        "T_SCANQUANT",
+        "T_LDR",
+        "T_DRAIN",
+        "T_DONE"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    },
+    {
+      "labelOverlaps": [],
+      "level": "2",
+      "ids": [
+        "task-fsm",
+        "T_IDLE",
+        "T_CLEAR",
+        "T_EVT",
+        "T_SCANQUANT",
+        "T_LDR",
+        "T_DRAIN",
+        "T_DONE"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    }
+  ],
+  "q12": [
+    {
+      "labelOverlaps": [],
+      "level": "1",
+      "ids": [
+        "internal-root",
+        "internal-in",
+        "internal-out"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    },
+    {
+      "labelOverlaps": [],
+      "level": "2",
+      "ids": [
+        "internal-root",
+        "internal-in",
+        "q12_weight-principle-0",
+        "q12_weight-principle-1",
+        "q12_weight-principle-2",
+        "q12_weight-principle-3",
+        "internal-out"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    },
+    {
+      "labelOverlaps": [],
+      "level": "1",
+      "ids": [
+        "task-fsm",
+        "T_IDLE",
+        "T_CLEAR",
+        "T_EVT",
+        "T_SCANQUANT",
+        "T_LDR",
+        "T_DRAIN",
+        "T_DONE"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    },
+    {
+      "labelOverlaps": [],
+      "level": "2",
+      "ids": [
+        "task-fsm",
+        "T_IDLE",
+        "T_CLEAR",
+        "T_EVT",
+        "T_SCANQUANT",
+        "T_LDR",
+        "T_DRAIN",
+        "T_DONE"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    }
+  ],
+  "cdc": [
+    {
+      "labelOverlaps": [],
+      "level": "1",
+      "ids": [
+        "internal-root",
+        "internal-in",
+        "internal-out"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    },
+    {
+      "labelOverlaps": [],
+      "level": "2",
+      "ids": [
+        "internal-root",
+        "internal-in",
+        "clock100",
+        "clock300",
+        "ui_async_bridge-principle-0",
+        "ui_async_bridge-principle-1",
+        "ui_async_bridge-principle-2",
+        "ui_async_bridge-principle-3",
+        "internal-out"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    },
+    {
+      "labelOverlaps": [],
+      "level": "1",
+      "ids": [
+        "task-fsm",
+        "T_IDLE",
+        "T_CLEAR",
+        "T_EVT",
+        "T_SCANQUANT",
+        "T_LDR",
+        "T_DRAIN",
+        "T_DONE"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    },
+    {
+      "labelOverlaps": [],
+      "level": "2",
+      "ids": [
+        "task-fsm",
+        "T_IDLE",
+        "T_CLEAR",
+        "T_EVT",
+        "T_SCANQUANT",
+        "T_LDR",
+        "T_DRAIN",
+        "T_DONE"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    }
+  ],
+  "memory": [
+    {
+      "labelOverlaps": [],
+      "level": "1",
+      "ids": [
+        "soc",
+        "ps-region",
+        "pl-region",
+        "ip-region",
+        "ps",
+        "psddrc",
+        "ctrlsc",
+        "datasc",
+        "ddr"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    },
+    {
+      "labelOverlaps": [],
+      "level": "2",
+      "ids": [
+        "soc",
+        "ps-region",
+        "pl-region",
+        "ip-region",
+        "ps",
+        "psddrc",
+        "hpm",
+        "hp0",
+        "ctrlsc",
+        "ctrl_regs_axi_lite",
+        "dmev",
+        "dmaps",
+        "mainaxi",
+        "datasc",
+        "ddr",
+        "clock-reset"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    }
+  ],
+  "algorithm": [
+    {
+      "labelOverlaps": [],
+      "level": "1",
+      "ids": [
+        "internal-root",
+        "internal-in",
+        "internal-out"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    },
+    {
+      "labelOverlaps": [],
+      "level": "2",
+      "ids": [
+        "internal-root",
+        "internal-in",
+        "q12_weight-principle-0",
+        "q12_weight-principle-1",
+        "q12_weight-principle-2",
+        "q12_weight-principle-3",
+        "internal-out"
+      ],
+      "overlaps": [],
+      "crossings": [],
+      "overflow": []
+    }
+  ],
+  "errors": []
+}

@@ -40,9 +40,13 @@ test('数据流播放、单步、APS 切换与节点不重叠', async ({ page })
   await page.getByLabel('播放速度').selectOption('4');
   await page.getByRole('button', { name: '播放数据流' }).click();
   await expect(page.locator('.stage-detail h3')).toHaveText('Event Tensor');
+  await expect.poll(async()=>{
+    const a=(await page.locator('.react-flow__node[data-id="stage7"]').boundingBox())!,b=(await page.locator('.flow-teaching-view .flow-canvas').boundingBox())!;
+    return a.x>=b.x&&a.x+a.width<=b.x+b.width&&a.y>=b.y&&a.y+a.height<=b.y+b.height;
+  }).toBe(true);
   await page.getByRole('button', { name: 'APS 图像通路', exact: true }).click();
   await expect(page.locator('.stage-detail h3')).toHaveText('APS BGR888');
-  const overlap = await page.locator('.react-flow__node').evaluateAll(nodes => {
+  const overlap = await page.locator('.flow-teaching-view .react-flow__node').evaluateAll(nodes => {
     const rectangles = nodes.map(n => n.getBoundingClientRect());
     const pairs: number[][] = [];
     rectangles.forEach((a,i) => rectangles.slice(i+1).forEach((b,j) => {

@@ -1,3 +1,4 @@
+import { GraphPreviewProvider } from "./components/GraphPreview";
 import { Component, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
@@ -36,6 +37,8 @@ import { algorithms } from "./data/catalog";
 import type { ProjectData } from "./types";
 import { Badge, SourceViewer } from "./components/common";
 import { ModuleDetails } from "./components/ModuleDetails";
+import { useWorkspace, WorkspaceBody } from "./components/Workspace";
+import type { GraphItem, GraphLink } from "./types";
 import {
   Overview,
   DataFlow,
@@ -257,16 +260,22 @@ function GlobalSearch({ close }: { close: () => void }) {
   );
 }
 function Shell({ data }: { data: ProjectData }) {
-  const [selected, setSelected] = useState<string | null>(null),
-    [source, setSource] = useState<{ path: string; line: number } | null>(null),
-    [search, setSearch] = useState(false),
-    [details, setDetails] = useState(window.innerWidth >= 1600),
-    [mobileMenu, setMobileMenu] = useState(false),
-    [theme, setTheme] = useState(
-      localStorage.getItem("eventhdr-theme") ?? "light",
-    );
+  const [selected, setSelected] = useState<string | null>(null);
+  const [inspected, setInspected] = useState<
+    GraphItem | (GraphLink & { title: string }) | null
+  >(null);
+  const [locked, setLocked] = useState(false);
+  const [source, setSource] = useState<{ path: string; line: number } | null>(
+    null,
+  );
+  const [search, setSearch] = useState(false);
+  const [theme, setTheme] = useState(
+    localStorage.getItem("eventhdr-theme") ?? "light",
+  );
+  const workspace = useWorkspace();
   const location = useLocation();
   const main = useRef<HTMLElement>(null);
+  const previousRoute = useRef(location.pathname + location.search);
   const current =
     navigation.find((n) => n.path === location.pathname) ?? navigation[0];
   useEffect(() => {
@@ -275,13 +284,20 @@ function Shell({ data }: { data: ProjectData }) {
   }, [theme]);
   useEffect(() => {
     main.current?.scrollTo({ top: 0 });
-    setMobileMenu(false);
-  }, [location.pathname]);
+    if (
+      previousRoute.current !== location.pathname + location.search &&
+      !locked
+    ) {
+      setSelected(null);
+      setInspected(null);
+    }
+    previousRoute.current = location.pathname + location.search;
+  }, [location.pathname, location.search, locked]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setSearch((s) => !s);
+        setSearch((v) => !v);
       }
       if (e.key === "Escape") setSearch(false);
     };
@@ -289,79 +305,39 @@ function Shell({ data }: { data: ProjectData }) {
     return () => window.removeEventListener("keydown", key);
   }, []);
   const select = (id: string | null) => {
+    if (locked) return;
     setSelected(id);
-    if (id) setDetails(true);
+    setInspected(null);
+    if (id) workspace.showInspector();
+  };
+  const inspect = (
+    object: GraphItem | (GraphLink & { title: string }) | null,
+  ) => {
+    if (locked) return;
+    setInspected(object);
+    if (object) {
+      setSelected("source" in object ? null : (object.module ?? object.id));
+      workspace.showInspector(true);
+    }
   };
   const value = {
     ...data,
     selected,
     select,
+    inspected,
+    inspect,
+    locked,
+    toggleLock: () => setLocked((v) => !v),
     openSource: (path: string, line = 1) => setSource({ path, line }),
     theme,
   };
   return (
-    <Context.Provider value={value}>
-      <div className={`app-shell ${details ? "with-details" : ""}`}>
-        <aside className={`sidebar ${mobileMenu ? "mobile-open" : ""}`}>
-          <Link to="/" className="brand">
-            <div className="brand-mark">
-              <CircuitBoard size={24} />
-            </div>
-            <div>
-              <strong>
-                EventHDR<span>-FPGA</span>
-              </strong>
-              <small>ENGINEERING EXPLORER</small>
-            </div>
-          </Link>
-          <div className="workspace-label">
-            <span>工程工作区</span>
-            <Badge tone="gray">LOCAL</Badge>
-          </div>
-          <nav>
-            {navigation.map((n, i) => (
-              <div key={n.path}>
-                {[5, 8].includes(i) && <div className="nav-divider" />}
-                <NavLink to={n.path} end={n.path === "/"}>
-                  <n.icon size={18} />
-                  <div>
-                    <strong>{n.label}</strong>
-                    <small>{n.en}</small>
-                  </div>
-                </NavLink>
-              </div>
-            ))}
-          </nav>
-          <div className="sidebar-footer">
-            <div>
-              <Activity size={15} />
-              <span>只读工程快照</span>
-            </div>
-            <small>
-              {data.project.fileCount} files / {data.project.rtlCount} modules
-            </small>
-            <p>
-              最后索引：
-              {new Date(data.project.generatedAt).toLocaleString("zh-CN", {
-                timeZone: "Asia/Shanghai",
-                hour12: false,
-              })}
-            </p>
-            <Link to="/project">
-              查看数据来源与交付限制
-              <ChevronRight size={12} />
-            </Link>
-          </div>
-        </aside>
+    <Context.Provider value={value}><GraphPreviewProvider>
+      <div
+        className={`app-shell workspace-v2 ${workspace.layout.mode === "focus" ? "focus-mode" : ""}`}
+      >
         <header className="topbar">
           <div className="topbar-crumb">
-            <button
-              className="icon-button mobile-toggle"
-              aria-label="导航菜单"
-              onClick={() => setMobileMenu(!mobileMenu)}
-            >
-              <Menu size={20} />
-            </button>
             <span>EventHDR-FPGA</span>
             <ChevronRight size={14} />
             <strong>{current.label}</strong>
@@ -383,55 +359,105 @@ function Shell({ data }: { data: ProjectData }) {
             >
               {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
             </button>
-            <button
-              aria-label="切换详情面板"
-              title="详情面板"
-              className={`icon-button ${details ? "on" : ""}`}
-              onClick={() => setDetails(!details)}
-            >
-              <PanelRight size={19} />
-            </button>
+            {workspace.controls}
           </div>
         </header>
-        <main className="main-content" ref={main}>
-          <ErrorBoundary key={location.pathname}>
-            <Routes>
-              <Route path="/" element={<Overview />} />
-              <Route path="/flow" element={<DataFlow />} />
-              <Route path="/system" element={<SystemArchitecture />} />
-              <Route path="/ip" element={<IPArchitecture />} />
-              <Route path="/rtl" element={<RTLExplorer />} />
-              <Route path="/algorithms" element={<AlgorithmLab />} />
-              <Route path="/data" element={<DataExplorer />} />
-              <Route path="/memory" element={<MemoryArchitecture />} />
-              <Route path="/verification" element={<Verification />} />
-              <Route path="/performance" element={<Performance />} />
-              <Route path="/project" element={<ProjectMap />} />
-              <Route
-                path="*"
-                element={
-                  <div className="empty">
-                    <h1>页面未找到</h1>
-                    <Link to="/">返回项目总览</Link>
+        <WorkspaceBody
+          workspace={workspace}
+          navigation={
+            <aside className="sidebar">
+              <Link to="/" className="brand">
+                <div className="brand-mark">
+                  <CircuitBoard size={24} />
+                </div>
+                <div>
+                  <strong>
+                    EventHDR<span>-FPGA</span>
+                  </strong>
+                  <small>ENGINEERING EXPLORER</small>
+                </div>
+              </Link>
+              <div className="workspace-label">
+                <span>工程工作区</span>
+                <Badge tone="gray">LOCAL</Badge>
+              </div>
+              <nav>
+                {navigation.map((n, i) => (
+                  <div key={n.path}>
+                    {[5, 8].includes(i) && <div className="nav-divider" />}
+                    <NavLink
+                      to={n.path}
+                      end={n.path === "/"}
+                      title={n.label}
+                      aria-label={n.label}
+                    >
+                      <n.icon size={18} />
+                      <div>
+                        <strong>{n.label}</strong>
+                        <small>{n.en}</small>
+                      </div>
+                    </NavLink>
                   </div>
-                }
-              />
-            </Routes>
-          </ErrorBoundary>
-          <div className="page-footer">
-            <BookOpen size={14} />
-            <span>
-              EventHDR-FPGA Explorer · 实际源码 / 教学模型 / 历史记录分别标注
-            </span>
-          </div>
-        </main>
-        {details && <ModuleDetails />}
+                ))}
+              </nav>
+            </aside>
+          }
+          inspector={
+            <>
+              <div className="inspector-workspace-bar">
+                {workspace.detailsControls}
+              </div>
+              <ModuleDetails />
+            </>
+          }
+        >
+          <main className="main-content" ref={main}>
+            <ErrorBoundary key={location.pathname}>
+              <Routes>
+                <Route path="/" element={<Overview />} />
+                <Route path="/flow" element={<DataFlow />} />
+                <Route path="/system" element={<SystemArchitecture />} />
+                <Route path="/ip" element={<IPArchitecture />} />
+                <Route path="/rtl" element={<RTLExplorer />} />
+                <Route
+                  path="/details/:id"
+                  element={
+                    <div className="standalone-details">
+                      <ModuleDetails standalone />
+                    </div>
+                  }
+                />
+                <Route path="/algorithms" element={<AlgorithmLab />} />
+                <Route path="/data" element={<DataExplorer />} />
+                <Route path="/memory" element={<MemoryArchitecture />} />
+                <Route path="/verification" element={<Verification />} />
+                <Route path="/performance" element={<Performance />} />
+                <Route path="/project" element={<ProjectMap />} />
+                <Route
+                  path="*"
+                  element={
+                    <div className="empty">
+                      <h1>页面未找到</h1>
+                      <Link to="/">返回项目总览</Link>
+                    </div>
+                  }
+                />
+              </Routes>
+            </ErrorBoundary>
+            <div className="page-footer">
+              <BookOpen size={14} />
+              <span>
+                EventHDR-FPGA Explorer · 实际源码 / 教学模型 / 历史记录分别标注
+              </span>
+            </div>
+          </main>
+        </WorkspaceBody>
       </div>
-      {search && <GlobalSearch close={() => setSearch(false)} />}{" "}
+      {search && <GlobalSearch close={() => setSearch(false)} />}
       {source && (
         <SourceViewer target={source} onClose={() => setSource(null)} />
       )}
-    </Context.Provider>
+    </GraphPreviewProvider></Context.Provider>
   );
 }
 export default function App() {

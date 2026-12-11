@@ -1,0 +1,8 @@
+[gen] resize3x3 -> (720, 1280, 3)
+[gen] 输出目录: experiments/03_python/outputs/gold_4k_c3
+[gen]   voxel_q12_hwc.bin        int32    [600, 800, 5] 9600000 B  sha256=0200c52d3dee9744
+[gen]   event_int8_hwc.bin       int8     [600, 800, 5] 2400000 B  sha256=33c5bb64d6895ab4
+[gen]   ldr_uint8_hwc.bin        uint8    [600, 800, 3] 1440000 B  sha256=41a13e2e9acedc40
+[gen] t0=2786335 T=10000us kept=48562/649764 absmax=45175851 saturated=False
+
+STDERR:
